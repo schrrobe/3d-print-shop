@@ -37,7 +37,7 @@ function save() {
   <PsCard data-testid="delivery-notice-settings">
     <h2 class="text-subheading">Lieferzeit-Hinweis</h2>
     <p class="mb-lg mt-xs text-body-regular text-secondary">
-      Zeigt im Checkout rot „Die Lieferzeit beträgt aktuell ca. 4 Wochen." anstelle der normalen
+      Zeigt im Checkout rot „Die Lieferzeit beträgt aktuell ca. 2 Wochen." anstelle der normalen
       Lieferzeit-Angabe. Änderungen sind nach spätestens einer Minute im Shop sichtbar.
     </p>
 
