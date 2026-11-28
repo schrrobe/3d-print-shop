@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.25.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.24.0...web-v0.25.0) (2026-11-28)
+
+
+### Features
+
+* **admin:** Kundenansicht der Bestellung aus den Bestelldetails öffnen ([#145](https://github.com/schrrobe/3d-print-shop/issues/145)) ([11311b8](https://github.com/schrrobe/3d-print-shop/commit/11311b89d3f8b3fbb37e4172c980fb258207f173))
+
 ## [0.24.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.23.1...web-v0.24.0) (2026-11-24)
 
 
