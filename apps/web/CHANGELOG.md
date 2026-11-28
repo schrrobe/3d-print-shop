@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.26.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.25.0...web-v0.26.0) (2026-11-28)
+
+
+### Features
+
+* **checkout:** Lieferzeit-Hinweis auf ca. 2 Wochen verkürzt ([#147](https://github.com/schrrobe/3d-print-shop/issues/147)) ([046863c](https://github.com/schrrobe/3d-print-shop/commit/046863c9531c675bfeef265e4963be05c65da9b8))
+* **order:** Rechnungs- und Widerrufslink als Aktionsliste mit Icons ([#148](https://github.com/schrrobe/3d-print-shop/issues/148)) ([477aef9](https://github.com/schrrobe/3d-print-shop/commit/477aef99a8b34db2722d47b21adf98dda3a83e5b))
+
 ## [0.25.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.24.0...web-v0.25.0) (2026-11-28)
 
 
