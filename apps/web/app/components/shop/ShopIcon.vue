@@ -26,6 +26,9 @@ const props = defineProps<{
     | 'gift'
     | 'lock'
     | 'copy'
+    | 'file'
+    | 'download'
+    | 'undo'
   size?: number
   label?: string
 }>()
@@ -67,6 +70,9 @@ const paths: Record<string, string[]> = {
     'M10 9h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10a1 1 0 0 1-1-1V10a1 1 0 0 1 1-1Z',
     'M15 9V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h5',
   ],
+  file: ['M14 3H5v18h14V8Z', 'M14 3v5h5', 'M9 13h6', 'M9 17h6'],
+  download: ['M12 3v12', 'M7.5 10.5 12 15l4.5-4.5', 'M5 15v6h14v-6'],
+  undo: ['M9 14 4 9l5-5', 'M4 9h10.5a5.5 5.5 0 0 1 0 11H11'],
 }
 </script>
 
