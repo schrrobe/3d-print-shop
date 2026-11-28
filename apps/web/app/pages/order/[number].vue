@@ -208,16 +208,6 @@ onMounted(() => {
         </dl>
       </div>
 
-      <a
-        v-if="order.invoice"
-        :href="`/api/orders/${orderNumber}/invoice.pdf?token=${encodeURIComponent(token)}`"
-        download
-        class="mt-lg inline-block text-body-regular text-brand underline"
-        data-testid="invoice-download"
-      >
-        {{ t('order.invoiceDownload', { number: order.invoice.number }) }}
-      </a>
-
       <div
         v-if="bitcoinPayment?.bitcoin && order.status === 'awaiting_payment'"
         class="mt-2xl rounded-card border border-amber-500/40 bg-amber-500/5 p-lg"
@@ -289,13 +279,40 @@ onMounted(() => {
         <span v-else class="font-mono">{{ order.trackingNumber }}</span>
       </p>
 
-      <NuxtLink
-        :to="localePath({ path: '/withdraw', query: { order: order.orderNumber } })"
-        class="mt-2xl inline-block text-body-regular font-bold underline"
-        data-testid="order-withdraw"
-      >
-        {{ t('withdraw.cta') }}
-      </NuxtLink>
+      <!-- Ruled register: whole row is the link, trailing icon says what happens -->
+      <ul class="mt-2xl divide-y divide-rule border-y-2 border-ink">
+        <li v-if="order.invoice">
+          <a
+            :href="`/api/orders/${orderNumber}/invoice.pdf?token=${encodeURIComponent(token)}`"
+            download
+            class="group flex min-h-14 items-center gap-md px-sm py-md font-semibold transition-colors hover:bg-paper-sunk"
+            data-testid="invoice-download"
+          >
+            <ShopIcon name="file" class="text-ink-2" />
+            <span class="flex-1">{{
+              t('order.invoiceDownload', { number: order.invoice.number })
+            }}</span>
+            <ShopIcon
+              name="download"
+              class="text-ink-2 transition group-hover:text-hit motion-safe:group-hover:translate-y-0.5"
+            />
+          </a>
+        </li>
+        <li>
+          <NuxtLink
+            :to="localePath({ path: '/withdraw', query: { order: order.orderNumber } })"
+            class="group flex min-h-14 items-center gap-md px-sm py-md font-semibold transition-colors hover:bg-paper-sunk"
+            data-testid="order-withdraw"
+          >
+            <ShopIcon name="undo" class="text-ink-2" />
+            <span class="flex-1">{{ t('withdraw.cta') }}</span>
+            <ShopIcon
+              name="arrow-right"
+              class="text-ink-2 transition group-hover:text-hit motion-safe:group-hover:translate-x-0.5"
+            />
+          </NuxtLink>
+        </li>
+      </ul>
     </div>
   </PsSection>
 </template>
