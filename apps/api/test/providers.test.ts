@@ -23,7 +23,10 @@ vi.mock('../src/lib/prisma.js', () => {
   return { prisma }
 })
 vi.mock('../src/services/email.js', () => ({ sendEmail: vi.fn().mockResolvedValue(true) }))
-vi.mock('../src/services/order-flow.js', () => ({ notifyProductionStarted: vi.fn() }))
+vi.mock('../src/services/order-flow.js', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  notifyProductionStarted: vi.fn(),
+}))
 vi.mock('../src/services/company.js', () => ({
   company: () => ({ name: 'Shop', street: 'Weg 1', zip: '12345', city: 'Ort', email: 'shop@x.de' }),
 }))
