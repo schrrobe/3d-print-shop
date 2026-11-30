@@ -1,10 +1,12 @@
 import type { Server } from 'node:http'
-import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest'
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
 vi.mock('../src/lib/prisma.js', () => ({
   prisma: {
     user: { findUnique: vi.fn() },
-    order: { findUnique: vi.fn() },
+    order: { findUnique: vi.fn(), findMany: vi.fn() },
+    magicLinkToken: { findUnique: vi.fn(), update: vi.fn() },
+    portalAccessLog: { create: vi.fn() },
     printerJob: { findMany: vi.fn() },
     maintenanceWindow: { findMany: vi.fn() },
     printer: { findMany: vi.fn() },
@@ -152,7 +154,52 @@ it('guest order page: resolves colors per item', async () => {
   } as never)
   const res = await fetch(`${baseUrl}/api/orders/PS-1?token=tok_1`)
   expect(res.status).toBe(200)
-  const { order } = (await res.json()) as { order: { items: WithColors[] } }
-  expect(order.items[0]?.colors).toEqual(expectedColors)
+  const { order } = (await res.json()) as { order: { items: CustomerItem[] } }
+  expect(order.items[0]).toMatchObject({ colors: expectedColors, personalization: 'Max' })
   expect(order.items[1]?.colors).toEqual([])
+})
+
+type CustomerItem = WithColors & { personalization: string | null }
+
+describe('customer portal', () => {
+  const portalHeaders = { authorization: 'Bearer portal_tok' }
+  const portalOrder = {
+    orderNumber: 'PS-1',
+    accessToken: 'tok_1',
+    status: 'paid',
+    payments: [],
+    invoice: null,
+    printerJobs: [],
+    complaints: [],
+    email: 'kunde@example.com',
+    items: [coloredItem, plainItem],
+  }
+
+  beforeEach(() => {
+    vi.mocked(prisma.magicLinkToken.findUnique).mockResolvedValue({
+      id: 'mlt_1',
+      email: 'kunde@example.com',
+      revokedAt: null,
+      expiresAt: new Date(Date.now() + 60_000),
+    } as never)
+    vi.mocked(prisma.magicLinkToken.update).mockResolvedValue({} as never)
+    vi.mocked(prisma.portalAccessLog.create).mockResolvedValue({} as never)
+  })
+
+  it('order list: resolves colors and personalization per item', async () => {
+    vi.mocked(prisma.order.findMany).mockResolvedValue([portalOrder] as never)
+    const res = await fetch(`${baseUrl}/api/portal/orders`, { headers: portalHeaders })
+    expect(res.status).toBe(200)
+    const { orders } = (await res.json()) as { orders: { items: CustomerItem[] }[] }
+    expect(orders[0]?.items[0]).toMatchObject({ colors: expectedColors, personalization: 'Max' })
+    expect(orders[0]?.items[1]?.colors).toEqual([])
+  })
+
+  it('order detail: resolves colors per item', async () => {
+    vi.mocked(prisma.order.findUnique).mockResolvedValue(portalOrder as never)
+    const res = await fetch(`${baseUrl}/api/portal/orders/PS-1`, { headers: portalHeaders })
+    expect(res.status).toBe(200)
+    const { order } = (await res.json()) as { order: { items: CustomerItem[] } }
+    expect(order.items[0]?.colors).toEqual(expectedColors)
+  })
 })

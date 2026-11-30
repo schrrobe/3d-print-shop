@@ -87,6 +87,12 @@
     "title": "Objednávka {number}",
     "status": "Stav",
     "items": "Položky",
+    "colorZones": {
+      "zone_1_main": "Krabička",
+      "zone_2_accent": "Akcent",
+      "zone_3_detail": "Detail",
+      "zone_4_text": "Text"
+    },
     "invoiceDownload": "Stáhnout fakturu {number}",
     "bank": {
       "title": "Prosíme o převod na:",

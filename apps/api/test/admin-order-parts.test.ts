@@ -121,12 +121,15 @@ it('rejects items without product, orders outside production, and support role',
 
 it('customers see parts only from in_production and once at least one was ticked', () => {
   const parts = (status: string, housingStatus: string) =>
-    publicOrderDto({
-      status,
-      items: [{ productId: 'prod_1', housingStatus, insertStatus: 'open', lidStatus: 'open' }],
-      payments: [],
-      invoice: null,
-    } as never).items[0]?.parts
+    publicOrderDto(
+      {
+        status,
+        items: [{ productId: 'prod_1', housingStatus, insertStatus: 'open', lidStatus: 'open' }],
+        payments: [],
+        invoice: null,
+      } as never,
+      () => [],
+    ).items[0]?.parts
   expect(parts('paid', 'done')).toBeNull()
   expect(parts('shipped', 'open')).toBeNull()
   expect(parts('shipped', 'done')).toEqual({ housing: 'done', insert: 'open', lid: 'open' })

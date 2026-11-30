@@ -87,6 +87,12 @@
     "title": "Bestelling {number}",
     "status": "Status",
     "items": "Artikelen",
+    "colorZones": {
+      "zone_1_main": "Doos",
+      "zone_2_accent": "Accent",
+      "zone_3_detail": "Detail",
+      "zone_4_text": "Tekst"
+    },
     "invoiceDownload": "Factuur {number} downloaden",
     "bank": {
       "title": "Maak over naar:",

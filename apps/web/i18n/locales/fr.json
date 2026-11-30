@@ -87,6 +87,12 @@
     "title": "Commande {number}",
     "status": "Statut",
     "items": "Articles",
+    "colorZones": {
+      "zone_1_main": "Boîte",
+      "zone_2_accent": "Accent",
+      "zone_3_detail": "Détail",
+      "zone_4_text": "Texte"
+    },
     "invoiceDownload": "Télécharger la facture {number}",
     "bank": {
       "title": "Merci de virer à :",

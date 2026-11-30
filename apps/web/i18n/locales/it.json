@@ -87,6 +87,12 @@
     "title": "Ordine {number}",
     "status": "Stato",
     "items": "Articoli",
+    "colorZones": {
+      "zone_1_main": "Scatola",
+      "zone_2_accent": "Accento",
+      "zone_3_detail": "Dettaglio",
+      "zone_4_text": "Testo"
+    },
     "invoiceDownload": "Scarica la fattura {number}",
     "bank": {
       "title": "Effettua il bonifico a:",

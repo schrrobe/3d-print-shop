@@ -36,6 +36,7 @@ interface OrderView {
     unitPriceCents: number
     parts: Record<Part, PartStatus> | null
     colors: { slot: string; label: string; name: string; hex: string | null }[]
+    personalization: string | null
   }[]
   invoice: { number: string } | null
   payments: {
@@ -151,7 +152,7 @@ onMounted(() => {
             <span>{{ item.quantity }}× {{ item.name }}</span>
             <PsPrice :cents="item.unitPriceCents * item.quantity" :locale="locale as Locale" />
           </div>
-          <AdminItemColors :colors="item.colors" />
+          <ShopItemColors :colors="item.colors" :personalization="item.personalization" />
           <ShopItemParts v-if="item.parts" :parts="item.parts" />
         </li>
       </ul>

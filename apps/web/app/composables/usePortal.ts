@@ -19,6 +19,8 @@ export interface PortalOrder {
     quantity: number
     unitPriceCents: number
     parts: Record<Part, PartStatus> | null
+    colors: { slot: string; label: string; name: string; hex: string | null }[]
+    personalization: string | null
   }[]
   orderUrl: string
   accessToken: string

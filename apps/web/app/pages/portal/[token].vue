@@ -123,12 +123,16 @@ function productionLabel(order: (typeof orders.value)[number]): string {
                 <PsPrice :cents="order.totalCents" :locale="locale as Locale" size="sm" />
               </div>
               <ShopPartsProgress :items="order.items" class="mt-md" />
-              <template v-for="(item, i) in order.items" :key="i">
-                <div v-if="item.parts" class="mt-sm text-body-regular">
-                  {{ item.quantity }}× {{ item.name }}
-                  <ShopItemParts :parts="item.parts" />
-                </div>
-              </template>
+              <div
+                v-for="(item, i) in order.items"
+                :key="i"
+                class="mt-sm text-body-regular"
+                data-testid="portal-order-item"
+              >
+                {{ item.quantity }}× {{ item.name }}
+                <ShopItemColors :colors="item.colors" :personalization="item.personalization" />
+                <ShopItemParts v-if="item.parts" :parts="item.parts" />
+              </div>
               <p
                 v-if="order.trackingNumber"
                 class="mt-sm text-body-regular"
