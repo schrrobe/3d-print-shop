@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.27.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.26.0...web-v0.27.0) (2026-11-30)
+
+
+### Features
+
+* **order:** bestellte Farben auf der Bestellseite des Kunden anzeigen ([#151](https://github.com/schrrobe/3d-print-shop/issues/151)) ([2f30b28](https://github.com/schrrobe/3d-print-shop/commit/2f30b28bfca9a79a9b433023519b8ac201d17e9a))
+* **order:** Farben und Aufdruck im Kundenportal, Zonen-Namen übersetzt ([#153](https://github.com/schrrobe/3d-print-shop/issues/153)) ([c324eb1](https://github.com/schrrobe/3d-print-shop/commit/c324eb125e2c5bf46f10d7c3387fbb7fbfb486d1))
+
 ## [0.26.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.25.0...web-v0.26.0) (2026-11-28)
 
 
