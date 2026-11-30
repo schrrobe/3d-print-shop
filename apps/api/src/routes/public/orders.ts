@@ -3,6 +3,7 @@ import { env } from '../../env.js'
 import { prisma } from '../../lib/prisma.js'
 import { conflict, notFound, unauthorized } from '../../middleware/error.js'
 import { sensitiveLimiter } from '../../middleware/rate-limit.js'
+import { itemColorResolver } from '../../services/item-colors.js'
 import { publicOrderDto } from '../../services/order-dto.js'
 import { generateInvoicePdf } from '../../services/invoice.js'
 import {
@@ -34,13 +35,18 @@ ordersRouter.get('/:orderNumber', async (req, res, next) => {
       String(req.params.orderNumber),
       String(req.query.token ?? ''),
     )
+    const dto = publicOrderDto({
+      ...order,
+      invoice: order.invoice
+        ? { number: order.invoice.number, issuedAt: order.invoice.issuedAt }
+        : null,
+    })
+    const colorsOf = await itemColorResolver(order.items)
     res.json({
-      order: publicOrderDto({
-        ...order,
-        invoice: order.invoice
-          ? { number: order.invoice.number, issuedAt: order.invoice.issuedAt }
-          : null,
-      }),
+      order: {
+        ...dto,
+        items: dto.items.map((i, idx) => ({ ...i, colors: colorsOf(order.items[idx]!) })),
+      },
     })
   } catch (err) {
     next(err)
