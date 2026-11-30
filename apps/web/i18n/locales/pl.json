@@ -87,6 +87,12 @@
     "title": "Zamówienie {number}",
     "status": "Status",
     "items": "Pozycje",
+    "colorZones": {
+      "zone_1_main": "Pudełko",
+      "zone_2_accent": "Akcent",
+      "zone_3_detail": "Detal",
+      "zone_4_text": "Napis"
+    },
     "invoiceDownload": "Pobierz fakturę {number}",
     "bank": {
       "title": "Prosimy o przelew na:",

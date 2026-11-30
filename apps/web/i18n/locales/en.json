@@ -87,6 +87,12 @@
     "title": "Order {number}",
     "status": "Status",
     "items": "Items",
+    "colorZones": {
+      "zone_1_main": "Box",
+      "zone_2_accent": "Accent",
+      "zone_3_detail": "Detail",
+      "zone_4_text": "Text"
+    },
     "invoiceDownload": "Download invoice {number}",
     "bank": {
       "title": "Please transfer to:",

@@ -35,18 +35,17 @@ ordersRouter.get('/:orderNumber', async (req, res, next) => {
       String(req.params.orderNumber),
       String(req.query.token ?? ''),
     )
-    const dto = publicOrderDto({
-      ...order,
-      invoice: order.invoice
-        ? { number: order.invoice.number, issuedAt: order.invoice.issuedAt }
-        : null,
-    })
     const colorsOf = await itemColorResolver(order.items)
     res.json({
-      order: {
-        ...dto,
-        items: dto.items.map((i, idx) => ({ ...i, colors: colorsOf(order.items[idx]!) })),
-      },
+      order: publicOrderDto(
+        {
+          ...order,
+          invoice: order.invoice
+            ? { number: order.invoice.number, issuedAt: order.invoice.issuedAt }
+            : null,
+        },
+        colorsOf,
+      ),
     })
   } catch (err) {
     next(err)

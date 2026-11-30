@@ -16,6 +16,7 @@ import { authLimiter, sensitiveLimiter } from '../../middleware/rate-limit.js'
 import { sendEmail } from '../../services/email.js'
 import { generateInvoicePdf } from '../../services/invoice.js'
 import { orderUrl } from '../../services/order-flow.js'
+import { itemColorResolver } from '../../services/item-colors.js'
 import { productionSummary, publicOrderDto } from '../../services/order-dto.js'
 
 export const portalRouter = Router()
@@ -103,9 +104,10 @@ portalRouter.get('/orders', async (req, res, next) => {
       take: 100,
     })
     void portalAccessLog(req, 'portal.view_orders')
+    const colorsOf = await itemColorResolver(orders.flatMap((o) => o.items))
     res.json({
       orders: orders.map((order) => ({
-        ...publicOrderDto(order),
+        ...publicOrderDto(order, colorsOf),
         orderUrl: orderUrl(order),
         accessToken: order.accessToken,
         production: productionSummary(order.printerJobs),
@@ -137,14 +139,18 @@ async function orderForPortal(req: { portalEmail?: string }, orderNumber: string
 portalRouter.get('/orders/:orderNumber', async (req, res, next) => {
   try {
     const order = await orderForPortal(req, String(req.params.orderNumber))
+    const colorsOf = await itemColorResolver(order.items)
     res.json({
       order: {
-        ...publicOrderDto({
-          ...order,
-          invoice: order.invoice
-            ? { number: order.invoice.number, issuedAt: order.invoice.issuedAt }
-            : null,
-        }),
+        ...publicOrderDto(
+          {
+            ...order,
+            invoice: order.invoice
+              ? { number: order.invoice.number, issuedAt: order.invoice.issuedAt }
+              : null,
+          },
+          colorsOf,
+        ),
         orderUrl: orderUrl(order),
         accessToken: order.accessToken,
         production: productionSummary(order.printerJobs),
@@ -236,7 +242,8 @@ portalRouter.get('/configurations', async (req, res, next) => {
           slot,
           hex: colorById.get(colorId)?.hex ?? '#000000',
           name: colorById.get(colorId)?.name ?? 'Unbekannt',
-          available: (colorById.get(colorId)?.active ?? false) && !colorById.get(colorId)?.outOfStock,
+          available:
+            (colorById.get(colorId)?.active ?? false) && !colorById.get(colorId)?.outOfStock,
         })),
       })
     }

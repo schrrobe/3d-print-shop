@@ -1,6 +1,7 @@
 import type { BitcoinPayment, Invoice, Order, OrderItem, Payment, PrinterJob } from '@prisma/client'
 import { env } from '../env.js'
 import { company } from './company.js'
+import type { ItemColor } from './item-colors.js'
 
 type OrderForDto = Order & {
   items: OrderItem[]
@@ -13,7 +14,11 @@ type OrderForDto = Order & {
  * the two responses never drift. Exposes no internal ids beyond payment ids
  * (needed for polling) and never the access token.
  */
-export function publicOrderDto(order: OrderForDto) {
+export function publicOrderDto(
+  order: OrderForDto,
+  /** From itemColorResolver — resolved by the caller so lists batch one lookup */
+  colorsOf: (item: OrderItem) => ItemColor[],
+) {
   return {
     orderNumber: order.orderNumber,
     status: order.status,
@@ -34,6 +39,8 @@ export function publicOrderDto(order: OrderForDto) {
       quantity: i.quantity,
       unitPriceCents: i.unitPriceCents,
       colorSelection: i.colorSelection,
+      colors: colorsOf(i),
+      personalization: i.personalization,
       parts: partsVisible(order.status) && i.productId && partsTouched(i) ? itemParts(i) : null,
     })),
     invoice: order.invoice,

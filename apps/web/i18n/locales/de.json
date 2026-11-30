@@ -87,6 +87,12 @@
     "title": "Bestellung {number}",
     "status": "Status",
     "items": "Positionen",
+    "colorZones": {
+      "zone_1_main": "Box",
+      "zone_2_accent": "Akzent",
+      "zone_3_detail": "Detail",
+      "zone_4_text": "Schrift"
+    },
     "invoiceDownload": "Rechnung {number} herunterladen",
     "bank": {
       "title": "Bitte überweise an:",
