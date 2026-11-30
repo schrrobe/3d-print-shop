@@ -140,3 +140,19 @@ it('shipment detail: resolves colors on items', async () => {
   )
   expect(shipment.items[0]?.orderItem.colors).toEqual(expectedColors)
 })
+
+it('guest order page: resolves colors per item', async () => {
+  vi.mocked(prisma.order.findUnique).mockResolvedValue({
+    orderNumber: 'PS-1',
+    accessToken: 'tok_1',
+    status: 'paid',
+    payments: [],
+    invoice: null,
+    items: [coloredItem, plainItem],
+  } as never)
+  const res = await fetch(`${baseUrl}/api/orders/PS-1?token=tok_1`)
+  expect(res.status).toBe(200)
+  const { order } = (await res.json()) as { order: { items: WithColors[] } }
+  expect(order.items[0]?.colors).toEqual(expectedColors)
+  expect(order.items[1]?.colors).toEqual([])
+})
