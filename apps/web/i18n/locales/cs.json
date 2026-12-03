@@ -467,7 +467,6 @@
       "labelText": {
         "label": "Nápis",
         "hint": "Na víku a zámcích, max. {max} znaků. Bez zadání se zobrazí ráže.",
-        "default": "Ráže",
         "line": "Nápis: {text}"
       },
       "textColor": "Barva písma",

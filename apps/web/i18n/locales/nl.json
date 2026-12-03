@@ -467,7 +467,6 @@
       "labelText": {
         "label": "Opschrift",
         "hint": "Op deksel en sluitingen, max. {max} tekens. Leeg laten toont het kaliber.",
-        "default": "Kaliber",
         "line": "Opschrift: {text}"
       },
       "textColor": "Tekstkleur",

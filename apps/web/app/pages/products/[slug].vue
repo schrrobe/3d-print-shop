@@ -90,8 +90,6 @@ const editKey = computed(() => (route.query.edit ? String(route.query.edit) : ''
 const quantity = ref(1)
 const personalization = ref('')
 const personalizationValid = computed(() => PERSONALIZATION_PATTERN.test(personalization.value))
-// Lid and latch lettering is fixed; only the name (personalization) is customer text
-const drawingLabel = computed(() => t('shop.product.labelText.default'))
 // The colour zone that tints the drawing's lettering is shown as "Schriftfarbe"
 const pickerZones = computed(() => {
   const textSlot = boxZones(product.value).label?.slot
@@ -381,7 +379,8 @@ useHead({
               :capacity="product.capacity"
               :box-hex="drawingColors.box"
               :label-hex="drawingColors.label"
-              :caliber-label="drawingLabel"
+              :caliber-label="caliberName"
+              :name="personalizationValid ? personalization.trim() : ''"
               :rifle="caliber?.group === 'RIFLE'"
               :description="drawingDescription"
             />

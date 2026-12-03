@@ -75,14 +75,29 @@ test.describe('box configurator', () => {
     await expect(page.getByTestId('cart-item')).toHaveCount(1)
   })
 
-  test('lid and latches always read "Kaliber"; lettering is not editable', async ({ page }) => {
+  test('lid and latches read the product caliber; lettering is not editable', async ({ page }) => {
     const shop = new ShopPage(page)
     await gotoHydrated(page, '/products/patronenbox-9mm-luger-50')
     await shop.acceptConsent()
     const drawing = page.getByTestId('product-detail').getByTestId('box-drawing')
 
-    await expect(drawing.locator('text')).toHaveText(['Kaliber', 'Kaliber'])
+    await expect(drawing.locator('text')).toHaveText(['9 mm Luger', '9 mm Luger'])
     await expect(page.getByTestId('label-text')).toHaveCount(0)
     await expect(page.getByTestId('color-picker')).toContainText('Schriftfarbe')
+  })
+
+  test('personalisation is drawn above the cartridge, invalid input is not', async ({ page }) => {
+    await gotoHydrated(page, '/products/patronenbox-9mm-luger-50')
+    const drawing = page.getByTestId('product-detail').getByTestId('box-drawing')
+    const input = page.getByTestId('personalization')
+
+    await input.fill('Robert')
+    await expect(drawing.locator('text')).toHaveText(['Robert', '9 mm Luger', '9 mm Luger'])
+    const nameBox = await drawing.getByTestId('box-drawing-name').boundingBox()
+    const iconBox = await drawing.locator('path').first().boundingBox()
+    expect(nameBox!.y + nameBox!.height).toBeLessThan(iconBox!.y)
+
+    await input.fill('Robert!')
+    await expect(drawing.getByTestId('box-drawing-name')).toHaveCount(0)
   })
 })

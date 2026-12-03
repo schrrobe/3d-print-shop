@@ -467,7 +467,6 @@
       "labelText": {
         "label": "Schriftzug",
         "hint": "Steht auf Deckel und Verschlüssen, max. {max} Zeichen. Ohne Eingabe steht das Kaliber drauf.",
-        "default": "Kaliber",
         "line": "Schriftzug: {text}"
       },
       "textColor": "Schriftfarbe",
