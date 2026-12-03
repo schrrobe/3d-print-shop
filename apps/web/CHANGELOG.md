@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.28.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.27.0...web-v0.28.0) (2026-12-03)
+
+
+### Features
+
+* **checkout:** Lieferzeit-Hinweis auf ca. 2–3 Wochen geändert ([#154](https://github.com/schrrobe/3d-print-shop/issues/154)) ([ea7c67b](https://github.com/schrrobe/3d-print-shop/commit/ea7c67b4fc5983e24a54949779102b2af41a886c))
+
 ## [0.27.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.26.0...web-v0.27.0) (2026-11-30)
 
 
