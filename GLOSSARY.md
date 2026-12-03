@@ -13,6 +13,13 @@ Lieferadresse wird an die Rechnungsadresse geliefert. Nur bis zum Versand
 änderbar.
 _Vermeiden_: Versandadresse, Zustelladresse
 
+**Personalisierung**
+Optionaler, vom Kunden vorgegebener Text (z. B. ein Name), der auf dem Deckel
+über der Patrone steht. Kostet Aufpreis je Box; personalisierte Boxen sind vom
+Widerrufsrecht ausgeschlossen. Das Kaliber auf Deckel und Verschluss ist nie
+Teil der Personalisierung, es kommt immer vom Produkt.
+_Vermeiden_: Schriftzug, Gravur, Aufdruck (für den Kundentext)
+
 ## Versand
 
 **Sendung**

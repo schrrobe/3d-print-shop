@@ -467,7 +467,6 @@
       "labelText": {
         "label": "Lettering",
         "hint": "Printed on the lid and latches, max. {max} characters. Leave empty to show the caliber.",
-        "default": "Caliber",
         "line": "Lettering: {text}"
       },
       "textColor": "Text colour",

@@ -467,7 +467,6 @@
       "labelText": {
         "label": "Scritta",
         "hint": "Compare sul coperchio e sulle chiusure, max. {max} caratteri. Se lasci vuoto, viene stampato il calibro.",
-        "default": "Calibro",
         "line": "Scritta: {text}"
       },
       "textColor": "Colore della scritta",

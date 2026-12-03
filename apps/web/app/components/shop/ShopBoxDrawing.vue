@@ -11,12 +11,14 @@ const props = withDefaults(
     boxHex: string
     labelHex: string
     caliberLabel: string
+    /** Personalisation, drawn above the cartridge */
+    name?: string
     /** Bottleneck cartridge icon instead of the straight-walled one */
     rifle?: boolean
     compact?: boolean
     description?: string
   }>(),
-  { capacity: 50, rifle: false, compact: false, description: undefined },
+  { capacity: 50, rifle: false, compact: false, name: '', description: undefined },
 )
 
 const LIDS = {
@@ -53,9 +55,24 @@ const latchCenters = computed(() => {
 const ICON_PISTOL = 'M2 30C2 12 7 2 12 2S22 12 22 30ZM2 30H22V66H2ZM0 66H24V71H0Z'
 const ICON_RIFLE = 'M8 24L12 2L16 24ZM8 24V32L3 40V66H21V40L16 32V24M1 66H23V71H1Z'
 const iconScale = computed(() => (lid.value.h * 0.34) / 72)
-const labelSize = computed(() =>
-  Math.min(40, (lid.value.w - 28) / (props.caliberLabel.length * 0.48)),
-)
+const fitWidth = (text: string, max: number) =>
+  Math.min(max, (lid.value.w - 28) / (text.length * 0.48))
+const labelSize = computed(() => fitWidth(props.caliberLabel, 40))
+// Name stays below 70 % of the caliber so the caliber remains the main info
+const nameSize = computed(() => (props.name ? fitWidth(props.name, labelSize.value * 0.7) : 0))
+
+// Name / cartridge / caliber as one block, centred in the lid area above the latch
+const layout = computed(() => {
+  const gap = lid.value.h * 0.05
+  const iconH = 72 * iconScale.value
+  const nameH = nameSize.value ? nameSize.value + gap : 0
+  const top = (lid.value.h - 26) / 2 - (nameH + iconH + gap + labelSize.value) / 2
+  return {
+    nameY: top + nameSize.value / 2,
+    iconY: top + nameH,
+    caliberY: top + nameH + iconH + gap + labelSize.value / 2,
+  }
+})
 
 const latchFill = computed(() => `color-mix(in oklab, ${props.boxHex} 88%, #000)`)
 const rimStroke = computed(() => `color-mix(in oklab, ${props.boxHex} 70%, #fff)`)
@@ -111,9 +128,22 @@ const id = useId()
       />
 
       <!-- engraving -->
+      <text
+        v-if="props.name"
+        :x="lid.w / 2"
+        :y="layout.nameY"
+        :fill="props.labelHex"
+        text-anchor="middle"
+        dominant-baseline="central"
+        class="kb-display"
+        :font-size="nameSize"
+        data-testid="box-drawing-name"
+      >
+        {{ props.name }}
+      </text>
       <path
         :d="props.rifle ? ICON_RIFLE : ICON_PISTOL"
-        :transform="`translate(${lid.w / 2 - 12 * iconScale} ${lid.h * 0.12}) scale(${iconScale})`"
+        :transform="`translate(${lid.w / 2 - 12 * iconScale} ${layout.iconY}) scale(${iconScale})`"
         fill="none"
         :stroke="props.labelHex"
         :stroke-width="2.2 / iconScale"
@@ -121,7 +151,7 @@ const id = useId()
       />
       <text
         :x="lid.w / 2"
-        :y="lid.h * 0.62"
+        :y="layout.caliberY"
         :fill="props.labelHex"
         text-anchor="middle"
         dominant-baseline="central"

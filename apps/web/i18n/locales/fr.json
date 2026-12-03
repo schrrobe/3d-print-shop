@@ -467,7 +467,6 @@
       "labelText": {
         "label": "Inscription",
         "hint": "Sur le couvercle et les fermoirs, {max} caractères max. Laissez vide pour afficher le calibre.",
-        "default": "Calibre",
         "line": "Inscription : {text}"
       },
       "textColor": "Couleur du texte",

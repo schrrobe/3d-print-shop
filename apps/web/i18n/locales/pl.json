@@ -467,7 +467,6 @@
       "labelText": {
         "label": "Napis",
         "hint": "Na pokrywie i zatrzaskach, maks. {max} znaków. Bez wpisu pojawi się kaliber.",
-        "default": "Kaliber",
         "line": "Napis: {text}"
       },
       "textColor": "Kolor napisu",
