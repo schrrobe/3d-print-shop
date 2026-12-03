@@ -24,7 +24,7 @@ const consentStore = useConsentStore()
 const router = useRouter()
 type CheckoutPaymentMethod = 'stripe' | 'bank_transfer' | 'bitcoin'
 const paymentMethods = ref<CheckoutPaymentMethod[]>(['stripe', 'bank_transfer'])
-// Admin switch: red "delivery currently ~2 weeks" replaces the regular delivery time line.
+// Admin switch: red "delivery currently ~2–3 weeks" replaces the regular delivery time line.
 const { data: deliveryNotice } = useFetch<{ enabled: boolean }>('/api/delivery-notice', {
   key: 'delivery-notice',
   lazy: true,
