@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.28.0...web-v0.29.0) (2026-12-03)
+
+
+### Features
+
+* **shop:** Personalisierung und echtes Kaliber in der Deckelgrafik ([#156](https://github.com/schrrobe/3d-print-shop/issues/156)) ([1e601cc](https://github.com/schrrobe/3d-print-shop/commit/1e601cc281bcd6040f09cda198ae31731c2f689d))
+
 ## [0.28.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.27.0...web-v0.28.0) (2026-12-03)
 
 
