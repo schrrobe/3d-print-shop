@@ -614,13 +614,12 @@ const summaryOpen = ref(false)
 
         <!-- EU harmonised legal-guarantee notice (Art. 246a EGBGB), linked not inline -->
         <p class="text-sm text-ink-2">
-          <a
-            :href="`/images/legal-guarantee/notice-${locale}.png`"
+          <NuxtLink
+            :to="localePath('/legal/guarantee')"
             target="_blank"
-            rel="noopener"
             class="text-ink underline"
             data-testid="checkout-legal-guarantee"
-            >{{ t('footer.guarantee') }}</a
+            >{{ t('footer.guarantee') }}</NuxtLink
           >
         </p>
 

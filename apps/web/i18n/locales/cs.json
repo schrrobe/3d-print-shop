@@ -594,5 +594,9 @@
     "successText": "Přijato: {date}. Potvrzení o přijetí jsme poslali na {email}. Číslo požadavku: {ticketNumber}.",
     "error": "Odstoupení se nepodařilo odeslat. Zkus to prosím znovu nebo nám napiš e-mail na {email}.",
     "legalLink": "K poučení o odstoupení"
+  },
+  "legalGuarantee": {
+    "text": "Ochrana poskytovaná minimálně dvouletou zákonnou zárukou na zboží prodávané v Evropské unii.\nSpotřebitelé mohou uplatnit svá práva vyplývající ze zákonné záruky za soulad zboží se smlouvou, například pokud zboží neodpovídá popisu nebo nefunguje tak, jak by mělo.\nProdávající odpovídají za jakýkoli nesoulad zboží se smlouvou, který existoval v době jeho dodání a projeví se během zákonné záruční doby. Prodávající jsou v takové situaci povinni nabídnout: bezplatnou opravu nebo bezplatnou výměnu, v některých případech slevu nebo vrácení celé kupní ceny.\nV některých zemích je zákonná záruka delší. Na použité zboží se může vztahovat kratší záruční doba, nejméně však jeden rok. Další informace o svých právech v konkrétní zemi zjistíte, když naskenujete QR kód nebo se zeptáte prodávajícího.\nCo dělat, pokud dostanete nevyhovující zboží? 1. Co nejdříve prodávajícího kontaktujte a problém mu nahlaste. 2. Předložte doklad o koupi, např. účtenku, fakturu nebo výpis z bankovního účtu.\nProdávající a výrobci mohou nabízet také obchodní záruky, které platí nezávisle na zákonné záruce. Používá se např. tato značka GARAN, jež představuje obchodní záruku na trvanlivost, kterou výrobce nabízí bez dodatečných nákladů a která se vztahuje na celé zboží.",
+    "url": "https://europa.eu/youreurope/záruky_cs"
   }
 }

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { t, locale } = useI18n()
+const { t } = useI18n()
 const localePath = useLocalePath()
 const consent = useConsentStore()
 
@@ -94,15 +94,13 @@ const year = new Date().getFullYear()
             </NuxtLink>
           </li>
           <li>
-            <a
-              :href="`/images/legal-guarantee/notice-${locale}.png`"
-              target="_blank"
-              rel="noopener"
+            <NuxtLink
+              :to="localePath('/legal/guarantee')"
               class="flex min-h-11 items-center hover:underline"
               data-testid="footer-legal-guarantee"
             >
               {{ t('footer.guarantee') }}
-            </a>
+            </NuxtLink>
           </li>
           <li>
             <!-- § 356a BGB: electronic withdrawal function, always visible -->
