@@ -165,7 +165,8 @@
     "imprint": "Colofon",
     "privacy": "Privacy",
     "terms": "Voorwaarden",
-    "withdrawal": "Herroeping"
+    "withdrawal": "Herroeping",
+    "guarantee": "Wettelijke garantie"
   },
   "legal": {
     "imprintTitle": "Colofon",
@@ -593,5 +594,9 @@
     "successText": "Ontvangen: {date}. We hebben de ontvangstbevestiging naar {email} gestuurd. Referentienummer: {ticketNumber}.",
     "error": "De herroeping kon niet worden verzonden. Probeer het opnieuw of stuur ons een e-mail naar {email}.",
     "legalLink": "Naar het herroepingsrecht"
+  },
+  "legalGuarantee": {
+    "text": "Minimaal twee jaar bescherming dankzij de wettelijke garantie voor goederen die in de Europese Unie worden verkocht.\nConsumenten kunnen hun rechten doen gelden op grond van de wettelijke conformiteitsgarantie, bijvoorbeeld als goederen niet met de beschrijving overeenstemmen of niet naar behoren functioneren.\nVerkopers zijn aansprakelijk voor elk conformiteitsgebrek dat bestond bij de levering van de goederen en dat binnen de wettelijke garantieperiode aan het licht komt. Verkopers moeten in een dergelijke situatie het volgende aanbieden: gratis reparatie of gratis vervanging; in sommige gevallen, gedeeltelijke of volledige terugbetaling.\nSommige landen hebben een langere wettelijke garantieperiode. Voor tweedehandsartikelen kan de garantieperiode korter zijn, maar niet korter dan één jaar. Als u meer wilt weten over uw rechten in een bepaald land, kunt u de QR-code scannen of de verkoper om informatie vragen.\nWat moet u doen als u niet-conforme goederen ontvangt: 1. Neem zo spoedig mogelijk contact op met de verkoper om het probleem te melden. 2. Verstrek een aankoopbewijs, zoals een bon, een factuur of een rekeningafschrift.\nVerkopers en producenten kunnen ook commerciële garanties aanbieden, die los van de wettelijke garantie van toepassing zijn. Dit GARAN-label bijvoorbeeld staat voor een commerciële levensduurgarantie die kosteloos door de producent wordt aangeboden en het volledige goed dekt.",
+    "url": "https://europa.eu/youreurope/garantie"
   }
 }

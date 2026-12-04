@@ -94,6 +94,15 @@ const year = new Date().getFullYear()
             </NuxtLink>
           </li>
           <li>
+            <NuxtLink
+              :to="localePath('/legal/guarantee')"
+              class="flex min-h-11 items-center hover:underline"
+              data-testid="footer-legal-guarantee"
+            >
+              {{ t('footer.guarantee') }}
+            </NuxtLink>
+          </li>
+          <li>
             <!-- § 356a BGB: electronic withdrawal function, always visible -->
             <NuxtLink
               :to="localePath('/withdraw')"
