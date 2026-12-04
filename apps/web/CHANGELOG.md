@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.29.0...web-v0.30.0) (2026-12-04)
+
+
+### Features
+
+* **checkout:** Hinweis zur gesetzlichen Gewährleistung verlinkt ([#158](https://github.com/schrrobe/3d-print-shop/issues/158)) ([6a0120c](https://github.com/schrrobe/3d-print-shop/commit/6a0120c0fe10ff113a7a894f9e4229243705e1be))
+
 ## [0.29.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.28.0...web-v0.29.0) (2026-12-03)
 
 
