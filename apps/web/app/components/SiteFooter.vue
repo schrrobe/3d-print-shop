@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const consent = useConsentStore()
 
@@ -92,6 +92,17 @@ const year = new Date().getFullYear()
             >
               {{ t('footer.withdrawal') }}
             </NuxtLink>
+          </li>
+          <li>
+            <a
+              :href="`/images/legal-guarantee/notice-${locale}.png`"
+              target="_blank"
+              rel="noopener"
+              class="flex min-h-11 items-center hover:underline"
+              data-testid="footer-legal-guarantee"
+            >
+              {{ t('footer.guarantee') }}
+            </a>
           </li>
           <li>
             <!-- § 356a BGB: electronic withdrawal function, always visible -->

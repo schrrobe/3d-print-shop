@@ -612,6 +612,18 @@ const summaryOpen = ref(false)
           {{ t('shop.product.deliveryTime') }}
         </p>
 
+        <!-- EU harmonised legal-guarantee notice (Art. 246a EGBGB), linked not inline -->
+        <p class="text-sm text-ink-2">
+          <a
+            :href="`/images/legal-guarantee/notice-${locale}.png`"
+            target="_blank"
+            rel="noopener"
+            class="text-ink underline"
+            data-testid="checkout-legal-guarantee"
+            >{{ t('footer.guarantee') }}</a
+          >
+        </p>
+
         <p class="text-sm text-ink-2" data-testid="checkout-legal">
           <i18n-t keypath="shop.checkout.legal" tag="span" scope="global">
             <template #terms>
