@@ -166,7 +166,8 @@
     "privacy": "Soukromí",
     "terms": "Obchodní podmínky",
     "withdrawal": "Odstoupení",
-    "guarantee": "Zákonná záruka"
+    "guarantee": "Zákonná záruka",
+    "contest": "Soutěž – podmínky účasti"
   },
   "legal": {
     "imprintTitle": "Impressum",
@@ -174,7 +175,10 @@
     "termsTitle": "Obchodní podmínky",
     "withdrawalTitle": "Poučení o odstoupení",
     "placeholder": "Placeholder: právní obsah doplňte před spuštěním.",
-    "translationNote": "Tento překlad slouží pouze pro informaci. Závazné je německé znění."
+    "translationNote": "Tento překlad slouží pouze pro informaci. Závazné je německé znění.",
+    "toc": "Obsah",
+    "contestTitle": "Podmínky účasti ve vánoční soutěži 2026",
+    "contestEnded": "Soutěž byla ukončena. Účast již není možná. Podmínky zůstávají k dispozici po dobu předávání výher."
   },
   "common": {
     "loading": "Načítání …",
@@ -242,7 +246,8 @@
       "imprint": "Impresum",
       "privacy": "Zásady ochrany osobních údajů",
       "terms": "Obchodní podmínky",
-      "description": "Právní informace o 3D Print Shopu."
+      "description": "Právní informace o 3D Print Shopu.",
+      "contest": "Podmínky účasti ve vánoční soutěži kaliberbox.de 2026 na Instagramu: účast, výhry, losování a ochrana osobních údajů."
     },
     "error": {
       "notFound": "Stránka nenalezena",

@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { PsSection } from '@print-shop/ui'
+import { CONTEST_TERMS_PATH } from '@print-shop/utils'
 
 const { t } = useI18n()
 const company = useRuntimeConfig().public.company
+const localePath = useLocalePath()
 const translatedDocument = useLegalDocument('privacy')
 
 useSeo({
@@ -22,7 +24,7 @@ useSeo({
       class="max-w-[42rem] space-y-xl text-body-regular text-secondary"
       data-testid="legal-privacy"
     >
-      <p>Stand: 09.11.2026</p>
+      <p>Stand: 07.12.2026</p>
 
       <section>
         <h2 class="text-heading-small text-primary">1. Verantwortlicher</h2>
@@ -193,9 +195,44 @@ useSeo({
         </p>
       </section>
 
+      <section data-testid="privacy-contest">
+        <h2 class="text-heading-small text-primary">7. Gewinnspiele auf Instagram</h2>
+        <p class="mt-sm">
+          Nimmst du an einem unserer Gewinnspiele auf Instagram teil, verarbeiten wir deinen
+          Instagram-Benutzernamen, deinen Kommentar mit Zeitpunkt sowie die Angabe, ob du unserem
+          Account folgst und den Gewinnspielbeitrag markiert hast, um die Teilnahmeberechtigung zu
+          prüfen und die Gewinner auszulosen. Von den Gewinnern verarbeiten wir zusätzlich den
+          Inhalt der Direktnachrichten und die Bestätigung von Alter und Wohnsitz; von Gewinnern
+          eines Sachpreises außerdem Name, Lieferadresse und gewünschte Produktkonfiguration, die
+          wir für die Zustellung an den Versanddienstleister (DHL oder Hermes) weitergeben.
+          Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung des Gewinnspiels nach den
+          Teilnahmebedingungen); steuerlich erforderliche Belege bewahren wir nach Art. 6 Abs. 1
+          lit. c DSGVO auf.
+        </p>
+        <p class="mt-sm">
+          Namen oder Benutzernamen der Gewinner veröffentlichen wir nicht. Beim
+          Weihnachtsgewinnspiel 2026 löschen wir die Daten der Teilnehmenden, die nicht gewonnen
+          haben, spätestens am 31.01.2027, und die Kontakt- und Versanddaten der Gewinner drei
+          Monate nach der Gewinnübergabe, soweit keine gesetzliche Aufbewahrungspflicht besteht.
+          Instagram wird von der Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5,
+          Irland, betrieben, die Kommentare, Likes und Nachrichten auf Instagram in eigener
+          Verantwortung verarbeitet; Informationen dazu enthält die
+          <a
+            class="underline"
+            href="https://privacycenter.instagram.com/policy"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Datenschutzrichtlinie von Instagram</a
+          >. Die Einzelheiten des jeweiligen Gewinnspiels regeln die
+          <NuxtLink class="underline" :to="localePath(CONTEST_TERMS_PATH)"
+            >Teilnahmebedingungen</NuxtLink
+          >.
+        </p>
+      </section>
+
       <section>
         <h2 class="text-heading-small text-primary">
-          7. Google Analytics 4, Google Tag Manager und eigene Reichweitenmessung
+          8. Google Analytics 4, Google Tag Manager und eigene Reichweitenmessung
         </h2>
         <p class="mt-sm">
           Google Analytics 4 wird nur geladen, wenn du in die Kategorie „Statistik“ eingewilligt
@@ -239,7 +276,7 @@ useSeo({
       </section>
 
       <section>
-        <h2 class="text-heading-small text-primary">8. Meta Pixel und TikTok Pixel</h2>
+        <h2 class="text-heading-small text-primary">9. Meta Pixel und TikTok Pixel</h2>
         <p class="mt-sm">
           Das Meta Pixel und das TikTok Pixel werden nur geladen, wenn du in die Kategorie
           „Marketing“ eingewilligt hast. Sie ermöglichen Meta bzw. TikTok, Besuche und Aktionen auf
@@ -291,7 +328,7 @@ useSeo({
       </section>
 
       <section>
-        <h2 class="text-heading-small text-primary">9. Speicherdauer</h2>
+        <h2 class="text-heading-small text-primary">10. Speicherdauer</h2>
         <p class="mt-sm">
           Wir löschen personenbezogene Daten, sobald der jeweilige Zweck entfällt und keine
           gesetzliche Aufbewahrungspflicht oder Löschsperre entgegensteht. Rechnungen, zugehörige
@@ -305,7 +342,7 @@ useSeo({
       </section>
 
       <section>
-        <h2 class="text-heading-small text-primary">10. Deine Rechte</h2>
+        <h2 class="text-heading-small text-primary">11. Deine Rechte</h2>
         <p class="mt-sm">
           Du hast nach Maßgabe der gesetzlichen Voraussetzungen das Recht auf Auskunft,
           Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Eine
@@ -333,7 +370,7 @@ useSeo({
       </section>
 
       <section>
-        <h2 class="text-heading-small text-primary">11. Aktualisierung dieser Erklärung</h2>
+        <h2 class="text-heading-small text-primary">12. Aktualisierung dieser Erklärung</h2>
         <p class="mt-sm">
           Wir passen diese Datenschutzerklärung an, wenn sich Datenverarbeitungen oder rechtliche
           Anforderungen ändern. Die jeweils aktuelle Fassung findest du auf dieser Seite.

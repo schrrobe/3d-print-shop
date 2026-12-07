@@ -1,4 +1,4 @@
-export type LegalDocumentKey = 'imprint' | 'privacy' | 'terms' | 'withdrawal'
+export type LegalDocumentKey = 'imprint' | 'privacy' | 'terms' | 'withdrawal' | 'contest'
 
 export interface LegalSection {
   heading: string
@@ -27,6 +27,14 @@ export interface LegalCompany {
 /** Path of the electronic withdrawal function (§ 356a BGB) in the shop. */
 export const WITHDRAW_PATH = '/withdraw'
 export const TERMS_PATH = '/legal/terms'
+export const CONTEST_TERMS_PATH = '/gewinnspiel/teilnahmebedingungen'
+
+/** End of the Christmas contest: 23.12.2026 23:59 Europe/Berlin (CET, UTC+1 in December). */
+export const CONTEST_CLOSES_AT = new Date('2026-12-24T00:00:00+01:00')
+
+export function isContestClosed(now: Date = new Date()): boolean {
+  return now >= CONTEST_CLOSES_AT
+}
 
 /**
  * German is the binding contract language. Imprint and privacy policy are
@@ -158,6 +166,148 @@ const de: Partial<Record<LegalDocumentKey, LegalDocumentTranslation>> = {
       },
     ],
   },
+  contest: {
+    updatedAt: 'Stand: 07.12.2026',
+    sections: [
+      {
+        heading: '1. Veranstalter',
+        paragraphs: [
+          'Veranstalter des Weihnachtsgewinnspiels 2026 (im Folgenden „Gewinnspiel“) ist {name}, Betreiber von kaliberbox.de, {street}, {zip} {city}, Deutschland, E-Mail: {email} (im Folgenden „wir“). Weitere Angaben findest du in unserem Impressum.',
+        ],
+      },
+      {
+        heading: '2. Geltungsbereich',
+        paragraphs: [
+          'Diese Teilnahmebedingungen gelten für das Gewinnspiel, das wir mit einem Gewinnspielbeitrag auf unserem offiziellen Instagram-Account durchführen. Mit deiner Teilnahme erkennst du diese Teilnahmebedingungen an.',
+          'Das Gewinnspiel steht in keiner Verbindung zu Instagram und wird in keiner Weise von Instagram oder der Meta Platforms Ireland Limited gesponsert, unterstützt, organisiert oder durchgeführt. Ansprechpartner für alle Fragen zum Gewinnspiel sind ausschließlich wir.',
+        ],
+      },
+      {
+        heading: '3. Teilnahmezeitraum',
+        paragraphs: [
+          'Die Teilnahme ist ab der Veröffentlichung des Gewinnspielbeitrags bis zum 23.12.2026 um 23:59 Uhr deutscher Ortszeit (MEZ) möglich (Teilnahmeschluss). Maßgeblich ist der bei Instagram gespeicherte Zeitpunkt deines Kommentars. Kommentare nach dem Teilnahmeschluss nehmen nicht am Gewinnspiel teil.',
+        ],
+      },
+      {
+        heading: '4. Teilnahmeberechtigung',
+        paragraphs: [
+          'Teilnehmen dürfen natürliche Personen, die zum Zeitpunkt der Teilnahme mindestens 18 Jahre alt sind und ihren Wohnsitz in Deutschland haben. Du benötigst ein eigenes Instagram-Konto.',
+          'Ausgeschlossen sind wir selbst sowie Personen, die an der Konzeption oder Durchführung des Gewinnspiels beteiligt sind, und die mit ihnen in einem Haushalt lebenden Angehörigen.',
+          'Vor der Gewinnübergabe bitten wir dich zu bestätigen, dass du die Voraussetzungen erfüllst. Nur bei begründeten Zweifeln verlangen wir einen Nachweis über Alter und Wohnsitz, zum Beispiel einen amtlichen Ausweis, auf dem alle nicht benötigten Angaben abgedeckt sein dürfen. Wir speichern davon keine Kopie und löschen übermittelte Bilder unmittelbar nach der Prüfung.',
+        ],
+      },
+      {
+        heading: '5. Ablauf und Voraussetzungen der Teilnahme',
+        paragraphs: [
+          'Die Teilnahme ist kostenlos und nicht vom Kauf einer Ware abhängig. Es entstehen dir nur die üblichen Kosten deiner Internetverbindung.',
+          'Um teilzunehmen, musst du bis zum Teilnahmeschluss\n1. unserem offiziellen Instagram-Account folgen,\n2. den offiziellen Gewinnspielbeitrag mit „Gefällt mir“ markieren und\n3. dein persönliches Wunschkaliber unter dem Gewinnspielbeitrag kommentieren.\nDiese Voraussetzungen müssen auch zum Zeitpunkt der Auslosung noch erfüllt sein.',
+          'Den Beitrag in deiner Story zu teilen oder andere Personen zu markieren, ist freiwillig und erhöht deine Gewinnchance nicht.',
+          'Jede Person darf nur einmal teilnehmen. Mehrere Kommentare führen nicht zu zusätzlichen Gewinnchancen; jede Person nimmt mit genau einem Los an der Auslosung teil. Dein Kommentar darf keine rechtswidrigen, beleidigenden oder Rechte Dritter verletzenden Inhalte enthalten.',
+        ],
+      },
+      {
+        heading: '6. Beschreibung der Gewinne',
+        paragraphs: [
+          'Es werden insgesamt 12 Gewinne verlost:\n• 2 × je eine Box nach Wahl aus dem bei Gewinnübergabe in unserem Onlineshop kaliberbox.de verfügbaren Sortiment, einschließlich der dort angebotenen Optionen (Kaliber, Größe, Box- und Beschriftungsfarbe sowie optionale Personalisierung),\n• 10 × je ein Gutschein im Wert von 10 € für unseren Onlineshop kaliberbox.de.',
+          'Jede Person kann höchstens einen Gewinn erhalten. Die Gewinne enthalten keine Munition, keine Waffen und keine Waffenteile.',
+        ],
+      },
+      {
+        heading: '7. Gutscheingültigkeit und Einlösebedingungen',
+        paragraphs: [
+          'Den Gutschein erhältst du als Code per Instagram-Direktnachricht. Er kann bis einschließlich 31.12.2027 bei einer Bestellung in unserem Onlineshop kaliberbox.de eingelöst werden. Es gibt keinen Mindestbestellwert.',
+          'Der Gutschein kann einmal eingelöst werden. Pro Bestellung kann nur ein Gutscheincode verwendet werden; eine Kombination mit anderen Gutscheinen oder Rabattcodes ist daher nicht möglich. Der Gutscheinwert wird auf den Warenwert angerechnet, nicht auf die Versandkosten. Ist der Warenwert der Bestellung niedriger als der Gutscheinwert, verfällt der nicht genutzte Restbetrag; er wird weder ausgezahlt noch gutgeschrieben.',
+          'Du darfst den Gutscheincode an andere Personen weitergeben. Für die Bestellung gelten unsere Allgemeinen Geschäftsbedingungen.',
+        ],
+      },
+      {
+        heading: '8. Zufallsbasierte Gewinnerermittlung',
+        paragraphs: [
+          'Die Gewinner werden am 24.12.2026 unter allen teilnahmeberechtigten Personen, die die Voraussetzungen nach Ziffer 5 erfüllen, nach dem Zufallsprinzip ermittelt. Die Auslosung führen wir selbst mit einem Zufallsgenerator durch; jede teilnahmeberechtigte Person hat dabei die gleiche Gewinnchance. Die beiden zuerst gezogenen Personen erhalten je eine Box, die zehn danach gezogenen Personen je einen Gutschein.',
+          'Ergibt die Prüfung, dass eine gezogene Person die Voraussetzungen nicht erfüllt, wird ihr Gewinn nach demselben Verfahren neu ausgelost.',
+        ],
+      },
+      {
+        heading: '9. Gewinnerbenachrichtigung',
+        paragraphs: [
+          'Wir benachrichtigen die Gewinner nach der Auslosung ausschließlich per Instagram-Direktnachricht von unserem offiziellen Instagram-Account.',
+          'Wir fordern dich niemals zu einer Zahlung, zur Angabe von Bank- oder Kreditkartendaten oder Passwörtern oder zum Aufruf von Links außerhalb von kaliberbox.de auf. Nachrichten anderer Konten, die sich als wir ausgeben, sind Fälschungen; bitte antworte nicht darauf.',
+          'Wir veröffentlichen keine Namen oder Benutzernamen der Gewinner. Unter dem Gewinnspielbeitrag weisen wir nur darauf hin, dass die Auslosung stattgefunden hat und die Gewinner benachrichtigt wurden.',
+        ],
+      },
+      {
+        heading: '10. Rückmeldefrist und erneute Auslosung',
+        paragraphs: [
+          'Bitte antworte innerhalb von 7 Tagen nach unserer Benachrichtigung per Instagram-Direktnachricht und bestätige, dass du die Teilnahmevoraussetzungen erfüllst. Wenn du eine Box gewonnen hast, nenne uns außerdem deine Wunschkonfiguration, deinen Namen und eine Lieferadresse in Deutschland.',
+          'Meldest du dich nicht innerhalb dieser Frist oder erfüllst du die Teilnahmevoraussetzungen nicht, verfällt dein Gewinn. Wir losen ihn dann nach dem Verfahren aus Ziffer 8 unter den übrigen teilnahmeberechtigten Personen neu aus; für die neu gezogene Person gilt dieselbe Rückmeldefrist.',
+        ],
+      },
+      {
+        heading: '11. Versand und Gewinnübergabe',
+        paragraphs: [
+          'Gutscheine übergeben wir per Instagram-Direktnachricht.',
+          'Die Box fertigen wir nach deiner Wahl an und versenden sie versandkostenfrei an deine Lieferadresse in Deutschland. Für Fertigung und Lieferung gelten die im Onlineshop angegebenen Lieferzeiten. Ist die gewünschte Variante nicht verfügbar, bieten wir dir gleichwertige Alternativen aus dem verfügbaren Sortiment zur Auswahl an.',
+          'Kann die Box wegen einer falschen oder unvollständigen Adresse nicht zugestellt werden und meldest du dich auf unsere Nachfrage nicht innerhalb von 7 Tagen, verfällt der Gewinn.',
+        ],
+      },
+      {
+        heading: '12. Ausschluss bei Manipulation oder Missbrauch',
+        paragraphs: [
+          'Wir können Personen von der Teilnahme ausschließen und Gewinne auch nachträglich aberkennen und zurückfordern, wenn sie gegen diese Teilnahmebedingungen verstoßen, falsche Angaben machen (insbesondere zu Alter oder Wohnsitz), über mehrere, fremde oder gefälschte Konten oder mit automatisierten Verfahren teilnehmen oder das Gewinnspiel auf andere Weise manipulieren oder zu manipulieren versuchen.',
+          'Kommentare mit rechtswidrigen oder beleidigenden Inhalten können wir löschen; sie nehmen nicht an der Auslosung teil. Auf Nachfrage nennen wir dir den Grund eines Ausschlusses.',
+        ],
+      },
+      {
+        heading: '13. Ausschluss der Barauszahlung',
+        paragraphs: [
+          'Die Gewinne werden nicht in bar ausgezahlt und können nicht gegen andere Leistungen getauscht werden. Ausgenommen ist die Wahl einer gleichwertigen Alternative nach Ziffer 11. Den Anspruch auf den Gewinn kannst du nicht auf andere Personen übertragen; die Weitergabe eines erhaltenen Gutscheincodes nach Ziffer 7 bleibt davon unberührt.',
+        ],
+      },
+      {
+        heading: '14. Änderung oder vorzeitige Beendigung',
+        paragraphs: [
+          'Wir dürfen das Gewinnspiel nur aus sachlich gerechtfertigten Gründen ändern, unterbrechen oder vorzeitig beenden, insbesondere wenn eine ordnungsgemäße Durchführung aus technischen oder rechtlichen Gründen nicht möglich ist (zum Beispiel weil Instagram den Beitrag oder unser Konto sperrt oder Funktionen ändert) oder wenn Manipulationen einen fairen Ablauf gefährden. Darüber informieren wir auf dieser Seite und auf unserem Instagram-Account.',
+          'Bei einer vorzeitigen Beendigung losen wir die Gewinne, soweit möglich, unter den bis dahin gültigen Teilnahmen aus. Änderungen dieser Teilnahmebedingungen, die dich benachteiligen, gelten nicht für bereits erfolgte Teilnahmen, es sei denn, sie sind gesetzlich oder behördlich zwingend vorgegeben.',
+        ],
+      },
+      {
+        heading: '15. Haftung',
+        paragraphs: [
+          'Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit sowie nach dem Produkthaftungsgesetz.',
+          'Bei leicht fahrlässiger Verletzung einer wesentlichen Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Gewinnspiels überhaupt erst ermöglicht und auf deren Einhaltung du regelmäßig vertrauen darfst, ist unsere Haftung auf den vorhersehbaren, typischerweise eintretenden Schaden begrenzt. Im Übrigen haften wir nicht für leichte Fahrlässigkeit.',
+          'Diese Regelungen gelten auch für unsere gesetzlichen Vertreter und Erfüllungsgehilfen. Für Störungen, die von Instagram ausgehen und die wir nicht zu vertreten haben, zum Beispiel Ausfälle oder das Ausblenden von Kommentaren, sind wir nicht verantwortlich.',
+        ],
+      },
+      {
+        heading: '16. Datenschutz',
+        paragraphs: [
+          'Für die Durchführung des Gewinnspiels verarbeiten wir als Verantwortliche deinen Instagram-Benutzernamen, deinen Kommentar mit Zeitpunkt sowie die Angabe, ob du unserem Account folgst und den Beitrag markiert hast. Von den Gewinnern verarbeiten wir zusätzlich den Inhalt der Direktnachrichten und die Bestätigung von Alter und Wohnsitz; von Box-Gewinnern außerdem Name, Lieferadresse und Wunschkonfiguration. Weitere Daten erheben wir nicht.',
+          'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung des Gewinnspiels nach diesen Teilnahmebedingungen); die Aufbewahrung steuerlich erforderlicher Belege erfolgt nach Art. 6 Abs. 1 lit. c DSGVO. Für den Versand der Box geben wir Name und Lieferadresse an den Versanddienstleister (DHL oder Hermes) weiter. Die Gewinner veröffentlichen wir nicht.',
+          'Daten von Teilnehmenden, die nicht gewonnen haben, löschen wir spätestens am 31.01.2027. Kontakt- und Versanddaten der Gewinner löschen wir drei Monate nach der Gewinnübergabe, soweit keine gesetzliche Aufbewahrungspflicht besteht. Deine Kommentare, Likes und Nachrichten auf Instagram verarbeitet außerdem Meta Platforms Ireland Limited in eigener Verantwortung nach deren Datenschutzrichtlinie.',
+          'Dir stehen die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch sowie ein Beschwerderecht bei einer Aufsichtsbehörde zu. Löschst du deinen Kommentar vor der Auslosung, nimmst du nicht mehr teil. Weitere Informationen findest du in unserer Datenschutzerklärung.',
+        ],
+      },
+      {
+        heading: '17. Freistellung von Instagram und Meta',
+        paragraphs: [
+          'Mit deiner Teilnahme stellst du Instagram und die Meta Platforms Ireland Limited im rechtlich zulässigen Umfang von jeder Verantwortung im Zusammenhang mit dem Gewinnspiel frei. Fragen, Beschwerden und Ansprüche zum Gewinnspiel richtest du ausschließlich an uns. Deine Rechte aus deinem Nutzungsverhältnis mit Instagram bleiben unberührt.',
+        ],
+      },
+      {
+        heading: '18. Hinweis auf die illustrative Produktdarstellung',
+        paragraphs: [
+          'Die auf den Gewinnspielgrafiken abgebildeten Boxen dienen ausschließlich der dekorativen Darstellung und entsprechen nicht zwingend dem tatsächlichen Produktdesign. Das tatsächliche Aussehen der Produkte kannst du den auf unserem Instagram-Account veröffentlichten Reels und den Produktbildern in unserem Onlineshop entnehmen. Gewonnen wird die Box in der Ausführung, die du nach Ziffer 6 aus dem Sortiment wählst.',
+        ],
+      },
+      {
+        heading: '19. Anwendbares Recht',
+        paragraphs: [
+          'Es gilt das Recht der Bundesrepublik Deutschland. Zwingende Verbraucherschutzvorschriften des Staates, in dem du deinen gewöhnlichen Aufenthalt hast, bleiben unberührt.',
+          'Fragen zum Gewinnspiel beantworten wir dir gern unter {email}.',
+        ],
+      },
+    ],
+  },
 }
 
 const en: Record<LegalDocumentKey, LegalDocumentTranslation> = {
@@ -196,7 +346,7 @@ const en: Record<LegalDocumentKey, LegalDocumentTranslation> = {
     ],
   },
   privacy: {
-    updatedAt: 'Last updated: 9 November 2026',
+    updatedAt: 'Last updated: 7 December 2026',
     sections: [
       {
         heading: '1. Controller',
@@ -244,7 +394,14 @@ const en: Record<LegalDocumentKey, LegalDocumentTranslation> = {
         ],
       },
       {
-        heading: '7. Google Analytics 4, Google Tag Manager and own reach measurement',
+        heading: '7. Giveaways on Instagram',
+        paragraphs: [
+          'When you take part in one of our giveaways on Instagram, we process your Instagram username, your comment and its time, and whether you follow our account and have liked the giveaway post, in order to check eligibility and draw the winners. For winners we also process the content of direct messages and the confirmation of age and residence; for winners of physical prizes also name, delivery address and preferred product configuration, which we pass to the carrier (DHL or Hermes) for delivery. The legal basis is Article 6(1)(b) GDPR (running the giveaway under the terms of participation); tax-relevant records are retained under Article 6(1)(c) GDPR.',
+          'We do not publish winners’ names or usernames. For the Christmas Giveaway 2026 we delete the data of participants who did not win by 31 January 2027 at the latest, and we delete winners’ contact and shipping data three months after the prize has been handed over, unless a statutory retention obligation applies. Instagram is operated by Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Ireland, which processes comments, likes and messages on Instagram under its own responsibility; privacy information: https://privacycenter.instagram.com/policy. The details of each giveaway are set out in its terms of participation.',
+        ],
+      },
+      {
+        heading: '8. Google Analytics 4, Google Tag Manager and own reach measurement',
         paragraphs: [
           'Google Analytics 4 is loaded only with your consent to the Statistics category. It processes usage, page, device/browser, approximate location and online identifier data to measure reach and improve our offering (section 25(1) TDDDG, Article 6(1)(a) GDPR). Provider: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Processing by Google LLC in the USA may occur; Google LLC is certified under the EU-US Data Privacy Framework (European Commission adequacy decision of 10 July 2023). You can withdraw consent at any time in the cookie settings. Privacy information: https://policies.google.com/privacy',
           'We load Google Tag Manager from the same provider only if you have consented to both Statistics and Marketing. It manages website tags and processes in particular your IP address and technical browser data (section 25(1) TDDDG, Article 6(1)(a) GDPR).',
@@ -252,7 +409,7 @@ const en: Record<LegalDocumentKey, LegalDocumentTranslation> = {
         ],
       },
       {
-        heading: '8. Meta Pixel and TikTok Pixel',
+        heading: '9. Meta Pixel and TikTok Pixel',
         paragraphs: [
           'Meta Pixel and TikTok Pixel are loaded only with your consent to the Marketing category. They allow Meta and TikTok to attribute visits and actions on this website to marketing campaigns, build audiences and measure advertising effectiveness, processing online identifiers, IP address, browser/device data and page-view and interaction data (section 25(1) TDDDG, Article 6(1)(a) GDPR).',
           'With the same consent we also send the events page view, product view, add to cart, checkout start and purchase directly from our server to Meta (Conversions API) and TikTok (Events API). This transmits your IP address, user agent, the pixel cookies (_fbp, _fbc, _ttp) or ad click IDs, the event value and product, and for purchases your email address as a SHA-256 hash. Page views, product views, cart and checkout events are forwarded without being stored. For purchases we keep the IP and cookie data until payment (at most 30 days) and the resulting event until it has been transmitted, at most 90 days. With Marketing but without Statistics consent we do not store our own reach measurement.',
@@ -260,13 +417,13 @@ const en: Record<LegalDocumentKey, LegalDocumentTranslation> = {
         ],
       },
       {
-        heading: '9. Retention periods',
+        heading: '10. Retention periods',
         paragraphs: [
           'We delete personal data once its purpose ends unless a statutory retention obligation or deletion hold applies. Invoices and associated order and payment data are retained for ten years from the end of the calendar year of issue. Consent records are kept for three years from withdrawal or last change, email logs for 90 days. Uncommissioned upload and quote requests are generally deleted after twelve months; model files are deleted under the shorter periods applicable to them. The complete deletion periods and procedure are set out internally in our deletion and retention concept.',
         ],
       },
       {
-        heading: '10. Your rights',
+        heading: '11. Your rights',
         paragraphs: [
           'Subject to statutory conditions, you have rights of access, rectification, erasure, restriction of processing and data portability. You may withdraw consent at any time with future effect. Contact {email}.',
           'Right to object: Where we process data on the basis of Article 6(1)(f) GDPR, you may object at any time on grounds relating to your particular situation (Article 21 GDPR).',
@@ -275,7 +432,7 @@ const en: Record<LegalDocumentKey, LegalDocumentTranslation> = {
         ],
       },
       {
-        heading: '11. Updates to this policy',
+        heading: '12. Updates to this policy',
         paragraphs: [
           'We update this privacy policy when data processing or legal requirements change. The current version is always available on this page.',
         ],
@@ -403,6 +560,148 @@ const en: Record<LegalDocumentKey, LegalDocumentTranslation> = {
           'I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract of sale of the following goods (*) / for the provision of the following service (*):',
           'Ordered on (*) / received on (*)\nName of consumer(s)\nAddress of consumer(s)\nSignature of consumer(s) (only if this form is notified on paper)\nDate',
           '(*) Delete as appropriate.',
+        ],
+      },
+    ],
+  },
+  contest: {
+    updatedAt: 'Last updated: 7 December 2026',
+    sections: [
+      {
+        heading: '1. Organiser',
+        paragraphs: [
+          'The Christmas Giveaway 2026 (the “giveaway”) is organised by {name}, operator of kaliberbox.de, {street}, {zip} {city}, Germany, email: {email} (“we”). Further details are given in our imprint.',
+        ],
+      },
+      {
+        heading: '2. Scope',
+        paragraphs: [
+          'These terms of participation apply to the giveaway that we run with a giveaway post on our official Instagram account. By taking part, you accept these terms.',
+          'The giveaway is in no way sponsored, endorsed, administered by or associated with Instagram or Meta Platforms Ireland Limited. We alone are your point of contact for all questions about the giveaway.',
+        ],
+      },
+      {
+        heading: '3. Participation period',
+        paragraphs: [
+          'You can take part from the publication of the giveaway post until 23 December 2026 at 11:59 pm German local time (CET) (closing time). The time of your comment as stored by Instagram is decisive. Comments posted after the closing time do not take part.',
+        ],
+      },
+      {
+        heading: '4. Eligibility',
+        paragraphs: [
+          'Natural persons who are at least 18 years old at the time of entry and live in Germany are eligible. You need your own Instagram account.',
+          'We ourselves, persons involved in planning or running the giveaway and relatives living in the same household are excluded.',
+          'Before handing over a prize, we ask you to confirm that you meet these requirements. Only where there are justified doubts do we ask for proof of age and residence, for example an official ID on which all information not needed may be covered. We do not keep a copy and delete any images sent immediately after the check.',
+        ],
+      },
+      {
+        heading: '5. How to take part',
+        paragraphs: [
+          'Taking part is free of charge and does not depend on any purchase. You only bear the usual costs of your internet connection.',
+          'To take part, you must, by the closing time,\n1. follow our official Instagram account,\n2. like the official giveaway post and\n3. comment your preferred calibre under the giveaway post.\nThese requirements must still be met at the time of the draw.',
+          'Sharing the post in your story or tagging other people is voluntary and does not increase your chance of winning.',
+          'Each person may take part only once. Multiple comments do not give additional chances; each person enters the draw with exactly one entry. Your comment must not contain unlawful or offensive content or infringe the rights of others.',
+        ],
+      },
+      {
+        heading: '6. Prizes',
+        paragraphs: [
+          '12 prizes in total will be given away:\n• 2 × one box of your choice from the range available in our online shop kaliberbox.de when the prize is handed over, including the options offered there (calibre, size, box and label colour and optional personalisation),\n• 10 × one voucher worth €10 each for our online shop kaliberbox.de.',
+          'Each person can win at most one prize. The prizes do not include any ammunition, weapons or weapon parts.',
+        ],
+      },
+      {
+        heading: '7. Voucher validity and redemption',
+        paragraphs: [
+          'You receive the voucher as a code by Instagram direct message. It can be redeemed for an order in our online shop kaliberbox.de until 31 December 2027 inclusive. There is no minimum order value.',
+          'The voucher can be redeemed once. Only one voucher code can be used per order, so it cannot be combined with other vouchers or discount codes. The voucher value is applied to the value of the goods, not to shipping costs. If the value of the goods is lower than the voucher value, the unused remainder expires; it is neither paid out nor credited.',
+          'You may pass the voucher code on to other people. Our general terms and conditions apply to the order.',
+        ],
+      },
+      {
+        heading: '8. Random selection of winners',
+        paragraphs: [
+          'The winners are drawn at random on 24 December 2026 from all eligible persons who meet the requirements of section 5. We carry out the draw ourselves using a random number generator; every eligible person has the same chance of winning. The first two persons drawn each receive a box, the ten persons drawn after them each receive a voucher.',
+          'If a person drawn turns out not to meet the requirements, their prize is drawn again using the same procedure.',
+        ],
+      },
+      {
+        heading: '9. Notification of winners',
+        paragraphs: [
+          'We notify the winners after the draw exclusively by Instagram direct message from our official Instagram account.',
+          'We will never ask you to make a payment, to provide bank or credit card details or passwords, or to open links outside kaliberbox.de. Messages from other accounts pretending to be us are fake; please do not reply to them.',
+          'We do not publish the names or usernames of the winners. Under the giveaway post we only state that the draw has taken place and the winners have been notified.',
+        ],
+      },
+      {
+        heading: '10. Response period and redraw',
+        paragraphs: [
+          'Please reply by Instagram direct message within 7 days of our notification and confirm that you meet the eligibility requirements. If you have won a box, also tell us your preferred configuration, your name and a delivery address in Germany.',
+          'If you do not reply within this period or do not meet the requirements, your prize lapses. We then draw it again among the remaining eligible persons using the procedure in section 8; the same response period applies to the newly drawn person.',
+        ],
+      },
+      {
+        heading: '11. Shipping and handover of prizes',
+        paragraphs: [
+          'Vouchers are handed over by Instagram direct message.',
+          'We make the box to your choice and ship it free of charge to your delivery address in Germany. The delivery times stated in the online shop apply to production and delivery. If the variant you want is not available, we offer you equivalent alternatives from the available range to choose from.',
+          'If the box cannot be delivered because of an incorrect or incomplete address and you do not respond to our enquiry within 7 days, the prize lapses.',
+        ],
+      },
+      {
+        heading: '12. Exclusion for manipulation or misuse',
+        paragraphs: [
+          'We may exclude persons from the giveaway and withdraw and reclaim prizes even afterwards if they breach these terms, provide false information (in particular about age or residence), take part via multiple, third-party or fake accounts or by automated means, or manipulate or attempt to manipulate the giveaway in any other way.',
+          'We may delete comments with unlawful or offensive content; they do not take part in the draw. On request we tell you the reason for an exclusion.',
+        ],
+      },
+      {
+        heading: '13. No cash alternative',
+        paragraphs: [
+          'Prizes are not paid out in cash and cannot be exchanged for other goods or services, except for choosing an equivalent alternative under section 11. You cannot transfer your claim to a prize to another person; passing on a voucher code you have received under section 7 is not affected.',
+        ],
+      },
+      {
+        heading: '14. Changes or early termination',
+        paragraphs: [
+          'We may change, suspend or end the giveaway early only for objectively justified reasons, in particular if it cannot be run properly for technical or legal reasons (for example because Instagram blocks the post or our account or changes features) or if manipulation endangers a fair process. We will announce this on this page and on our Instagram account.',
+          'If the giveaway ends early, we draw the prizes, where possible, among the valid entries received up to that point. Changes to these terms that are to your disadvantage do not apply to entries already made unless they are mandatory by law or by order of an authority.',
+        ],
+      },
+      {
+        heading: '15. Liability',
+        paragraphs: [
+          'We are liable without limitation for intent and gross negligence, for damage resulting from injury to life, body or health and under the German Product Liability Act.',
+          'In the event of a slightly negligent breach of an essential obligation whose fulfilment makes the proper running of the giveaway possible in the first place and on whose compliance you may regularly rely, our liability is limited to the foreseeable damage typical for this kind of situation. Otherwise we are not liable for slight negligence.',
+          'These provisions also apply to our legal representatives and vicarious agents. We are not responsible for disruptions caused by Instagram for which we are not responsible, such as outages or hidden comments.',
+        ],
+      },
+      {
+        heading: '16. Data protection',
+        paragraphs: [
+          'To run the giveaway, we as controller process your Instagram username, your comment and its time, and whether you follow our account and have liked the post. For winners we also process the content of direct messages and the confirmation of age and residence; for box winners also name, delivery address and preferred configuration. We do not collect any other data.',
+          'The legal basis is Article 6(1)(b) GDPR (running the giveaway under these terms); tax-relevant records are retained under Article 6(1)(c) GDPR. To ship the box we pass name and delivery address to the carrier (DHL or Hermes). We do not publish the winners.',
+          'We delete the data of participants who did not win by 31 January 2027 at the latest. We delete winners’ contact and shipping data three months after the prize has been handed over unless a statutory retention obligation applies. Your comments, likes and messages on Instagram are also processed by Meta Platforms Ireland Limited under its own responsibility in accordance with its privacy policy.',
+          'You have the rights of access, rectification, erasure, restriction of processing, data portability and objection as well as the right to lodge a complaint with a supervisory authority. If you delete your comment before the draw, you no longer take part. Further information is given in our privacy policy.',
+        ],
+      },
+      {
+        heading: '17. Release of Instagram and Meta',
+        paragraphs: [
+          'By taking part, you release Instagram and Meta Platforms Ireland Limited, to the extent permitted by law, from any responsibility in connection with the giveaway. Please direct all questions, complaints and claims about the giveaway exclusively to us. Your rights under your user relationship with Instagram are not affected.',
+        ],
+      },
+      {
+        heading: '18. Illustrative product images',
+        paragraphs: [
+          'The boxes shown in the giveaway graphics are for decorative purposes only and do not necessarily correspond to the actual product design. The actual appearance of the products can be seen in the reels published on our Instagram account and in the product images in our online shop. The prize is the box in the version you choose from the range under section 6.',
+        ],
+      },
+      {
+        heading: '19. Applicable law',
+        paragraphs: [
+          'The law of the Federal Republic of Germany applies. Mandatory consumer protection provisions of the country in which you have your habitual residence remain unaffected.',
+          'If you have any questions about the giveaway, please contact us at {email}.',
         ],
       },
     ],

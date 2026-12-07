@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getLegalDocument, type LegalDocumentKey } from '../src/legal-texts.js'
+import { getLegalDocument, isContestClosed, type LegalDocumentKey } from '../src/legal-texts.js'
 
 const company = {
   name: 'Muster Shop',
@@ -9,7 +9,7 @@ const company = {
   email: 'shop@example.com',
   withdrawUrl: 'https://shop.example/withdraw',
 }
-const keys: LegalDocumentKey[] = ['imprint', 'privacy', 'terms', 'withdrawal']
+const keys: LegalDocumentKey[] = ['imprint', 'privacy', 'terms', 'withdrawal', 'contest']
 
 describe('legal texts', () => {
   it('fills every company placeholder in every locale', () => {
@@ -44,5 +44,17 @@ describe('legal texts', () => {
       expect(getLegalDocument(locale, 'terms', company), locale).toEqual(en)
     }
     expect(getLegalDocument('de', 'terms', company)).not.toEqual(en)
+  })
+
+  it('has the 19 contest sections in German and English', () => {
+    for (const locale of ['de', 'en']) {
+      expect(getLegalDocument(locale, 'contest', company)?.sections, locale).toHaveLength(19)
+    }
+  })
+
+  it('closes the contest after 23.12.2026 23:59 Berlin time', () => {
+    expect(isContestClosed(new Date('2026-12-23T23:59:59+01:00'))).toBe(false)
+    expect(isContestClosed(new Date('2026-12-23T22:59:59Z'))).toBe(false)
+    expect(isContestClosed(new Date('2026-12-23T23:00:00Z'))).toBe(true)
   })
 })

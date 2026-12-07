@@ -166,7 +166,8 @@
     "privacy": "Privacy",
     "terms": "Terms",
     "withdrawal": "Withdrawal",
-    "guarantee": "Legal guarantee"
+    "guarantee": "Legal guarantee",
+    "contest": "Giveaway – terms of participation"
   },
   "legal": {
     "imprintTitle": "Imprint",
@@ -174,7 +175,10 @@
     "termsTitle": "Terms and conditions",
     "withdrawalTitle": "Cancellation policy",
     "placeholder": "Placeholder: add legal content before going live.",
-    "translationNote": "This translation is for information only. The German version is binding."
+    "translationNote": "This translation is for information only. The German version is binding.",
+    "toc": "Contents",
+    "contestTitle": "Terms of participation: Christmas Giveaway 2026",
+    "contestEnded": "The giveaway has ended. Entries are no longer possible. The terms remain available here while the prizes are handed over."
   },
   "common": {
     "loading": "Loading …",
@@ -242,7 +246,8 @@
       "imprint": "Imprint",
       "privacy": "Privacy policy",
       "terms": "Terms & conditions",
-      "description": "Legal information about the 3D Print Shop."
+      "description": "Legal information about the 3D Print Shop.",
+      "contest": "Terms of participation for the kaliberbox.de Christmas Giveaway 2026 on Instagram: how to enter, prizes, draw and data protection."
     },
     "error": {
       "notFound": "Page not found",

@@ -166,7 +166,8 @@
     "privacy": "Datenschutz",
     "terms": "AGB",
     "withdrawal": "Widerruf",
-    "guarantee": "Gesetzliche Gewährleistung"
+    "guarantee": "Gesetzliche Gewährleistung",
+    "contest": "Gewinnspiel – Teilnahmebedingungen"
   },
   "legal": {
     "imprintTitle": "Impressum",
@@ -174,7 +175,10 @@
     "termsTitle": "Allgemeine Geschäftsbedingungen",
     "withdrawalTitle": "Widerrufsbelehrung",
     "placeholder": "Platzhalter: rechtliche Inhalte vor dem Livegang ergänzen.",
-    "translationNote": "Diese Übersetzung dient nur der Information. Verbindlich ist die deutsche Fassung."
+    "translationNote": "Diese Übersetzung dient nur der Information. Verbindlich ist die deutsche Fassung.",
+    "toc": "Inhaltsverzeichnis",
+    "contestTitle": "Teilnahmebedingungen Weihnachtsgewinnspiel 2026",
+    "contestEnded": "Das Gewinnspiel ist beendet. Eine Teilnahme ist nicht mehr möglich. Die Teilnahmebedingungen bleiben hier für die Abwicklung abrufbar."
   },
   "common": {
     "loading": "Lädt …",
@@ -242,7 +246,8 @@
       "imprint": "Impressum",
       "privacy": "Datenschutzerklärung",
       "terms": "AGB",
-      "description": "Rechtliche Informationen zum 3D Print Shop."
+      "description": "Rechtliche Informationen zum 3D Print Shop.",
+      "contest": "Teilnahmebedingungen für das Instagram-Weihnachtsgewinnspiel 2026 von kaliberbox.de: Ablauf, Gewinne, Auslosung und Datenschutz."
     },
     "error": {
       "notFound": "Seite nicht gefunden",

@@ -166,7 +166,8 @@
     "privacy": "Prywatność",
     "terms": "Regulamin",
     "withdrawal": "Odstąpienie",
-    "guarantee": "Prawny obowiązek zgodności towaru z umową"
+    "guarantee": "Prawny obowiązek zgodności towaru z umową",
+    "contest": "Konkurs – regulamin"
   },
   "legal": {
     "imprintTitle": "Impressum",
@@ -174,7 +175,10 @@
     "termsTitle": "Regulamin",
     "withdrawalTitle": "Prawo odstąpienia",
     "placeholder": "Placeholder: uzupełnij treści prawne przed startem.",
-    "translationNote": "To tłumaczenie ma wyłącznie charakter informacyjny. Wiążąca jest wersja niemiecka."
+    "translationNote": "To tłumaczenie ma wyłącznie charakter informacyjny. Wiążąca jest wersja niemiecka.",
+    "toc": "Spis treści",
+    "contestTitle": "Regulamin konkursu świątecznego 2026",
+    "contestEnded": "Konkurs został zakończony. Udział nie jest już możliwy. Regulamin pozostaje dostępny na czas wydawania nagród."
   },
   "common": {
     "loading": "Ładowanie …",
@@ -242,7 +246,8 @@
       "imprint": "Impressum",
       "privacy": "Polityka prywatności",
       "terms": "Regulamin",
-      "description": "Informacje prawne o 3D Print Shop."
+      "description": "Informacje prawne o 3D Print Shop.",
+      "contest": "Regulamin świątecznego konkursu kaliberbox.de 2026 na Instagramie: zasady udziału, nagrody, losowanie i ochrona danych."
     },
     "error": {
       "notFound": "Nie znaleziono strony",

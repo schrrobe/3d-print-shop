@@ -166,7 +166,8 @@
     "privacy": "Informativa privacy",
     "terms": "Condizioni di vendita",
     "withdrawal": "Recesso",
-    "guarantee": "Garanzia legale"
+    "guarantee": "Garanzia legale",
+    "contest": "Concorso – condizioni di partecipazione"
   },
   "legal": {
     "imprintTitle": "Note legali",
@@ -174,7 +175,10 @@
     "termsTitle": "Condizioni generali di vendita",
     "withdrawalTitle": "Informativa sul diritto di recesso",
     "placeholder": "Segnaposto: aggiungere i contenuti legali prima della pubblicazione.",
-    "translationNote": "Questa traduzione ha solo scopo informativo. Fa fede la versione tedesca."
+    "translationNote": "Questa traduzione ha solo scopo informativo. Fa fede la versione tedesca.",
+    "toc": "Indice",
+    "contestTitle": "Condizioni di partecipazione: concorso di Natale 2026",
+    "contestEnded": "Il concorso è terminato. Non è più possibile partecipare. Le condizioni restano disponibili qui durante la consegna dei premi."
   },
   "common": {
     "loading": "Caricamento …",
@@ -242,7 +246,8 @@
       "imprint": "Note legali",
       "privacy": "Informativa sulla privacy",
       "terms": "Condizioni generali di vendita",
-      "description": "Informazioni legali sul 3D Print Shop."
+      "description": "Informazioni legali sul 3D Print Shop.",
+      "contest": "Condizioni di partecipazione al concorso di Natale 2026 di kaliberbox.de su Instagram: partecipazione, premi, estrazione e protezione dei dati."
     },
     "error": {
       "notFound": "Pagina non trovata",
