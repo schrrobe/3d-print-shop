@@ -42,6 +42,7 @@
     "edit": "Bearbeiten",
     "voucherLabel": "Gutschein ({code})",
     "prepaymentDiscount": "Vorkasse-Rabatt ({percent} %)",
+    "christmasDelivery": "Garantierte Lieferung vor Weihnachten",
     "voucherPlaceholder": "Gutscheincode",
     "voucherApply": "Einlösen",
     "voucherRemove": "Entfernen",
@@ -476,7 +477,7 @@
       "drawingCaption": "Schematische Darstellung, nicht maßstäblich",
       "contentsTitle": "Lieferumfang",
       "contentsText": "Eine leere Patronenbox. Munition ist nicht Bestandteil des Angebots.",
-      "deliveryTime": "Lieferzeit: 3–8 Werktage in Deutschland, 7–14 Werktage in andere Länder, ab Zahlungseingang.",
+      "deliveryTime": "Produktions- und Lieferzeit: ca. 2 Wochen ab Zahlungseingang.",
       "manufacturerTitle": "Hersteller",
       "colorsMissing": "Bitte wähle für jede Zone eine Farbe."
     },
@@ -539,7 +540,8 @@
         "latin": "Bitte nur lateinische Buchstaben verwenden (z. B. Sofia statt София).",
         "city": "Bitte gib deinen Ort ein.",
         "colors": "Bei einem Artikel im Warenkorb fehlt eine Farbe oder sie ist nicht mehr verfügbar. Bitte bearbeite den Artikel im Warenkorb.",
-        "freeBoxColors": "Bitte wähle alle Farben für die Gratis-Box."
+        "freeBoxColors": "Bitte wähle alle Farben für die Gratis-Box.",
+        "christmasDelivery": "Die garantierte Lieferung vor Weihnachten ist nicht mehr verfügbar. Wir haben die Option entfernt, bitte prüfe den Gesamtbetrag."
       },
       "freeBox": {
         "title": "Deine Gratis-50er-Box",

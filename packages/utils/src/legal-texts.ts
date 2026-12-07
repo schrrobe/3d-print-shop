@@ -34,7 +34,7 @@ export const TERMS_PATH = '/legal/terms'
  */
 const de: Partial<Record<LegalDocumentKey, LegalDocumentTranslation>> = {
   terms: {
-    updatedAt: 'Stand: 19.11.2026',
+    updatedAt: 'Stand: 07.12.2026',
     sections: [
       {
         heading: '1. Geltungsbereich',
@@ -82,7 +82,7 @@ const de: Partial<Record<LegalDocumentKey, LegalDocumentTranslation>> = {
       {
         heading: '7. Lieferung',
         paragraphs: [
-          'Wir liefern nach Deutschland, in alle übrigen Mitgliedstaaten der Europäischen Union, in die Schweiz und nach Island. Die Lieferzeit beträgt innerhalb Deutschlands 3 bis 8 Werktage und in die übrigen Lieferländer 7 bis 14 Werktage, jeweils ab vollständigem Zahlungseingang. Bei individuell angefragten Druckaufträgen nennen wir die voraussichtliche Lieferzeit im Angebot. Der Versand erfolgt mit DHL oder Hermes.',
+          'Wir liefern nach Deutschland, in alle übrigen Mitgliedstaaten der Europäischen Union, in die Schweiz und nach Island. Die Lieferzeit einschließlich Produktion beträgt ca. 2 Wochen ab vollständigem Zahlungseingang. Bei individuell angefragten Druckaufträgen nennen wir die voraussichtliche Lieferzeit im Angebot. Der Versand erfolgt mit DHL oder Hermes.',
         ],
       },
       {
@@ -283,7 +283,7 @@ const en: Record<LegalDocumentKey, LegalDocumentTranslation> = {
     ],
   },
   terms: {
-    updatedAt: 'Last updated: 31 October 2026',
+    updatedAt: 'Last updated: 7 December 2026',
     sections: [
       {
         heading: '1. Scope',
@@ -331,7 +331,7 @@ const en: Record<LegalDocumentKey, LegalDocumentTranslation> = {
       {
         heading: '7. Delivery',
         paragraphs: [
-          'We deliver to Germany, all other member states of the European Union, Switzerland and Iceland. Delivery takes 3 to 8 business days within Germany and 7 to 14 business days to the other delivery countries, in each case from receipt of full payment. For individually requested print orders, we state the expected delivery time in the quote. Shipping is by DHL or Hermes.',
+          'We deliver to Germany, all other member states of the European Union, Switzerland and Iceland. Delivery, including production, takes approx. 2 weeks from receipt of full payment. For individually requested print orders, we state the expected delivery time in the quote. Shipping is by DHL or Hermes.',
         ],
       },
       {

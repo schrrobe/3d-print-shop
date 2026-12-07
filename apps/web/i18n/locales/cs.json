@@ -42,6 +42,7 @@
     "edit": "Upravit",
     "voucherLabel": "Slevový kód ({code})",
     "prepaymentDiscount": "Sleva za platbu předem ({percent} %)",
+    "christmasDelivery": "Garantované doručení před Vánoci",
     "voucherPlaceholder": "Slevový kód",
     "voucherApply": "Uplatnit",
     "voucherRemove": "Odebrat",
@@ -476,7 +477,7 @@
       "drawingCaption": "Schéma, ne v měřítku",
       "contentsTitle": "Obsah balení",
       "contentsText": "Jedna prázdná krabička na náboje. Munice není součástí nabídky.",
-      "deliveryTime": "Dodací lhůta: 3–8 pracovních dnů v Německu, 7–14 pracovních dnů do ostatních zemí, od přijetí platby.",
+      "deliveryTime": "Doba výroby a dodání: cca 2 týdny od přijetí platby.",
       "manufacturerTitle": "Výrobce",
       "colorsMissing": "Vyber barvu pro každou zónu."
     },
@@ -539,7 +540,8 @@
         "latin": "Používejte pouze latinková písmena (např. Sofia místo София).",
         "city": "Zadej město.",
         "colors": "U položky v košíku chybí barva nebo už není dostupná. Uprav prosím položku v košíku.",
-        "freeBoxColors": "Vyber všechny barvy pro krabičku zdarma."
+        "freeBoxColors": "Vyber všechny barvy pro krabičku zdarma.",
+        "christmasDelivery": "Garantované doručení před Vánoci už není dostupné. Možnost jsme odebrali, zkontroluj prosím celkovou částku."
       },
       "freeBox": {
         "title": "Tvoje krabička na 50 zdarma",
