@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.31.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.30.0...web-v0.31.0) (2026-12-07)
+
+
+### Features
+
+* **legal:** Teilnahmebedingungen für das Weihnachtsgewinnspiel 2026 ([#160](https://github.com/schrrobe/3d-print-shop/issues/160)) ([74eb42d](https://github.com/schrrobe/3d-print-shop/commit/74eb42de3eb6df5704583f2cee03218e5d991f49))
+* **shop:** garantierte Lieferung vor Weihnachten (+5 €), Lieferzeit 2 Wochen ([#161](https://github.com/schrrobe/3d-print-shop/issues/161)) ([d467c5f](https://github.com/schrrobe/3d-print-shop/commit/d467c5ff3e3556c7dfff977ab2b9d6ef06ae68bc))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/emails bumped to 0.4.6
+    * @print-shop/types bumped to 0.6.0
+    * @print-shop/ui bumped to 0.7.6
+    * @print-shop/utils bumped to 0.12.0
+    * @print-shop/validators bumped to 0.15.0
+
 ## [0.30.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.29.0...web-v0.30.0) (2026-12-04)
 
 

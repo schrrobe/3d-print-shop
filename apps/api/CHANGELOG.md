@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.27.0](https://github.com/schrrobe/3d-print-shop/compare/api-v0.26.0...api-v0.27.0) (2026-12-07)
+
+
+### Features
+
+* **shop:** garantierte Lieferung vor Weihnachten (+5 €), Lieferzeit 2 Wochen ([#161](https://github.com/schrrobe/3d-print-shop/issues/161)) ([d467c5f](https://github.com/schrrobe/3d-print-shop/commit/d467c5ff3e3556c7dfff977ab2b9d6ef06ae68bc))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/emails bumped to 0.4.6
+    * @print-shop/types bumped to 0.6.0
+    * @print-shop/utils bumped to 0.12.0
+    * @print-shop/validators bumped to 0.15.0
+
 ## [0.26.0](https://github.com/schrrobe/3d-print-shop/compare/api-v0.25.0...api-v0.26.0) (2026-11-30)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/schrrobe/3d-print-shop/compare/types-v0.5.1...types-v0.6.0) (2026-12-07)
+
+
+### Features
+
+* **shop:** garantierte Lieferung vor Weihnachten (+5 €), Lieferzeit 2 Wochen ([#161](https://github.com/schrrobe/3d-print-shop/issues/161)) ([d467c5f](https://github.com/schrrobe/3d-print-shop/commit/d467c5ff3e3556c7dfff977ab2b9d6ef06ae68bc))
+
 ## [0.5.1](https://github.com/schrrobe/3d-print-shop/compare/types-v0.5.0...types-v0.5.1) (2026-11-20)
 
 

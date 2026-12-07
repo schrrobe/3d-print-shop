@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.15.0](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.14.1...validators-v0.15.0) (2026-12-07)
+
+
+### Features
+
+* **shop:** garantierte Lieferung vor Weihnachten (+5 €), Lieferzeit 2 Wochen ([#161](https://github.com/schrrobe/3d-print-shop/issues/161)) ([d467c5f](https://github.com/schrrobe/3d-print-shop/commit/d467c5ff3e3556c7dfff977ab2b9d6ef06ae68bc))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/types bumped to 0.6.0
+    * @print-shop/utils bumped to 0.12.0
+
 ## [0.14.1](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.14.0...validators-v0.14.1) (2026-11-20)
 
 
