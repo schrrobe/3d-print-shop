@@ -42,6 +42,7 @@
     "edit": "Modifier",
     "voucherLabel": "Bon de réduction ({code})",
     "prepaymentDiscount": "Remise paiement anticipé ({percent} %)",
+    "christmasDelivery": "Livraison garantie avant Noël",
     "voucherPlaceholder": "Code de réduction",
     "voucherApply": "Utiliser",
     "voucherRemove": "Retirer",
@@ -476,7 +477,7 @@
       "drawingCaption": "Schéma, pas à l’échelle",
       "contentsTitle": "Contenu",
       "contentsText": "Une boîte à cartouches vide. Les munitions ne font pas partie de l’offre.",
-      "deliveryTime": "Délai de livraison : 3 à 8 jours ouvrés en Allemagne, 7 à 14 jours ouvrés vers les autres pays, à compter de la réception du paiement.",
+      "deliveryTime": "Délai de fabrication et de livraison : env. 2 semaines à compter de la réception du paiement.",
       "manufacturerTitle": "Fabricant",
       "colorsMissing": "Veuillez choisir une couleur pour chaque zone."
     },
@@ -539,7 +540,8 @@
         "latin": "Veuillez utiliser uniquement des lettres latines (p. ex. Sofia au lieu de София).",
         "city": "Veuillez saisir votre ville.",
         "colors": "Un article du panier n'a pas de couleur ou sa couleur n'est plus disponible. Veuillez modifier l'article dans le panier.",
-        "freeBoxColors": "Veuillez choisir toutes les couleurs de la boîte offerte."
+        "freeBoxColors": "Veuillez choisir toutes les couleurs de la boîte offerte.",
+        "christmasDelivery": "La livraison garantie avant Noël n’est plus disponible. Nous avons retiré l’option, veuillez vérifier le total."
       },
       "freeBox": {
         "title": "Votre boîte de 50 offerte",

@@ -58,6 +58,10 @@ Packliste listet die Farbkonfiguration je Position.
 
 Deutschland 6,99 €, frei ab 100 €; Ausland 15,00 €, frei ab 100 €; ab 150 € wählt der Kunde im Checkout eine 50er Box gratis (0-€-Position, `packages/utils/src/shipping.ts`).
 
+Garantierte Lieferung vor Weihnachten: +5 € (`Order.christmasDeliveryCents`), nur Lieferland
+Deutschland, buchbar bis 15.12. (Europe/Berlin). Nicht Teil des Warenwerts, also ohne
+Vorkasse-Rabatt, Provision und Dienstleister-Vergütung.
+
 ## RBAC
 
 `shipments:read` / `shipments:write` — shipping (+ production/support lesen); das

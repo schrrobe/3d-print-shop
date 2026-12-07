@@ -42,6 +42,7 @@
     "edit": "Edit",
     "voucherLabel": "Voucher ({code})",
     "prepaymentDiscount": "Prepayment discount ({percent} %)",
+    "christmasDelivery": "Guaranteed delivery before Christmas",
     "voucherPlaceholder": "Voucher code",
     "voucherApply": "Redeem",
     "voucherRemove": "Remove",
@@ -476,7 +477,7 @@
       "drawingCaption": "Schematic, not to scale",
       "contentsTitle": "What's included",
       "contentsText": "One empty cartridge box. Ammunition is not part of the offer.",
-      "deliveryTime": "Delivery time: 3–8 business days in Germany, 7–14 business days to other countries, from receipt of payment.",
+      "deliveryTime": "Production and delivery time: approx. 2 weeks from receipt of payment.",
       "manufacturerTitle": "Manufacturer",
       "colorsMissing": "Please choose a colour for every zone."
     },
@@ -539,7 +540,8 @@
         "latin": "Please use Latin letters only (e.g. Sofia instead of София).",
         "city": "Please enter your city.",
         "colors": "An item in your cart is missing a colour or the colour is no longer available. Please edit the item in your cart.",
-        "freeBoxColors": "Please choose all colours for the free box."
+        "freeBoxColors": "Please choose all colours for the free box.",
+        "christmasDelivery": "Guaranteed delivery before Christmas is no longer available. We removed the option, please check the total."
       },
       "freeBox": {
         "title": "Your free 50 box",
