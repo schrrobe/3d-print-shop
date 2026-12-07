@@ -167,7 +167,8 @@
     "privacy": "Privacy",
     "terms": "Voorwaarden",
     "withdrawal": "Herroeping",
-    "guarantee": "Wettelijke garantie"
+    "guarantee": "Wettelijke garantie",
+    "contest": "Winactie – deelnamevoorwaarden"
   },
   "legal": {
     "imprintTitle": "Colofon",
@@ -175,7 +176,10 @@
     "termsTitle": "Algemene voorwaarden",
     "withdrawalTitle": "Herroepingsrecht",
     "placeholder": "Placeholder: juridische inhoud aanvullen vóór livegang.",
-    "translationNote": "Deze vertaling dient uitsluitend ter informatie. De Duitse versie is bindend."
+    "translationNote": "Deze vertaling dient uitsluitend ter informatie. De Duitse versie is bindend.",
+    "toc": "Inhoudsopgave",
+    "contestTitle": "Deelnamevoorwaarden kerstwinactie 2026",
+    "contestEnded": "De winactie is afgelopen. Deelnemen is niet meer mogelijk. De voorwaarden blijven hier beschikbaar tijdens de afhandeling van de prijzen."
   },
   "common": {
     "loading": "Laden …",
@@ -243,7 +247,8 @@
       "imprint": "Colofon",
       "privacy": "Privacyverklaring",
       "terms": "Algemene voorwaarden",
-      "description": "Juridische informatie over de 3D Print Shop."
+      "description": "Juridische informatie over de 3D Print Shop.",
+      "contest": "Deelnamevoorwaarden voor de kerstwinactie 2026 van kaliberbox.de op Instagram: deelname, prijzen, loting en privacy."
     },
     "error": {
       "notFound": "Pagina niet gevonden",
