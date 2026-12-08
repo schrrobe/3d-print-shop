@@ -64,6 +64,6 @@ export async function portalAccessLog(
       data: { tokenId: req.portalTokenId, action, entityId: entityId ?? null, ip: req.ip ?? null },
     })
   } catch (err) {
-    console.error('portal access log failed', err)
+    console.error('[portal-auth] access log failed:', err)
   }
 }

@@ -498,12 +498,16 @@ export async function processDueOutboxRows(deps: OutboxWorkerDeps): Promise<Outb
         0,
         2000,
       )
-      if (sendError?.retryable && attempts < maxAttempts) {
+      const retry = Boolean(sendError?.retryable && attempts < maxAttempts)
+      const line = `[tracking] ${row.destination} send failed for outbox ${row.id} (attempt ${attempts}/${maxAttempts}): ${message}`
+      if (retry) console.warn(line)
+      else console.error(line)
+      if (retry) {
         await settle({
           status: 'pending',
           nextAttemptAt: computeNextAttemptAt(attempts, now(), deps.random),
           lastError: message,
-          responseCode: sendError.responseCode ?? null,
+          responseCode: sendError?.responseCode ?? null,
           lockUntil: null,
         })
         result.retried += 1

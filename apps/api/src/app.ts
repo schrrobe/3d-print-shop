@@ -32,6 +32,7 @@ import { adminVouchersRouter } from './routes/admin/vouchers.js'
 import { adminSalesChannelsRouter } from './routes/admin/sales-channels.js'
 import { adminProvidersRouter } from './routes/admin/providers.js'
 import { checkoutRouter } from './routes/public/checkout.js'
+import { clientErrorsRouter } from './routes/public/client-errors.js'
 import { deliveryNoticeRouter } from './routes/public/delivery-notice.js'
 import { infoBannerRouter } from './routes/public/info-banner.js'
 import { promoBannerRouter } from './routes/public/promo-banner.js'
@@ -114,6 +115,7 @@ export function createApp(): Express {
   app.use('/api/promo-banner', promoBannerRouter)
   app.use('/api/info-banner', infoBannerRouter)
   app.use('/api/delivery-notice', deliveryNoticeRouter)
+  app.use('/api/client-errors', clientErrorsRouter)
 
   // Admin API (session cookie + RBAC per route)
   app.use('/api/admin', adminMutationLimiter)

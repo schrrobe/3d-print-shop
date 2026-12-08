@@ -140,7 +140,7 @@ export async function generateInvoicePdf(
       )
     } catch (err) {
       console.warn(
-        `GiroCode generation failed for invoice ${invoice.number}, rendering without QR:`,
+        `[invoice] GiroCode generation failed for invoice ${invoice.number}, rendering without QR:`,
         err,
       )
     }
