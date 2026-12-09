@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0](https://github.com/schrrobe/3d-print-shop/compare/utils-v0.12.0...utils-v0.13.0) (2026-12-09)
+
+
+### Features
+
+* **tracking:** Microsoft Clarity mit Projekt-ID in den Tracking-Einstellungen ([#165](https://github.com/schrrobe/3d-print-shop/issues/165)) ([1c25591](https://github.com/schrrobe/3d-print-shop/commit/1c255913b849ca332b59828a34a89d447a33ab0d))
+
 ## [0.12.0](https://github.com/schrrobe/3d-print-shop/compare/utils-v0.11.1...utils-v0.12.0) (2026-12-07)
 
 

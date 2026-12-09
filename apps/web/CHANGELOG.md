@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.32.1](https://github.com/schrrobe/3d-print-shop/compare/web-v0.32.0...web-v0.32.1) (2026-12-09)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/emails bumped to 0.4.7
+    * @print-shop/ui bumped to 0.7.7
+    * @print-shop/utils bumped to 0.13.0
+    * @print-shop/validators bumped to 0.16.0
+
 ## [0.32.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.31.0...web-v0.32.0) (2026-12-09)
 
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.7](https://github.com/schrrobe/3d-print-shop/compare/emails-v0.4.6...emails-v0.4.7) (2026-12-09)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/utils bumped to 0.13.0
+
 ## [0.4.6](https://github.com/schrrobe/3d-print-shop/compare/emails-v0.4.5...emails-v0.4.6) (2026-12-07)
 
 
