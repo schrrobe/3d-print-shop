@@ -80,6 +80,21 @@ describe('trackingSettingsSchema', () => {
     }
   })
 
+  it('Clarity ID is optional, validated and clearable', () => {
+    const base = { metaPixelId: null, ga4MeasurementId: null, gtmContainerId: null }
+    const omitted = trackingSettingsSchema.safeParse(base)
+    expect(omitted.success && omitted.data.clarityProjectId).toBe(undefined)
+    const ok = trackingSettingsSchema.safeParse({ ...base, clarityProjectId: ' abc123defg ' })
+    expect(ok.success && ok.data.clarityProjectId).toBe('abc123defg')
+    const cleared = trackingSettingsSchema.safeParse({ ...base, clarityProjectId: '' })
+    expect(cleared.success && cleared.data.clarityProjectId).toBe(null)
+    for (const bad of ['ABC123DEFG', 'abc', 'abc/../x', 'abc123defg"><script>']) {
+      expect(trackingSettingsSchema.safeParse({ ...base, clarityProjectId: bad }).success).toBe(
+        false,
+      )
+    }
+  })
+
   it('rejects non-string values', () => {
     expect(
       trackingSettingsSchema.safeParse({

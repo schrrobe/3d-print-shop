@@ -158,7 +158,7 @@
     "necessary": "Nécessaires",
     "necessaryText": "Requis pour le panier, le paiement et la langue.",
     "statistics": "Statistiques",
-    "statisticsText": "Google Analytics 4, qui nous aide à améliorer la boutique.",
+    "statisticsText": "Google Analytics 4 et Microsoft Clarity (enregistrement de sessions), qui nous aident à améliorer la boutique.",
     "marketing": "Marketing",
     "marketingText": "Meta Pixel et TikTok Pixel (également côté serveur), pour des publicités plus pertinentes."
   },

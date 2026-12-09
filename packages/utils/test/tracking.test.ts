@@ -11,6 +11,7 @@ const settings = (overrides: Partial<TrackingSettings> = {}): TrackingSettings =
   metaPixelId: null,
   ga4MeasurementId: null,
   gtmContainerId: null,
+  clarityProjectId: null,
   tiktokPixelId: null,
   ...overrides,
 })
@@ -82,6 +83,14 @@ describe('tracking provider mapping', () => {
   it('full consent but only GTM configured → only GTM', () => {
     const s = settings({ gtmContainerId: 'GTM-TEST123' })
     expect(names(allowedProviders(s, acceptAllConsent()))).toEqual(['google-tag-manager'])
+  })
+
+  it('Clarity is statistics-gated like GA4', () => {
+    const s = settings({ clarityProjectId: 'abc123defg' })
+    expect(
+      names(allowedProviders(s, createConsent({ statistics: true, marketing: false }))),
+    ).toEqual(['microsoft-clarity'])
+    expect(allowedProviders(s, createConsent({ statistics: false, marketing: true }))).toEqual([])
   })
 })
 

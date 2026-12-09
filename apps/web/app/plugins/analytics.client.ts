@@ -18,8 +18,8 @@ import { pageEventId } from '~/utils/tracking/page-event'
  * unloaded in place.
  */
 
-/** Cookies set by GA / Meta / TikTok — deleted on consent withdrawal. */
-const TRACKER_COOKIE = /^(_ga|_gid|_gcl|_fbp|_fbc|_ttp|_tt_)/
+/** Cookies set by GA / Meta / TikTok / Clarity — deleted on consent withdrawal. */
+const TRACKER_COOKIE = /^(_ga|_gid|_gcl|_fbp|_fbc|_ttp|_tt_|_clck|_clsk)/
 
 function purgeTrackerCookies(): void {
   const host = location.hostname.split('.')
@@ -91,6 +91,7 @@ export default defineNuxtPlugin(() => {
         metaPixelId: res.metaPixelId ?? null,
         ga4MeasurementId: res.ga4MeasurementId ?? null,
         gtmContainerId: res.gtmContainerId ?? null,
+        clarityProjectId: res.clarityProjectId ?? null,
         tiktokPixelId: res.tiktokPixelId ?? null,
       }
     })
@@ -100,6 +101,7 @@ export default defineNuxtPlugin(() => {
         metaPixelId: null,
         ga4MeasurementId: null,
         gtmContainerId: null,
+        clarityProjectId: null,
         tiktokPixelId: null,
       }
     })
@@ -115,6 +117,17 @@ export default defineNuxtPlugin(() => {
     lastTrackedPath = pathname
     // Same id as the first-party page_view → Meta dedupes pixel vs. CAPI.
     void instance.page({ event_id: pageEventId(pathname) })
+  }
+
+  // Clarity records whole sessions: stop on token-bearing paths, restart after.
+  // Only toggles once the tag exists, so no `start` can precede its own init.
+  let clarityStopped = false
+  function syncClarityRecording(path: string) {
+    const clarity = (window as unknown as { clarity?: (cmd: string) => void }).clarity
+    const stop = isSensitiveTrackingPath(path)
+    if (!clarity || stop === clarityStopped) return
+    clarityStopped = stop
+    clarity(stop ? 'stop' : 'start')
   }
 
   async function syncProviders() {
@@ -136,12 +149,14 @@ export default defineNuxtPlugin(() => {
           { default: googleTagManager },
           { default: metaPixelPlugin },
           { default: tiktokPixelPlugin },
+          { default: clarityPlugin },
         ] = await Promise.all([
           import('analytics'),
           import('@analytics/google-analytics'),
           import('@analytics/google-tag-manager'),
           import('~/utils/analytics/meta-pixel-plugin'),
           import('~/utils/analytics/tiktok-pixel-plugin'),
+          import('~/utils/analytics/clarity-plugin'),
         ])
         // Consent may have changed during the async import window above. A
         // re-entrant syncProviders() triggered by that change bails out on the
@@ -166,6 +181,13 @@ export default defineNuxtPlugin(() => {
           } else if (provider.name === 'meta-pixel') {
             plugins.push(
               metaPixelPlugin({ pixelId: s.metaPixelId as string, enabled }) as AnalyticsPlugin,
+            )
+          } else if (provider.name === 'microsoft-clarity') {
+            plugins.push(
+              clarityPlugin({
+                projectId: s.clarityProjectId as string,
+                enabled,
+              }) as AnalyticsPlugin,
             )
           } else {
             plugins.push(
@@ -220,6 +242,7 @@ export default defineNuxtPlugin(() => {
   router.afterEach((to) => {
     // Exactly one pageview per navigation (lastTrackedPath dedups init + afterEach)
     trackPage(to.fullPath)
+    syncClarityRecording(to.fullPath)
   })
 
   return {

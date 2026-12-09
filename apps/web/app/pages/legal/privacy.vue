@@ -24,7 +24,7 @@ useSeo({
       class="max-w-[42rem] space-y-xl text-body-regular text-secondary"
       data-testid="legal-privacy"
     >
-      <p>Stand: 07.12.2026</p>
+      <p>Stand: 09.12.2026</p>
 
       <section>
         <h2 class="text-heading-small text-primary">1. Verantwortlicher</h2>
@@ -232,7 +232,7 @@ useSeo({
 
       <section>
         <h2 class="text-heading-small text-primary">
-          8. Google Analytics 4, Google Tag Manager und eigene Reichweitenmessung
+          8. Google Analytics 4, Google Tag Manager, Microsoft Clarity und eigene Reichweitenmessung
         </h2>
         <p class="mt-sm">
           Google Analytics 4 wird nur geladen, wenn du in die Kategorie „Statistik“ eingewilligt
@@ -260,6 +260,27 @@ useSeo({
           als auch in „Marketing“ eingewilligt hast. Er dient der Verwaltung von Website-Tags und
           verarbeitet dabei insbesondere deine IP-Adresse und technische Browserdaten.
           Rechtsgrundlage ist deine Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO).
+        </p>
+        <p class="mt-sm">
+          Mit Einwilligung in „Statistik“ setzen wir außerdem Microsoft Clarity ein. Clarity
+          zeichnet auf, wie du den Shop nutzt (Mausbewegungen, Klicks, Scrollen, aufgerufene Seiten)
+          und erstellt daraus Sitzungsaufzeichnungen und Heatmaps; verarbeitet werden dabei
+          insbesondere technische Geräte- und Browserinformationen, deine IP-Adresse und
+          Online-Kennungen (Cookies <code>_clck</code>, <code>_clsk</code>). Eingaben in
+          Formularfeldern werden maskiert, auf Bestell-, Kundenportal- und Admin-Seiten zeichnet
+          Clarity nicht auf. Zweck ist die Verbesserung der Bedienbarkeit unseres Shops.
+          Rechtsgrundlage ist deine Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO).
+          Anbieter ist die Microsoft Ireland Operations Limited, One Microsoft Place, South County
+          Business Park, Leopardstown, Dublin 18, Irland. Eine Verarbeitung kann auch durch die
+          Microsoft Corporation in den USA erfolgen, die unter dem EU-US Data Privacy Framework
+          zertifiziert ist. Weitere Informationen findest du in der
+          <a
+            class="underline"
+            href="https://privacy.microsoft.com/de-de/privacystatement"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Datenschutzerklärung von Microsoft</a
+          >.
         </p>
         <p class="mt-sm">
           Mit Einwilligung in „Statistik“ erfassen wir außerdem mit einer eigenen, auf unserem

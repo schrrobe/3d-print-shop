@@ -29,11 +29,13 @@ const toDto = (
     metaPixelId: string | null
     ga4MeasurementId: string | null
     gtmContainerId: string | null
+    clarityProjectId: string | null
   } | null,
 ) => ({
   metaPixelId: row?.metaPixelId ?? null,
   ga4MeasurementId: row?.ga4MeasurementId ?? null,
   gtmContainerId: row?.gtmContainerId ?? null,
+  clarityProjectId: row?.clarityProjectId ?? null,
 })
 
 adminSettingsRouter.get(
@@ -69,6 +71,9 @@ adminSettingsRouter.put(
           metaPixelId: input.metaPixelId ? 'set' : 'cleared',
           ga4MeasurementId: input.ga4MeasurementId ? 'set' : 'cleared',
           gtmContainerId: input.gtmContainerId ? 'set' : 'cleared',
+          ...(input.clarityProjectId !== undefined && {
+            clarityProjectId: input.clarityProjectId ? 'set' : 'cleared',
+          }),
         },
       )
       res.json({ settings: toDto(row) })

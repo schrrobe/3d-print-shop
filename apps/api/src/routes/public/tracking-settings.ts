@@ -17,6 +17,7 @@ trackingSettingsRouter.get('/', async (_req, res, next) => {
       metaPixelId: row?.metaPixelId ?? null,
       ga4MeasurementId: row?.ga4MeasurementId ?? null,
       gtmContainerId: row?.gtmContainerId ?? null,
+      clarityProjectId: row?.clarityProjectId ?? null,
       tiktokPixelId: env.TIKTOK_PIXEL_CODE || null,
     })
   } catch (err) {

@@ -158,7 +158,7 @@
     "necessary": "Noodzakelijk",
     "necessaryText": "Vereist voor winkelwagen, afrekenen en taalinstelling.",
     "statistics": "Statistiek",
-    "statisticsText": "Google Analytics 4, zodat we de shop kunnen verbeteren.",
+    "statisticsText": "Google Analytics 4 en Microsoft Clarity (sessie-opname), zodat we de shop kunnen verbeteren.",
     "marketing": "Marketing",
     "marketingText": "Meta Pixel en TikTok Pixel (ook server-side), zodat je relevantere advertenties ziet."
   },
