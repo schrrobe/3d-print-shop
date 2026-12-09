@@ -6,7 +6,11 @@ test.describe('gdpr consent', () => {
     // Collect any request to a third-party tracker domain
     const trackerRequests: string[] = []
     page.on('request', (req) => {
-      if (/googletagmanager\.com|google-analytics\.com|connect\.facebook\.net/.test(req.url())) {
+      if (
+        /googletagmanager\.com|google-analytics\.com|connect\.facebook\.net|clarity\.ms/.test(
+          req.url(),
+        )
+      ) {
         trackerRequests.push(req.url())
       }
     })
@@ -14,7 +18,11 @@ test.describe('gdpr consent', () => {
     await expect(page.getByTestId('consent-banner')).toBeVisible()
     // No tracking scripts in the document and no tracker requests before consent
     expect(
-      await page.locator('script[src*="googletagmanager"], script[src*="facebook"]').count(),
+      await page
+        .locator(
+          'script[src*="googletagmanager"], script[src*="facebook"], script[src*="clarity.ms"]',
+        )
+        .count(),
     ).toBe(0)
     expect(trackerRequests).toEqual([])
   })

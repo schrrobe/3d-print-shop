@@ -999,6 +999,7 @@ model ShopSettings {
   metaPixelId      String?
   ga4MeasurementId String?
   gtmContainerId   String?
+  clarityProjectId String?
   /// Server-side marketing destinations (Phase 3). Access TOKENS stay in env —
   /// this row is exposed publicly via /api/tracking-settings, so never store
   /// secrets here, only the enable flags and non-secret pixel/code identifiers.

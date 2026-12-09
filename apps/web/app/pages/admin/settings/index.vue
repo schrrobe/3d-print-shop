@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { PsButton, PsCard, PsInput } from '@print-shop/ui'
 import {
+  CLARITY_PROJECT_ID_REGEX,
   GA4_MEASUREMENT_ID_REGEX,
   GTM_CONTAINER_ID_REGEX,
   META_PIXEL_ID_REGEX,
@@ -22,6 +23,7 @@ interface TrackingSettingsDto {
   metaPixelId: string | null
   ga4MeasurementId: string | null
   gtmContainerId: string | null
+  clarityProjectId: string | null
 }
 
 const auth = useAdminAuthStore()
@@ -31,7 +33,12 @@ const { data, refresh } = await useFetch<{ settings: TrackingSettingsDto }>(
   { credentials: 'include', server: false },
 )
 
-const form = reactive({ metaPixelId: '', ga4MeasurementId: '', gtmContainerId: '' })
+const form = reactive({
+  metaPixelId: '',
+  ga4MeasurementId: '',
+  gtmContainerId: '',
+  clarityProjectId: '',
+})
 const { run, pending: saving } = useAdminAction({ refresh })
 
 watch(
@@ -41,6 +48,7 @@ watch(
     form.metaPixelId = settings.metaPixelId ?? ''
     form.ga4MeasurementId = settings.ga4MeasurementId ?? ''
     form.gtmContainerId = settings.gtmContainerId ?? ''
+    form.clarityProjectId = settings.clarityProjectId ?? ''
   },
   { immediate: true },
 )
@@ -70,6 +78,14 @@ const fields = [
     error: 'Ungültiges Format — Container-ID erwartet, z. B. GTM-AB12CD3',
     hint: 'Wird nur geladen, wenn Statistik- UND Marketing-Consent erteilt sind.',
   },
+  {
+    key: 'clarityProjectId' as const,
+    label: 'Microsoft Clarity Project ID',
+    placeholder: 'abc123defg',
+    regex: CLARITY_PROJECT_ID_REGEX,
+    error: 'Ungültiges Format — Projekt-ID aus Clarity → Settings → Overview, z. B. abc123defg',
+    hint: 'Wird nur nach Statistik-Consent geladen; keine Aufzeichnung auf Bestell-/Portal-/Admin-Seiten.',
+  },
 ]
 
 const fieldError = (key: (typeof fields)[number]['key']): string | undefined => {
@@ -98,6 +114,7 @@ function save() {
           metaPixelId: form.metaPixelId,
           ga4MeasurementId: form.ga4MeasurementId,
           gtmContainerId: form.gtmContainerId,
+          clarityProjectId: form.clarityProjectId,
         },
       }),
     {

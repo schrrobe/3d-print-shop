@@ -1,7 +1,7 @@
 import type { ConsentCategory } from '@print-shop/types'
 
-/** Bump whenever a category's purposes change — stored consents then lapse. 2.0: TikTok + server-side CAPI. */
-export const CONSENT_VERSION = '2.0'
+/** Bump whenever a category's purposes change — stored consents then lapse. 2.0: TikTok + server-side CAPI. 2.1: Microsoft Clarity. */
+export const CONSENT_VERSION = '2.1'
 export const CONSENT_STORAGE_KEY = 'print-shop-consent'
 
 export interface ConsentState {
@@ -58,7 +58,8 @@ export function parseStoredConsent(raw: string | null): ConsentState | null {
       parsed === null ||
       typeof parsed.statistics !== 'boolean' ||
       typeof parsed.marketing !== 'boolean' ||
-      typeof parsed.version !== 'string'
+      // Older version = no decision yet, so the banner asks again.
+      parsed.version !== CONSENT_VERSION
     ) {
       return null
     }

@@ -346,7 +346,7 @@ const en: Record<LegalDocumentKey, LegalDocumentTranslation> = {
     ],
   },
   privacy: {
-    updatedAt: 'Last updated: 7 December 2026',
+    updatedAt: 'Last updated: 9 December 2026',
     sections: [
       {
         heading: '1. Controller',
@@ -401,10 +401,12 @@ const en: Record<LegalDocumentKey, LegalDocumentTranslation> = {
         ],
       },
       {
-        heading: '8. Google Analytics 4, Google Tag Manager and own reach measurement',
+        heading:
+          '8. Google Analytics 4, Google Tag Manager, Microsoft Clarity and own reach measurement',
         paragraphs: [
           'Google Analytics 4 is loaded only with your consent to the Statistics category. It processes usage, page, device/browser, approximate location and online identifier data to measure reach and improve our offering (section 25(1) TDDDG, Article 6(1)(a) GDPR). Provider: Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Processing by Google LLC in the USA may occur; Google LLC is certified under the EU-US Data Privacy Framework (European Commission adequacy decision of 10 July 2023). You can withdraw consent at any time in the cookie settings. Privacy information: https://policies.google.com/privacy',
           'We load Google Tag Manager from the same provider only if you have consented to both Statistics and Marketing. It manages website tags and processes in particular your IP address and technical browser data (section 25(1) TDDDG, Article 6(1)(a) GDPR).',
+          'With Statistics consent we also use Microsoft Clarity. Clarity records how you use the shop (mouse movements, clicks, scrolling, pages visited) and creates session recordings and heatmaps from this, processing in particular technical device and browser information, your IP address and online identifiers (cookies _clck, _clsk). Input in form fields is masked, and Clarity does not record on order, customer portal and admin pages. The purpose is to improve the usability of our shop (section 25(1) TDDDG, Article 6(1)(a) GDPR). Provider: Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland. Processing by Microsoft Corporation in the USA may occur; Microsoft Corporation is certified under the EU-US Data Privacy Framework. You can withdraw consent at any time in the cookie settings. Privacy information: https://privacy.microsoft.com/privacystatement',
           'With Statistics consent we also record page views, product views and cart and checkout events with our own reach measurement stored on our server. For this we store a random visitor ID (ps_vid), a session ID, landing page, language, browser identifier (user agent) and the device type derived from it, the domain of the referring page, campaign parameters (UTM) and click IDs from ad links (fbclid, ttclid, gclid), but no IP address. When you order, we link the session to the order to evaluate campaign effectiveness (section 25(1) TDDDG, Article 6(1)(a) GDPR). We delete the user agent, referring domain and click IDs after 90 days and the events themselves after 395 days.',
         ],
       },

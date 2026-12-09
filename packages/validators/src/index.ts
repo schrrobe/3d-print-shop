@@ -492,6 +492,8 @@ export const consentCategorySchema = z.enum(CONSENT_CATEGORIES)
 export const GA4_MEASUREMENT_ID_REGEX = /^G-[A-Z0-9]{4,14}$/
 export const GTM_CONTAINER_ID_REGEX = /^GTM-[A-Z0-9]{4,10}$/
 export const META_PIXEL_ID_REGEX = /^\d{5,20}$/
+// Clarity project IDs are ~10 lowercase alnum chars; also lands in the tag URL path.
+export const CLARITY_PROJECT_ID_REGEX = /^[a-z0-9]{6,20}$/
 
 /** Empty string or null clears the value; stored as null. Trims whitespace. */
 const optionalTrackingId = (regex: RegExp, message: string) =>
@@ -510,6 +512,11 @@ export const trackingSettingsSchema = z.object({
     GTM_CONTAINER_ID_REGEX,
     'GTM Container ID must match GTM-XXXXXXX',
   ),
+  // Optional: omitted = unchanged, so older API clients keep working.
+  clarityProjectId: optionalTrackingId(
+    CLARITY_PROJECT_ID_REGEX,
+    'Clarity Project ID must be 6-20 lowercase letters/digits',
+  ).optional(),
 })
 export type TrackingSettingsInput = z.infer<typeof trackingSettingsSchema>
 

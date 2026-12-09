@@ -11,6 +11,7 @@ const settings = (overrides: Partial<TrackingSettings> = {}): TrackingSettings =
   metaPixelId: null,
   ga4MeasurementId: null,
   gtmContainerId: null,
+  clarityProjectId: null,
   tiktokPixelId: null,
   ...overrides,
 })
@@ -83,6 +84,14 @@ describe('tracking provider mapping', () => {
     const s = settings({ gtmContainerId: 'GTM-TEST123' })
     expect(names(allowedProviders(s, acceptAllConsent()))).toEqual(['google-tag-manager'])
   })
+
+  it('Clarity is statistics-gated like GA4', () => {
+    const s = settings({ clarityProjectId: 'abc123defg' })
+    expect(
+      names(allowedProviders(s, createConsent({ statistics: true, marketing: false }))),
+    ).toEqual(['microsoft-clarity'])
+    expect(allowedProviders(s, createConsent({ statistics: false, marketing: true }))).toEqual([])
+  })
 })
 
 describe('sensitive tracking paths', () => {
@@ -91,6 +100,7 @@ describe('sensitive tracking paths', () => {
     '/order/PS-2026-1?token=secret',
     '/en/portal/magic-secret',
     '/de/quote/quote-secret',
+    '/it/order/PS-2026-1?token=secret',
     '/support/ticket/ticket-secret',
     '/complaint/REK-1?token=secret',
     '/fr/admin/orders',

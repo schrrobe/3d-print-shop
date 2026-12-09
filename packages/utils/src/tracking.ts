@@ -5,13 +5,15 @@ export interface TrackingSettings {
   metaPixelId: string | null
   ga4MeasurementId: string | null
   gtmContainerId: string | null
+  clarityProjectId: string | null
   /** Same pixel code the server-side TikTok Events API uses (env TIKTOK_PIXEL_CODE). */
   tiktokPixelId: string | null
 }
 
 export interface TrackingProvider {
   /** analytics-lib plugin name */
-  name: 'google-analytics' | 'google-tag-manager' | 'meta-pixel' | 'tiktok-pixel'
+  name:
+    'google-analytics' | 'google-tag-manager' | 'meta-pixel' | 'tiktok-pixel' | 'microsoft-clarity'
   settingKey: keyof TrackingSettings
   allowed: (state: ConsentState | null) => boolean
 }
@@ -21,6 +23,7 @@ export const TRACKING_PROVIDERS: readonly TrackingProvider[] = [
   { name: 'google-tag-manager', settingKey: 'gtmContainerId', allowed: canLoadGtm },
   { name: 'meta-pixel', settingKey: 'metaPixelId', allowed: canLoadMetaPixel },
   { name: 'tiktok-pixel', settingKey: 'tiktokPixelId', allowed: canLoadMetaPixel },
+  { name: 'microsoft-clarity', settingKey: 'clarityProjectId', allowed: canLoadGa4 },
 ] as const
 
 /** Providers that have an ID configured, regardless of consent. */
@@ -47,7 +50,7 @@ const SENSITIVE_TRACKING_PREFIXES = [
 /** Token-bearing customer pages must never be sent to third-party analytics providers. */
 export function isSensitiveTrackingPath(value: string): boolean {
   const pathname = value.split(/[?#]/, 1)[0] || '/'
-  const localeAgnostic = pathname.replace(/^\/(?:de|en|pl|fr|nl|cs)(?=\/|$)/, '') || '/'
+  const localeAgnostic = pathname.replace(/^\/(?:de|en|pl|fr|nl|cs|it)(?=\/|$)/, '') || '/'
   if (localeAgnostic === '/admin') return true
   return SENSITIVE_TRACKING_PREFIXES.some(
     (prefix) => localeAgnostic === prefix.replace(/\/$/, '') || localeAgnostic.startsWith(prefix),

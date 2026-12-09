@@ -18,8 +18,8 @@ import { pageEventId } from '~/utils/tracking/page-event'
  * unloaded in place.
  */
 
-/** Cookies set by GA / Meta / TikTok — deleted on consent withdrawal. */
-const TRACKER_COOKIE = /^(_ga|_gid|_gcl|_fbp|_fbc|_ttp|_tt_)/
+/** Cookies set by GA / Meta / TikTok / Clarity — deleted on consent withdrawal. */
+const TRACKER_COOKIE = /^(_ga|_gid|_gcl|_fbp|_fbc|_ttp|_tt_|_clck|_clsk)/
 
 function purgeTrackerCookies(): void {
   const host = location.hostname.split('.')
@@ -91,6 +91,7 @@ export default defineNuxtPlugin(() => {
         metaPixelId: res.metaPixelId ?? null,
         ga4MeasurementId: res.ga4MeasurementId ?? null,
         gtmContainerId: res.gtmContainerId ?? null,
+        clarityProjectId: res.clarityProjectId ?? null,
         tiktokPixelId: res.tiktokPixelId ?? null,
       }
     })
@@ -100,6 +101,7 @@ export default defineNuxtPlugin(() => {
         metaPixelId: null,
         ga4MeasurementId: null,
         gtmContainerId: null,
+        clarityProjectId: null,
         tiktokPixelId: null,
       }
     })
@@ -136,12 +138,14 @@ export default defineNuxtPlugin(() => {
           { default: googleTagManager },
           { default: metaPixelPlugin },
           { default: tiktokPixelPlugin },
+          { default: clarityPlugin },
         ] = await Promise.all([
           import('analytics'),
           import('@analytics/google-analytics'),
           import('@analytics/google-tag-manager'),
           import('~/utils/analytics/meta-pixel-plugin'),
           import('~/utils/analytics/tiktok-pixel-plugin'),
+          import('~/utils/analytics/clarity-plugin'),
         ])
         // Consent may have changed during the async import window above. A
         // re-entrant syncProviders() triggered by that change bails out on the
@@ -166,6 +170,13 @@ export default defineNuxtPlugin(() => {
           } else if (provider.name === 'meta-pixel') {
             plugins.push(
               metaPixelPlugin({ pixelId: s.metaPixelId as string, enabled }) as AnalyticsPlugin,
+            )
+          } else if (provider.name === 'microsoft-clarity') {
+            plugins.push(
+              clarityPlugin({
+                projectId: s.clarityProjectId as string,
+                enabled,
+              }) as AnalyticsPlugin,
             )
           } else {
             plugins.push(
@@ -217,7 +228,19 @@ export default defineNuxtPlugin(() => {
     immediate: true,
   })
 
-  router.afterEach((to) => {
+  // Clarity snapshots the whole DOM and restarts itself after clarity('stop')
+  // (history wrapper, inactivity restart), so it can't be paused reliably.
+  // Instead a document that shows a token-bearing page never runs Clarity:
+  // crossing that boundary with Clarity on is a full page load.
+  router.beforeEach((to, from) => {
+    if (!enabledState.get('microsoft-clarity')) return
+    if (isSensitiveTrackingPath(to.fullPath) === isSensitiveTrackingPath(from.fullPath)) return
+    window.location.assign(to.fullPath)
+    return false
+  })
+  router.afterEach((to, _from, failure) => {
+    // Aborted navigations (e.g. the Clarity reload above) are no pageview
+    if (failure) return
     // Exactly one pageview per navigation (lastTrackedPath dedups init + afterEach)
     trackPage(to.fullPath)
   })

@@ -57,6 +57,8 @@ describe('consent logic (GDPR opt-in)', () => {
   it('invalidates consent from an older version', () => {
     const stale = { ...acceptAllConsent(), version: '0.9' }
     expect(canLoadTracker('statistics', stale)).toBe(false)
+    // Stored stale consent counts as no decision → banner shows again
+    expect(parseStoredConsent(JSON.stringify(stale))).toBeNull()
   })
 
   it('parses stored consent defensively', () => {
