@@ -53,9 +53,9 @@ uploadsRouter.post('/', sensitiveLimiter, upload.array('files', 5), async (req, 
     const files = (req.files ?? []) as Express.Multer.File[]
     if (files.length === 0) throw badRequest('At least one .stl or .3mf file is required')
 
-    for (const file of files) {
+    for (const [i, file] of files.entries()) {
       const check = validateUploadFile({ filename: file.originalname, sizeBytes: file.size })
-      if (!check.ok) throw badRequest(`Invalid file "${file.originalname}": ${check.error}`)
+      if (!check.ok) throw badRequest(`Invalid file #${i + 1}: ${check.error}`)
       const handle = await open(file.path, 'r')
       const header = new Uint8Array(84)
       try {
@@ -67,7 +67,7 @@ uploadsRouter.post('/', sensitiveLimiter, upload.array('files', 5), async (req, 
             header: header.subarray(0, bytesRead),
           })
         ) {
-          throw badRequest(`Invalid model file content: ${file.originalname}`)
+          throw badRequest(`Invalid model file content: file #${i + 1}`)
         }
       } finally {
         await handle.close()

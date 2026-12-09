@@ -130,6 +130,8 @@ export async function processDueSocialPosts(deps: SocialSchedulerDeps): Promise<
     } catch (err) {
       const message =
         err instanceof SocialPublishError ? `[${err.code}] ${err.message}` : String(err)
+      // No automatic retry: every failure is final until an admin retries
+      console.error(`[social] publish failed for post ${post.id} (${post.platform}): ${message}`)
       await deps.posts.updateMany({
         where: { id: post.id, status: 'publishing', publishRequestId },
         data: { status: 'failed', errorMessage: message.slice(0, 2000), lockUntil: null },

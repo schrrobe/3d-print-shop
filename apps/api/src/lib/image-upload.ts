@@ -75,11 +75,11 @@ export async function validateUploadedImages(
   files: Express.Multer.File[] | Express.Multer.File | undefined,
 ): Promise<void> {
   const list = Array.isArray(files) ? files : files ? [files] : []
-  for (const file of list) {
+  for (const [i, file] of list.entries()) {
     const bytes = await readFile(file.path)
     if (!isAllowedImageSignature(bytes.subarray(0, 12))) {
       await cleanupUploadedFiles(list)
-      throw badRequest(`File content is not a supported image: ${file.originalname}`)
+      throw badRequest(`File content is not a supported image: file #${i + 1}`)
     }
   }
 }

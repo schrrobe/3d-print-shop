@@ -38,6 +38,16 @@ export const trackLimiter = rateLimit({
   message: { error: 'rate_limited', message: 'Too many requests' },
 })
 
+/** Limiter for browser/SSR error reports: caps a crash loop or a flood from one IP. */
+export const clientErrorLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: isProduction ? 10 : 1000,
+  identifier: 'client-errors',
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  message: { error: 'rate_limited', message: 'Too many requests' },
+})
+
 /**
  * Limiter for admin mutations (POST/PATCH/DELETE on /api/admin). Generous —
  * it only caps runaway scripts or abuse of a stolen session, not normal work.

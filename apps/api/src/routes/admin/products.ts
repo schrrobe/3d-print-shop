@@ -82,9 +82,15 @@ function productImageFilePath(url: string): string | null {
   return path.join(productImagesDir, path.basename(cleanUrl))
 }
 
+/** Best-effort delete: an already-missing file is fine, anything else means storage trouble. */
+const unlinkQuietly = (filePath: string) =>
+  unlink(filePath).catch((err: NodeJS.ErrnoException) => {
+    if (err.code !== 'ENOENT') console.warn(`[storage] could not delete ${filePath}:`, err)
+  })
+
 async function unlinkProductImage(url: string): Promise<void> {
   const filePath = productImageFilePath(url)
-  if (filePath) await unlink(filePath).catch(() => {})
+  if (filePath) await unlinkQuietly(filePath)
 }
 
 function productDisplayName(product: {
@@ -311,13 +317,13 @@ adminProductsRouter.post(
         include: { assets: { where: { type: 'glb_preview' } } },
       })
       if (!product) {
-        await unlink(file.path).catch(() => {})
+        await unlinkQuietly(file.path)
         throw notFound('Product not found')
       }
       // one glb_preview per product: replace the asset, unlink previously uploaded files
       for (const old of product.assets) {
         if (old.url.startsWith('/api/models/')) {
-          await unlink(path.join(modelsDir, path.basename(old.url))).catch(() => {})
+          await unlinkQuietly(path.join(modelsDir, path.basename(old.url)))
         }
       }
       const [, asset] = await prisma.$transaction([

@@ -61,6 +61,9 @@ webhooksRouter.post('/stripe', raw({ type: 'application/json' }), async (req, re
           ).count === 1
         if (claimed) {
           if (session.currency !== 'eur' || session.amount_total !== payment.amountCents) {
+            console.error(
+              `[stripe] amount mismatch for ${payment.order.orderNumber} (${event.type}): session ${session.id} ${session.amount_total} ${session.currency} vs payment ${payment.amountCents} eur`,
+            )
             throw badRequest('Stripe session amount or currency does not match the payment')
           }
           await markOrderPaid(payment.orderId, payment.id)
@@ -83,6 +86,10 @@ webhooksRouter.post('/stripe', raw({ type: 'application/json' }), async (req, re
             ),
           )
         }
+      } else {
+        console.warn(
+          `[stripe] ${event.type} for unknown session ${session.id} — no matching payment`,
+        )
       }
     }
 
