@@ -119,17 +119,6 @@ export default defineNuxtPlugin(() => {
     void instance.page({ event_id: pageEventId(pathname) })
   }
 
-  // Clarity records whole sessions: stop on token-bearing paths, restart after.
-  // Only toggles once the tag exists, so no `start` can precede its own init.
-  let clarityStopped = false
-  function syncClarityRecording(path: string) {
-    const clarity = (window as unknown as { clarity?: (cmd: string) => void }).clarity
-    const stop = isSensitiveTrackingPath(path)
-    if (!clarity || stop === clarityStopped) return
-    clarityStopped = stop
-    clarity(stop ? 'stop' : 'start')
-  }
-
   async function syncProviders() {
     if (!consent.hydrated || !settings.value) return
     updateGoogleConsent()
@@ -239,10 +228,21 @@ export default defineNuxtPlugin(() => {
     immediate: true,
   })
 
-  router.afterEach((to) => {
+  // Clarity snapshots the whole DOM and restarts itself after clarity('stop')
+  // (history wrapper, inactivity restart), so it can't be paused reliably.
+  // Instead a document that shows a token-bearing page never runs Clarity:
+  // crossing that boundary with Clarity on is a full page load.
+  router.beforeEach((to, from) => {
+    if (!enabledState.get('microsoft-clarity')) return
+    if (isSensitiveTrackingPath(to.fullPath) === isSensitiveTrackingPath(from.fullPath)) return
+    window.location.assign(to.fullPath)
+    return false
+  })
+  router.afterEach((to, _from, failure) => {
+    // Aborted navigations (e.g. the Clarity reload above) are no pageview
+    if (failure) return
     // Exactly one pageview per navigation (lastTrackedPath dedups init + afterEach)
     trackPage(to.fullPath)
-    syncClarityRecording(to.fullPath)
   })
 
   return {

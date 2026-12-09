@@ -58,7 +58,8 @@ export function parseStoredConsent(raw: string | null): ConsentState | null {
       parsed === null ||
       typeof parsed.statistics !== 'boolean' ||
       typeof parsed.marketing !== 'boolean' ||
-      typeof parsed.version !== 'string'
+      // Older version = no decision yet, so the banner asks again.
+      parsed.version !== CONSENT_VERSION
     ) {
       return null
     }

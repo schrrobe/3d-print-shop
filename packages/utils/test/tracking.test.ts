@@ -100,6 +100,7 @@ describe('sensitive tracking paths', () => {
     '/order/PS-2026-1?token=secret',
     '/en/portal/magic-secret',
     '/de/quote/quote-secret',
+    '/it/order/PS-2026-1?token=secret',
     '/support/ticket/ticket-secret',
     '/complaint/REK-1?token=secret',
     '/fr/admin/orders',

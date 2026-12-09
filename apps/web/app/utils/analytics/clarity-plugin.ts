@@ -4,9 +4,11 @@
  *
  * Clarity records the whole session, so the tag is injected lazily on the first
  * pageview — and pageviews never fire on token-bearing paths — so a visitor who
- * consents on e.g. /order/<token> is not recorded there. Later navigations to
- * such paths stop recording (syncClarityRecording in analytics.client.ts).
+ * consents on e.g. /order/<token> is not recorded there. Navigating into or out
+ * of such paths is a full page load (beforeEach in analytics.client.ts).
  */
+
+import { isSensitiveTrackingPath } from '@print-shop/utils'
 
 type ClarityFn = ((...args: unknown[]) => void) & { q?: unknown[] }
 const clarityWindow = () => window as unknown as { clarity?: ClarityFn }
@@ -39,6 +41,8 @@ export default function clarityPlugin(config: ClarityPluginConfig) {
     name: 'microsoft-clarity',
     config,
     page: () => {
+      // The queued pageview can run after a navigation onto a token-bearing path.
+      if (isSensitiveTrackingPath(location.pathname)) return
       injectClarity(config.projectId)
     },
     // Clarity tracks clicks/scrolls itself; no custom events forwarded.

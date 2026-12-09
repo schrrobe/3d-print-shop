@@ -50,7 +50,7 @@ const SENSITIVE_TRACKING_PREFIXES = [
 /** Token-bearing customer pages must never be sent to third-party analytics providers. */
 export function isSensitiveTrackingPath(value: string): boolean {
   const pathname = value.split(/[?#]/, 1)[0] || '/'
-  const localeAgnostic = pathname.replace(/^\/(?:de|en|pl|fr|nl|cs)(?=\/|$)/, '') || '/'
+  const localeAgnostic = pathname.replace(/^\/(?:de|en|pl|fr|nl|cs|it)(?=\/|$)/, '') || '/'
   if (localeAgnostic === '/admin') return true
   return SENSITIVE_TRACKING_PREFIXES.some(
     (prefix) => localeAgnostic === prefix.replace(/\/$/, '') || localeAgnostic.startsWith(prefix),
