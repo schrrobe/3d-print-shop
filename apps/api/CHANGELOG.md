@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.28.0](https://github.com/schrrobe/3d-print-shop/compare/api-v0.27.0...api-v0.28.0) (2026-12-09)
+
+
+### Features
+
+* **admin:** Fehlerprotokoll erfasst 4xx, Prozessabstürze, Browser- und SSR-Fehler ([#163](https://github.com/schrrobe/3d-print-shop/issues/163)) ([5dc2fbd](https://github.com/schrrobe/3d-print-shop/commit/5dc2fbd698e7d71876e253f327773eb5556f1f1c))
+
 ## [0.27.0](https://github.com/schrrobe/3d-print-shop/compare/api-v0.26.0...api-v0.27.0) (2026-12-07)
 
 
