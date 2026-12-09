@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.16.0](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.15.0...validators-v0.16.0) (2026-12-09)
+
+
+### Features
+
+* **tracking:** Microsoft Clarity mit Projekt-ID in den Tracking-Einstellungen ([#165](https://github.com/schrrobe/3d-print-shop/issues/165)) ([1c25591](https://github.com/schrrobe/3d-print-shop/commit/1c255913b849ca332b59828a34a89d447a33ab0d))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/utils bumped to 0.13.0
+
 ## [0.15.0](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.14.1...validators-v0.15.0) (2026-12-07)
 
 

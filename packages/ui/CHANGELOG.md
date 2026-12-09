@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.7.7](https://github.com/schrrobe/3d-print-shop/compare/ui-v0.7.6...ui-v0.7.7) (2026-12-09)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/utils bumped to 0.13.0
+
 ## [0.7.6](https://github.com/schrrobe/3d-print-shop/compare/ui-v0.7.5...ui-v0.7.6) (2026-12-07)
 
 

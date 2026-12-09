@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.28.1](https://github.com/schrrobe/3d-print-shop/compare/api-v0.28.0...api-v0.28.1) (2026-12-09)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/emails bumped to 0.4.7
+    * @print-shop/utils bumped to 0.13.0
+    * @print-shop/validators bumped to 0.16.0
+
 ## [0.28.0](https://github.com/schrrobe/3d-print-shop/compare/api-v0.27.0...api-v0.28.0) (2026-12-09)
 
 
