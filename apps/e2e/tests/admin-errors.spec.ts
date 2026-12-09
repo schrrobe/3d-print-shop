@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { AdminPage } from '../pages/admin.js'
+import { adminApiContext } from '../helpers/api.js'
 import { gotoHydrated } from '../helpers/hydration.js'
 
 test.describe('admin error log', () => {
@@ -18,6 +19,11 @@ test.describe('admin error log', () => {
       marker,
     )
     await reported
+    // The insert is fire-and-forget after the 204: wait until it is stored
+    const api = await adminApiContext()
+    await expect
+      .poll(async () => JSON.stringify(await (await api.get('/api/admin/errors')).json()))
+      .toContain(marker)
 
     const admin = new AdminPage(page)
     await admin.login()

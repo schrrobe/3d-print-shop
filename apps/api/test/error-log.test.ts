@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { contextOf, installErrorLog, scrub } from '../src/lib/error-log.js'
+import { contextOf, installErrorLog, redactUrls, scrub } from '../src/lib/error-log.js'
 
 describe('error log', () => {
   const { warn, error } = console
@@ -11,6 +11,14 @@ describe('error log', () => {
   it('redacts e-mails and caps length', () => {
     expect(scrub('mail to jane.doe+x@example.co.uk failed')).toBe('mail to ***@*** failed')
     expect(scrub('x'.repeat(5000))).toHaveLength(4000)
+  })
+
+  it('redacts plain and percent-encoded tokens in URLs', () => {
+    const token = 'aB3_-'.repeat(8)
+    const encoded = [...token].map((c) => `%${c.charCodeAt(0).toString(16)}`).join('')
+    expect(redactUrls(`/portal/${token}?x=1`)).toBe('/portal/:token')
+    expect(redactUrls(`/portal/${encoded}`)).toBe('/portal/:token')
+    expect(redactUrls('/bad%E0%A4%A')).toBe('/bad%E0%A4%A')
   })
 
   it('reads the [tag] prefix as context', () => {

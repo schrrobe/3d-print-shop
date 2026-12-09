@@ -17,9 +17,17 @@ export const scrub = (s: string) => s.replace(EMAIL, '***@***').slice(0, MAX_LEN
 /**
  * For URLs from untrusted input: drop query strings and replace long random path
  * segments (portal/quote/ticket tokens are 32+ base64url chars) with `:token`.
+ * Decodes %HH first, so an encoded token cannot slip past.
  */
-export const redactUrls = (s: string) =>
-  s.replace(/\?[^\s"'`)]*/g, '').replace(/[\w-]{32,}/g, ':token')
+export const redactUrls = (s: string) => {
+  let decoded = s
+  try {
+    decoded = decodeURIComponent(s)
+  } catch {
+    // malformed escape: redact the raw text
+  }
+  return decoded.replace(/\?[^\s"'`)]*/g, '').replace(/[\w-]{32,}/g, ':token')
+}
 
 /** `[tracking] foo` → `tracking` — the repo's log-prefix convention. */
 export const contextOf = (message: string) => /^\[([\w:-]+)\]/.exec(message)?.[1] ?? null

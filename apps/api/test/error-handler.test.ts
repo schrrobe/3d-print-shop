@@ -7,6 +7,7 @@ import { ApiError, errorHandler } from '../src/middleware/error.js'
 
 const throwers: Record<string, () => unknown> = {
   '400': () => new ApiError(400, 'bad'),
+  forged: () => new ApiError(400, 'missing\n[api] forged'),
   zod: () => z.object({ a: z.string() }).safeParse({}).error,
   '403': () => new ApiError(403, 'nope'),
   '409': () => new ApiError(409, 'taken'),
@@ -118,6 +119,11 @@ describe('errorHandler logging', () => {
     expect(warn).toHaveBeenCalledWith(
       '[api] GET /api/quotes/:token/decline: 409 Quote already declined',
     )
+  })
+
+  it('flattens newlines in the logged message', async () => {
+    const r = await hit('forged')
+    expect(r.warn).toHaveBeenCalledWith('[api] GET /boom/forged: 400 missing [api] forged')
   })
 
   it('does not log webhook 4xx (unsigned spam has no limiter)', async () => {

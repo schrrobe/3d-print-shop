@@ -482,16 +482,9 @@ export async function processDueOutboxRows(deps: OutboxWorkerDeps): Promise<Outb
       continue
     }
 
+    let responseCode: number
     try {
-      const { responseCode } = await sender.send(payload)
-      await settle({
-        status: 'sent',
-        sentAt: now(),
-        responseCode,
-        lastError: null,
-        lockUntil: null,
-      })
-      result.sent += 1
+      responseCode = (await sender.send(payload)).responseCode
     } catch (err) {
       const sendError = err instanceof TrackingSendError ? err : null
       const message = (sendError ? `[${sendError.code}] ${sendError.message}` : String(err)).slice(
@@ -520,7 +513,12 @@ export async function processDueOutboxRows(deps: OutboxWorkerDeps): Promise<Outb
         })
         result.failed += 1
       }
+      continue
     }
+    // Outside the try: a failed status write must not be logged or retried as a failed send.
+    // The row stays 'sending' until the lock expires, then goes back to pending (destinations dedup).
+    await settle({ status: 'sent', sentAt: now(), responseCode, lastError: null, lockUntil: null })
+    result.sent += 1
   }
 
   return result

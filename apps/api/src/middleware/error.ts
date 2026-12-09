@@ -41,7 +41,7 @@ function reply(
   if (logged) {
     // Some routes carry tokens in the path; cap junk paths so floods stay small
     console.warn(
-      `[api] ${req.method} ${redactUrls(req.path).slice(0, 200)}: ${status} ${body.message}`,
+      `[api] ${req.method} ${redactUrls(req.path).slice(0, 200)}: ${status} ${body.message.replace(/\s+/g, ' ')}`,
     )
   }
   res.status(status).json(body)
@@ -90,7 +90,7 @@ export function errorHandler(err: unknown, req: Request, res: Response, next: Ne
       : reply(req, res, 400, { error: 'bad_request', message: 'Malformed request body' })
   }
 
-  console.error(`[api] Unhandled error on ${req.method} ${req.path}:`, err)
+  console.error(`[api] Unhandled error on ${req.method} ${redactUrls(req.path)}:`, err)
   res.status(500).json({
     error: 'internal_error',
     message: isProduction ? 'Internal server error' : String(err),

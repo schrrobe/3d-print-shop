@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type {
   OutboxPayload,
   TrackingEventSender,
@@ -127,6 +127,28 @@ function failingSender(retryable: boolean): TrackingEventSender {
 }
 
 describe('processDueOutboxRows', () => {
+  it('a failed status write after a successful send is not logged or retried as a send failure', async () => {
+    const row = makeRow()
+    const db = fakeDelegate([row])
+    const update = db.updateMany.bind(db)
+    db.updateMany = async (args) => {
+      if (args.data.status === 'sent') throw new Error('db down')
+      return update(args)
+    }
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+
+    await expect(
+      processDueOutboxRows({ outbox: db, senders: { meta_capi: successSender() } }),
+    ).rejects.toThrow('db down')
+    // stays 'sending' → lock expiry puts it back to pending (destinations dedup on event_id)
+    expect(db.rows[0]!.status).toBe('sending')
+    expect(error).not.toHaveBeenCalled()
+    expect(warn).not.toHaveBeenCalled()
+    error.mockRestore()
+    warn.mockRestore()
+  })
+
   it('sends a due pending row', async () => {
     const row = makeRow()
     const db = fakeDelegate([row])
