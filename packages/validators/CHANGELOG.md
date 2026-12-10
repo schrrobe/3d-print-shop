@@ -1,5 +1,47 @@
 # Changelog
 
+## [0.17.0](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.16.0...validators-v0.17.0) (2026-12-10)
+
+
+### Features
+
+* **admin:** Bestellungen an externe Druckanbieter vergeben ([#119](https://github.com/schrrobe/3d-print-shop/issues/119)) ([0c2b70c](https://github.com/schrrobe/3d-print-shop/commit/0c2b70cf650e599bec76a1897b91dcf751afc045))
+* **admin:** company and bank details in the settings ([#36](https://github.com/schrrobe/3d-print-shop/issues/36)) ([f2d17de](https://github.com/schrrobe/3d-print-shop/commit/f2d17de3c8fbb7a172cb4bf0e0bec812aa661664))
+* **admin:** DHL-Versandlabel direkt aus der Bestellung erstellen ([#122](https://github.com/schrrobe/3d-print-shop/issues/122)) ([a53aead](https://github.com/schrrobe/3d-print-shop/commit/a53aead9f5d2a111e18d29b7af24c9be10d8bd22))
+* **admin:** interne Notiz an Produkten ([#112](https://github.com/schrrobe/3d-print-shop/issues/112)) ([98c7a3b](https://github.com/schrrobe/3d-print-shop/commit/98c7a3b55abf8c94dc584f19171c61641c002590))
+* **admin:** interne Notiz und Tracking-Link an Bestellungen ([#121](https://github.com/schrrobe/3d-print-shop/issues/121)) ([112ed75](https://github.com/schrrobe/3d-print-shop/commit/112ed755c1b1765a0f861aeaeb0e5016d4d025f5))
+* **admin:** Kleinunternehmerregelung (§ 19 UStG) als Einstellung ([#60](https://github.com/schrrobe/3d-print-shop/issues/60)) ([72cab01](https://github.com/schrrobe/3d-print-shop/commit/72cab01da827baa4bd0f33c133fe4168682c3beb))
+* **admin:** Lieferadresse nachträglich ändern ([#123](https://github.com/schrrobe/3d-print-shop/issues/123)) ([5dc25f4](https://github.com/schrrobe/3d-print-shop/commit/5dc25f417f2b94dee1d3b84f2c2da6f84f26135d))
+* **admin:** offene Stripe-Paylinks nachträglich bearbeiten ([#130](https://github.com/schrrobe/3d-print-shop/issues/130)) ([166b2d9](https://github.com/schrrobe/3d-print-shop/commit/166b2d9fa049ed26c3d0c800062f10aaf1f22879))
+* **admin:** Paylinks mit freien Positionen für Kundenanfragen ([#88](https://github.com/schrrobe/3d-print-shop/issues/88)) ([be4edce](https://github.com/schrrobe/3d-print-shop/commit/be4edce2ff4803a688fadf7db090006d38a114be))
+* **admin:** Promo-Banner im Admin an-/ausschalten und Inhalte pflegen ([#76](https://github.com/schrrobe/3d-print-shop/issues/76)) ([3439927](https://github.com/schrrobe/3d-print-shop/commit/34399271e312d0ed4f0908cfbbb6a38864ec0ce0))
+* **admin:** Qualitätsprüfung (/admin/qc) entfernt ([#104](https://github.com/schrrobe/3d-print-shop/issues/104)) ([8eab006](https://github.com/schrrobe/3d-print-shop/commit/8eab006cbb8bb27a9740c23613929b632a48e76d))
+* **checkout:** Auslandsversand nach DHL-Zonen, Lieferung in ganz EU, Schweiz und Island ([#113](https://github.com/schrrobe/3d-print-shop/issues/113)) ([bef6ee3](https://github.com/schrrobe/3d-print-shop/commit/bef6ee33a11b22e0f38024985e867de3decb15a2))
+* **checkout:** Hinweis „Lieferzeit aktuell ca. 4 Wochen“, im Admin schaltbar ([#117](https://github.com/schrrobe/3d-print-shop/issues/117)) ([3b5ee9f](https://github.com/schrrobe/3d-print-shop/commit/3b5ee9faaf4e3abb1c48834929622df5d0963f1c))
+* **checkout:** Versand nach Land und Gratis-50er-Box ab 100 € ([#41](https://github.com/schrrobe/3d-print-shop/issues/41)) ([6a16990](https://github.com/schrrobe/3d-print-shop/commit/6a16990c8b3b3cae643cfa5299e513383e457ce8))
+* **legal:** elektronische Widerrufsfunktion und Rechtstexte-Audit ([#64](https://github.com/schrrobe/3d-print-shop/issues/64)) ([65b04e6](https://github.com/schrrobe/3d-print-shop/commit/65b04e6d6179a2bd4447bbf27331103a82546339))
+* **legal:** elektronische Widerrufsfunktion und Rechtstexte-Audit ([#66](https://github.com/schrrobe/3d-print-shop/issues/66)) ([5e41f57](https://github.com/schrrobe/3d-print-shop/commit/5e41f57a7243831401025943713f51d4f0a24dcc))
+* **shop:** add sales channels for influencer links [skip ci] ([#22](https://github.com/schrrobe/3d-print-shop/issues/22)) ([8367aa6](https://github.com/schrrobe/3d-print-shop/commit/8367aa662ceced3d6001cebe9622b8bba5acfae4))
+* **shop:** Box-Personalisierung mit Namen (+6 € je Box) ([#43](https://github.com/schrrobe/3d-print-shop/issues/43)) ([8bc841e](https://github.com/schrrobe/3d-print-shop/commit/8bc841e30f41757b024d7cc3a9d7642910dd7823))
+* **shop:** eigener Schriftzug auf Deckel und Verschlüssen ([#51](https://github.com/schrrobe/3d-print-shop/issues/51)) ([5847acb](https://github.com/schrrobe/3d-print-shop/commit/5847acb8a0a98e9c2a8b7496a673df1ff6cec1ea))
+* **shop:** garantierte Lieferung vor Weihnachten (+5 €), Lieferzeit 2 Wochen ([#161](https://github.com/schrrobe/3d-print-shop/issues/161)) ([d467c5f](https://github.com/schrrobe/3d-print-shop/commit/d467c5ff3e3556c7dfff977ab2b9d6ef06ae68bc))
+* **shop:** Info-Banner oben im Shop ([#89](https://github.com/schrrobe/3d-print-shop/issues/89)) ([3ce3ba8](https://github.com/schrrobe/3d-print-shop/commit/3ce3ba874f770b8d9a6939aa34a9d3e05dcf68b6))
+* **shop:** Option „Lieferung vor Weihnachten“ (+5 €) im Warenkorb ([#139](https://github.com/schrrobe/3d-print-shop/issues/139)) ([7f96824](https://github.com/schrrobe/3d-print-shop/commit/7f96824218eb572dd3faa02d1df532dbef0ecd6a))
+* **tracking:** Microsoft Clarity mit Projekt-ID in den Tracking-Einstellungen ([#165](https://github.com/schrrobe/3d-print-shop/issues/165)) ([1c25591](https://github.com/schrrobe/3d-print-shop/commit/1c255913b849ca332b59828a34a89d447a33ab0d))
+* **tracking:** storylo tracking parity with server-side conversion events [skip ci] ([#35](https://github.com/schrrobe/3d-print-shop/issues/35)) ([d5d3e6d](https://github.com/schrrobe/3d-print-shop/commit/d5d3e6d7262494c9961c5629cf8aee440333601e))
+
+
+### Reverts
+
+* **shop:** Option „Lieferung vor Weihnachten“ wieder ausgebaut ([#141](https://github.com/schrrobe/3d-print-shop/issues/141)) ([18bf518](https://github.com/schrrobe/3d-print-shop/commit/18bf51838f271bebc2ace05cb4db06535034d862))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/utils bumped to 0.14.0
+
 ## [0.16.0](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.15.0...validators-v0.16.0) (2026-12-09)
 
 
