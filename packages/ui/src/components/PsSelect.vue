@@ -10,9 +10,9 @@ import {
   SelectValue,
   SelectViewport,
 } from 'radix-vue'
-import { useId } from 'vue'
+import { computed, useId } from 'vue'
 
-defineProps<{
+const props = defineProps<{
   label?: string
   options: { value: string; label: string; disabled?: boolean }[]
   placeholder?: string
@@ -24,6 +24,17 @@ defineProps<{
 
 const model = defineModel<string>()
 const id = useId()
+
+// radix-vue throws on <SelectItem value="">: '' is reserved for "show placeholder".
+// Callers use '' for a "none" option, so map it to a sentinel internally.
+const NONE = '__ps-select-none__'
+const hasNone = computed(() => props.options.some((o) => o.value === ''))
+const inner = computed({
+  get: () => (model.value === '' && hasNone.value ? NONE : model.value),
+  set: (v) => {
+    model.value = v === NONE ? '' : v
+  },
+})
 </script>
 
 <template>
@@ -31,7 +42,7 @@ const id = useId()
     <label v-if="label" :for="id" class="text-caption text-secondary">
       {{ label }}<span v-if="required" class="text-brand"> *</span>
     </label>
-    <SelectRoot v-model="model" :disabled="disabled" :required="required" :name="name">
+    <SelectRoot v-model="inner" :disabled="disabled" :required="required" :name="name">
       <SelectTrigger
         :id="id"
         :aria-invalid="error ? 'true' : undefined"
@@ -52,7 +63,7 @@ const id = useId()
             <SelectItem
               v-for="option in options"
               :key="option.value"
-              :value="option.value"
+              :value="option.value || NONE"
               :disabled="option.disabled"
               class="flex cursor-pointer items-center justify-between gap-sm rounded-card px-md py-sm text-body-regular text-primary outline-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 data-[highlighted]:bg-brand data-[highlighted]:text-on-brand"
             >
