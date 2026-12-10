@@ -22,8 +22,15 @@ const products = computed(() => productData.value?.products ?? [])
 const colors = computed(() => colorData.value?.colors ?? [])
 const families = computed(() => groupFamilies(products.value, locale.value))
 
-const chosen = ref(calibers.value[0]?.slug ?? '')
+// shortcut: hand-picked common calibers by slug (prod sortOrders are all 0); move to admin data once sales show the real top 8
+const FEATURED = ['9mm', '45-acp', '357-mag', '22lr', '223', '308', '6-5-creedmoor', '7-62x39']
+const chosen = ref(
+  (calibers.value.find((c) => c.slug === FEATURED[0]) ?? calibers.value[0])?.slug ?? '',
+)
 const chosenCaliber = computed(() => calibers.value.find((c) => c.slug === chosen.value))
+const productsLink = computed(() =>
+  localePath({ path: '/products', query: chosen.value ? { caliber: chosen.value } : {} }),
+)
 
 const chosenFamilies = computed(() =>
   families.value.filter((f) => f.lead.calibers?.some((c) => c.slug === chosen.value)),
@@ -60,25 +67,27 @@ const steps = ['caliber', 'colors', 'print'] as const
         {{ t('shop.home.title') }}
       </h1>
 
-      <div
-        class="mx-auto w-full max-w-[15rem] sm:max-w-[24rem] md:col-start-2 md:row-span-4 md:row-start-1 md:max-w-none md:self-center"
+      <!-- Mobile order: lead, target, CTA, then the picker; md+ places everything on the grid -->
+      <p class="max-w-[34ch] text-[1.125rem] text-ink-2 md:col-start-1 md:row-start-2">
+        {{ t('shop.home.lead') }}
+      </p>
+
+      <!-- Duplicate of the CTA for pointer users who tap the target; the CTA is the accessible link -->
+      <NuxtLink
+        :to="productsLink"
+        tabindex="-1"
+        aria-hidden="true"
+        class="mx-auto block w-full max-w-[15rem] sm:max-w-[24rem] md:col-start-2 md:row-span-4 md:row-start-1 md:max-w-none md:self-center"
+        data-testid="hero-target"
       >
         <ShopTarget :label="chosenCaliber?.name ?? 'kaliberbox'" :sublabel="targetSublabel" />
-      </div>
-
-      <ShopCaliberPicker
-        v-if="calibers.length"
-        v-model="chosen"
-        :calibers="calibers"
-        :legend="t('shop.home.pickLegend')"
-        class="md:col-start-1 md:row-start-3 md:max-w-[36rem]"
-      />
+      </NuxtLink>
 
       <div
         class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5 md:col-start-1 md:row-start-4 md:self-start"
       >
         <NuxtLink
-          :to="localePath({ path: '/products', query: chosen ? { caliber: chosen } : {} })"
+          :to="productsLink"
           class="kb-btn kb-btn-hit w-full text-[1.0625rem] sm:w-auto"
           data-testid="hero-cta-products"
         >
@@ -94,9 +103,14 @@ const steps = ['caliber', 'colors', 'print'] as const
         </p>
       </div>
 
-      <p class="max-w-[34ch] text-[1.125rem] text-ink-2 md:col-start-1 md:row-start-2">
-        {{ t('shop.home.lead') }}
-      </p>
+      <ShopCaliberPicker
+        v-if="calibers.length"
+        v-model="chosen"
+        :calibers="calibers"
+        :legend="t('shop.home.pickLegend')"
+        :featured="FEATURED"
+        class="md:col-start-1 md:row-start-3 md:max-w-[36rem]"
+      />
     </section>
 
     <!-- How it works: three entries in a ruled register -->

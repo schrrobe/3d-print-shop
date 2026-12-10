@@ -4,6 +4,7 @@ import type { ApiCaliberSummary, CaliberGroup } from '~/composables/useCalibers'
 /**
  * Caliber choice as a native radio group (arrow keys, form semantics, SR-friendly),
  * grouped by Kurzwaffe / Langwaffe / Randfeuer. `allLabel` adds an "all calibers" option ('').
+ * `featured` (slugs) collapses the list to those calibers plus the chosen one, with a toggle for all.
  */
 const props = defineProps<{
   calibers: ApiCaliberSummary[]
@@ -11,23 +12,44 @@ const props = defineProps<{
   legendVisible?: boolean
   allLabel?: string
   tone?: 'paper' | 'mirror'
+  featured?: string[]
 }>()
 
 const model = defineModel<string>({ default: '' })
 const { t } = useI18n()
 const name = useId()
 
+const root = ref<HTMLFieldSetElement | null>(null)
+const expanded = ref(false)
+async function toggle() {
+  expanded.value = !expanded.value
+  if (expanded.value) return
+  // Collapsing removes the chips above the button; bring the picker back or the reader is left far down the page
+  await nextTick()
+  root.value?.scrollIntoView({ block: 'nearest' })
+}
+const collapsed = computed(() =>
+  props.calibers.filter((c) => props.featured?.includes(c.slug) || c.slug === model.value),
+)
+const collapsible = computed(
+  () => !!props.featured?.length && collapsed.value.length < props.calibers.length,
+)
+const shown = computed(() =>
+  collapsible.value && !expanded.value ? collapsed.value : props.calibers,
+)
+
 const GROUPS: CaliberGroup[] = ['HANDGUN', 'RIFLE', 'RIMFIRE']
 const grouped = computed(() =>
   GROUPS.map((group) => ({
     group,
-    items: props.calibers.filter((c) => c.group === group),
+    items: shown.value.filter((c) => c.group === group),
   })).filter((g) => g.items.length > 0),
 )
 </script>
 
 <template>
-  <fieldset class="min-w-0" data-testid="caliber-picker">
+  <!-- scroll-my clears the sticky site header when the picker is scrolled back into view -->
+  <fieldset ref="root" class="min-w-0 scroll-my-24" data-testid="caliber-picker">
     <legend :class="props.legendVisible ? 'kb-label mb-3' : 'sr-only'">{{ props.legend }}</legend>
     <div class="flex flex-col gap-2.5">
       <div v-if="props.allLabel" class="flex">
@@ -72,6 +94,21 @@ const grouped = computed(() =>
             <span class="sr-only">({{ t(`shop.caliberGroups.${g.group}`) }})</span>
           </label>
         </div>
+      </div>
+      <div v-if="collapsible" class="flex">
+        <button
+          type="button"
+          class="kb-btn kb-btn-quiet"
+          :aria-expanded="expanded"
+          data-testid="caliber-toggle"
+          @click="toggle"
+        >
+          {{
+            expanded
+              ? t('shop.caliberShowFewer')
+              : t('shop.caliberShowAll', { count: props.calibers.length })
+          }}
+        </button>
       </div>
     </div>
   </fieldset>

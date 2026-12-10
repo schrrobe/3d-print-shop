@@ -412,6 +412,8 @@
         "system": "Systém"
       }
     },
+    "caliberShowAll": "Všechny ráže ({count})",
+    "caliberShowFewer": "Méně ráží",
     "caliberGroups": {
       "HANDGUN": "Krátká zbraň",
       "RIFLE": "Dlouhá zbraň",
