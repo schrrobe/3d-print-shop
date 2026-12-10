@@ -13,7 +13,9 @@ const props = withDefaults(
     caliberLabel: string
     /** Personalisation, drawn above the cartridge */
     name?: string
-    /** Bottleneck cartridge icon instead of the straight-walled one */
+    /** Caliber slug; known calibers get a true-to-shape cartridge outline */
+    caliberSlug?: string
+    /** Fallback for unknown calibers: bottleneck icon instead of the straight-walled one */
     rifle?: boolean
     compact?: boolean
     description?: string
@@ -51,10 +53,16 @@ const latchCenters = computed(() => {
   return latches === 1 ? [w / 2] : [w * 0.25, w * 0.75]
 })
 
-// Icon is drawn in a 24×72 box and scaled to the lid
+// Fallback icons are drawn in a 24×72 box; real cartridges in mm, centred on x = 0
 const ICON_PISTOL = 'M2 30C2 12 7 2 12 2S22 12 22 30ZM2 30H22V66H2ZM0 66H24V71H0Z'
 const ICON_RIFLE = 'M8 24L12 2L16 24ZM8 24V32L3 40V66H21V40L16 32V24M1 66H23V71H1Z'
-const iconScale = computed(() => (lid.value.h * 0.34) / 72)
+const cartridge = computed(() => (props.caliberSlug ? CARTRIDGES[props.caliberSlug] : undefined))
+const icon = computed(() =>
+  cartridge.value
+    ? { d: cartridgePath(cartridge.value), h: cartridge.value.oal, cx: 0 }
+    : { d: props.rifle ? ICON_RIFLE : ICON_PISTOL, h: 72, cx: 12 },
+)
+const iconScale = computed(() => (lid.value.h * 0.34) / icon.value.h)
 const fitWidth = (text: string, max: number) =>
   Math.min(max, (lid.value.w - 28) / (text.length * 0.48))
 const labelSize = computed(() => fitWidth(props.caliberLabel, 40))
@@ -64,7 +72,7 @@ const nameSize = computed(() => (props.name ? fitWidth(props.name, labelSize.val
 // Name / cartridge / caliber as one block, centred in the lid area above the latch
 const layout = computed(() => {
   const gap = lid.value.h * 0.05
-  const iconH = 72 * iconScale.value
+  const iconH = lid.value.h * 0.34
   const nameH = nameSize.value ? nameSize.value + gap : 0
   const top = (lid.value.h - 26) / 2 - (nameH + iconH + gap + labelSize.value) / 2
   return {
@@ -89,6 +97,7 @@ const id = useId()
     data-testid="box-drawing"
     :data-capacity="props.capacity ?? undefined"
     :data-size="size"
+    :data-cartridge="cartridge ? props.caliberSlug : 'generic'"
   >
     <title v-if="props.description" :id="`${id}-desc`">{{ props.description }}</title>
 
@@ -142,8 +151,8 @@ const id = useId()
         {{ props.name }}
       </text>
       <path
-        :d="props.rifle ? ICON_RIFLE : ICON_PISTOL"
-        :transform="`translate(${lid.w / 2 - 12 * iconScale} ${layout.iconY}) scale(${iconScale})`"
+        :d="icon.d"
+        :transform="`translate(${lid.w / 2 - icon.cx * iconScale} ${layout.iconY}) scale(${iconScale})`"
         fill="none"
         :stroke="props.labelHex"
         :stroke-width="2.2 / iconScale"

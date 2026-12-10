@@ -381,6 +381,7 @@ useHead({
               :label-hex="drawingColors.label"
               :caliber-label="caliberName"
               :name="personalizationValid ? personalization.trim() : ''"
+              :caliber-slug="caliber?.slug"
               :rifle="caliber?.group === 'RIFLE'"
               :description="drawingDescription"
             />
