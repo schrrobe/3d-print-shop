@@ -11,6 +11,8 @@ test.describe('animations', () => {
 
   test('choosing a caliber retargets the hero call to action', async ({ page }) => {
     await gotoHydrated(page, '/')
+    // .308 Win is not a featured caliber, so it sits behind the "all calibers" toggle
+    await page.getByTestId('caliber-toggle').click()
     await page.locator('[data-caliber="308-win"]').click()
     const cta = page.getByTestId('hero-cta-products')
     await expect(cta).toContainText('.308 Win')

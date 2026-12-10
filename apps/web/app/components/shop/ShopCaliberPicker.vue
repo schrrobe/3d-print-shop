@@ -19,7 +19,15 @@ const model = defineModel<string>({ default: '' })
 const { t } = useI18n()
 const name = useId()
 
+const root = ref<HTMLFieldSetElement | null>(null)
 const expanded = ref(false)
+async function toggle() {
+  expanded.value = !expanded.value
+  if (expanded.value) return
+  // Collapsing removes the chips above the button; bring the picker back or the reader is left far down the page
+  await nextTick()
+  root.value?.scrollIntoView({ block: 'nearest' })
+}
 const collapsed = computed(() =>
   props.calibers.filter((c) => props.featured?.includes(c.slug) || c.slug === model.value),
 )
@@ -40,7 +48,8 @@ const grouped = computed(() =>
 </script>
 
 <template>
-  <fieldset class="min-w-0" data-testid="caliber-picker">
+  <!-- scroll-my clears the sticky site header when the picker is scrolled back into view -->
+  <fieldset ref="root" class="min-w-0 scroll-my-24" data-testid="caliber-picker">
     <legend :class="props.legendVisible ? 'kb-label mb-3' : 'sr-only'">{{ props.legend }}</legend>
     <div class="flex flex-col gap-2.5">
       <div v-if="props.allLabel" class="flex">
@@ -92,7 +101,7 @@ const grouped = computed(() =>
           class="kb-btn kb-btn-quiet"
           :aria-expanded="expanded"
           data-testid="caliber-toggle"
-          @click="expanded = !expanded"
+          @click="toggle"
         >
           {{
             expanded
