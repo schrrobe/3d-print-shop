@@ -8,6 +8,7 @@ test.describe('box configurator', () => {
     const drawing = page.getByTestId('product-detail').getByTestId('box-drawing')
     await expect(drawing).toBeVisible()
     await expect(drawing).toHaveAttribute('data-capacity', '100')
+    await expect(drawing).toHaveAttribute('data-cartridge', '308-win')
     // no GLB uploaded for seeded boxes → no 3d viewer
     await expect(page.getByTestId('model-viewer')).toHaveCount(0)
   })
