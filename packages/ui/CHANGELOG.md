@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.8.0](https://github.com/schrrobe/3d-print-shop/compare/ui-v0.7.7...ui-v0.8.0) (2026-12-10)
+
+
+### Features
+
+* **admin:** Bestellte Farben und Aufdruck in allen Admin-Ansichten ([#96](https://github.com/schrrobe/3d-print-shop/issues/96)) ([6cf49b5](https://github.com/schrrobe/3d-print-shop/commit/6cf49b58420ad48adbc400a37f8bf820fbf7749f))
+* **admin:** Bestellungen an externe Druckanbieter vergeben ([#119](https://github.com/schrrobe/3d-print-shop/issues/119)) ([0c2b70c](https://github.com/schrrobe/3d-print-shop/commit/0c2b70cf650e599bec76a1897b91dcf751afc045))
+* **admin:** Dashboard-Widgets per Drag & Drop verschieben statt tauschen ([#101](https://github.com/schrrobe/3d-print-shop/issues/101)) ([65c92f1](https://github.com/schrrobe/3d-print-shop/commit/65c92f157451ecb1a6bbf5dc7e9dcbc4a6cf4860))
+* **admin:** Paylinks mit freien Positionen für Kundenanfragen ([#88](https://github.com/schrrobe/3d-print-shop/issues/88)) ([be4edce](https://github.com/schrrobe/3d-print-shop/commit/be4edce2ff4803a688fadf7db090006d38a114be))
+* **admin:** Qualitätsprüfung (/admin/qc) entfernt ([#104](https://github.com/schrrobe/3d-print-shop/issues/104)) ([8eab006](https://github.com/schrrobe/3d-print-shop/commit/8eab006cbb8bb27a9740c23613929b632a48e76d))
+* **admin:** Shop-Produkt im Paylink per Suche auswählen ([#98](https://github.com/schrrobe/3d-print-shop/issues/98)) ([a04073a](https://github.com/schrrobe/3d-print-shop/commit/a04073a857f55d334f913d2034e912438d895c30))
+* **admin:** Tabellen sortierbar, nach Produkt-Speichern zurück zur Liste ([#57](https://github.com/schrrobe/3d-print-shop/issues/57)) ([d01505b](https://github.com/schrrobe/3d-print-shop/commit/d01505b008c845d0b6fc5f27341cc5c3641a516f))
+* **i18n:** Italienisch als Shop-Sprache ([#84](https://github.com/schrrobe/3d-print-shop/issues/84)) ([673fd5c](https://github.com/schrrobe/3d-print-shop/commit/673fd5c0afd6e1fc05f0b925ca5bd444c3434d0e))
+
+
+### Bug Fixes
+
+* **admin:** Navigation auf dem Handy, keine Hydration-Fehler mehr ([#67](https://github.com/schrrobe/3d-print-shop/issues/67)) ([856af28](https://github.com/schrrobe/3d-print-shop/commit/856af28a9530bfe57fd8811cd4019e3befa90778))
+* PsSelect mit leerer Option, In-App-Browser-Rauschen im Fehlerprotokoll ([#167](https://github.com/schrrobe/3d-print-shop/issues/167)) ([7533475](https://github.com/schrrobe/3d-print-shop/commit/7533475d1ab0754a3ec13b06cc188156cb565a1a))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/utils bumped to 0.14.0
+
 ## [0.7.7](https://github.com/schrrobe/3d-print-shop/compare/ui-v0.7.6...ui-v0.7.7) (2026-12-09)
 
 
