@@ -1,14 +1,16 @@
 /**
  * Reports browser errors to the admin error log (POST /api/client-errors).
- * Only real crashes: no 4xx, no cross-origin "Script error.", at most 5 per page load.
+ * Only real crashes: no 4xx, no cross-origin "Script error.", no in-app-browser bridge noise, at most 5 per page load.
  */
 export default defineNuxtPlugin((nuxtApp) => {
   let sent = 0
   const report = (err: unknown) => {
     const status = (err as { statusCode?: number } | null)?.statusCode
     if (sent >= 5 || (status !== undefined && status < 500)) return
-    sent += 1
     const e = err instanceof Error ? err : new Error(String(err))
+    // Android in-app browsers (Instagram, Facebook …) throw this from their own JS bridge, not our code
+    if (e.message.includes('Java object is gone')) return
+    sent += 1
     // path without query: it can carry order tokens
     $fetch('/api/client-errors', {
       method: 'POST',
