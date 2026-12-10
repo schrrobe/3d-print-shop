@@ -4,6 +4,7 @@ import type { ApiCaliberSummary, CaliberGroup } from '~/composables/useCalibers'
 /**
  * Caliber choice as a native radio group (arrow keys, form semantics, SR-friendly),
  * grouped by Kurzwaffe / Langwaffe / Randfeuer. `allLabel` adds an "all calibers" option ('').
+ * `featured` (slugs) collapses the list to those calibers plus the chosen one, with a toggle for all.
  */
 const props = defineProps<{
   calibers: ApiCaliberSummary[]
@@ -11,17 +12,29 @@ const props = defineProps<{
   legendVisible?: boolean
   allLabel?: string
   tone?: 'paper' | 'mirror'
+  featured?: string[]
 }>()
 
 const model = defineModel<string>({ default: '' })
 const { t } = useI18n()
 const name = useId()
 
+const expanded = ref(false)
+const collapsed = computed(() =>
+  props.calibers.filter((c) => props.featured?.includes(c.slug) || c.slug === model.value),
+)
+const collapsible = computed(
+  () => !!props.featured?.length && collapsed.value.length < props.calibers.length,
+)
+const shown = computed(() =>
+  collapsible.value && !expanded.value ? collapsed.value : props.calibers,
+)
+
 const GROUPS: CaliberGroup[] = ['HANDGUN', 'RIFLE', 'RIMFIRE']
 const grouped = computed(() =>
   GROUPS.map((group) => ({
     group,
-    items: props.calibers.filter((c) => c.group === group),
+    items: shown.value.filter((c) => c.group === group),
   })).filter((g) => g.items.length > 0),
 )
 </script>
@@ -72,6 +85,21 @@ const grouped = computed(() =>
             <span class="sr-only">({{ t(`shop.caliberGroups.${g.group}`) }})</span>
           </label>
         </div>
+      </div>
+      <div v-if="collapsible" class="flex">
+        <button
+          type="button"
+          class="kb-btn kb-btn-quiet"
+          :aria-expanded="expanded"
+          data-testid="caliber-toggle"
+          @click="expanded = !expanded"
+        >
+          {{
+            expanded
+              ? t('shop.caliberShowFewer')
+              : t('shop.caliberShowAll', { count: props.calibers.length })
+          }}
+        </button>
       </div>
     </div>
   </fieldset>

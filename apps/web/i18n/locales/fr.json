@@ -412,6 +412,8 @@
         "system": "Système"
       }
     },
+    "caliberShowAll": "Les {count} calibres",
+    "caliberShowFewer": "Moins de calibres",
     "caliberGroups": {
       "HANDGUN": "Arme de poing",
       "RIFLE": "Arme d’épaule",

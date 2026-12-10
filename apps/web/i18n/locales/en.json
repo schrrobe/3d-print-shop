@@ -412,6 +412,8 @@
         "system": "System"
       }
     },
+    "caliberShowAll": "All {count} calibers",
+    "caliberShowFewer": "Fewer calibers",
     "caliberGroups": {
       "HANDGUN": "Handgun",
       "RIFLE": "Rifle",

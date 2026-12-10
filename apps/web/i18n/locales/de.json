@@ -412,6 +412,8 @@
         "system": "System"
       }
     },
+    "caliberShowAll": "Alle {count} Kaliber",
+    "caliberShowFewer": "Weniger Kaliber",
     "caliberGroups": {
       "HANDGUN": "Kurzwaffe",
       "RIFLE": "Langwaffe",

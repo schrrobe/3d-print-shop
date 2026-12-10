@@ -412,6 +412,8 @@
         "system": "Sistema"
       }
     },
+    "caliberShowAll": "Tutti i {count} calibri",
+    "caliberShowFewer": "Meno calibri",
     "caliberGroups": {
       "HANDGUN": "Arma corta",
       "RIFLE": "Arma lunga",
