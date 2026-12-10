@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.33.0...web-v0.34.0) (2026-12-10)
+
+
+### Features
+
+* **shop:** Startseite mobil mit Kauf-Button oben, eingeklappter Kaliberliste ([#169](https://github.com/schrrobe/3d-print-shop/issues/169)) ([840d3c2](https://github.com/schrrobe/3d-print-shop/commit/840d3c259bd3e46a5e0bbc9e2bf78b7fecac80af))
+
 ## [0.33.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.32.1...web-v0.33.0) (2026-12-10)
 
 
