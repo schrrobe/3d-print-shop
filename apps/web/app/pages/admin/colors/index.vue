@@ -22,6 +22,7 @@ interface AdminColor {
   active: boolean
   stockGrams: number | null
   amsSlot: number | null
+  unavailableSlots: ColorZoneSlot[]
 }
 
 const auth = useAdminAuthStore()
@@ -32,12 +33,24 @@ const { data, refresh } = await useFetch<{ colors: AdminColor[] }>('/api/admin/c
 
 const dialogOpen = ref(false)
 const editingId = ref<string | null>(null)
-const form = reactive({ name: '', hex: '#31a871', material: 'PLA', manufacturer: 'Bambu Lab' })
+const form = reactive({
+  name: '',
+  hex: '#31a871',
+  material: 'PLA',
+  manufacturer: 'Bambu Lab',
+  unavailableSlots: [] as ColorZoneSlot[],
+})
 const { run } = useAdminAction({ refresh })
 
 function openCreate() {
   editingId.value = null
-  Object.assign(form, { name: '', hex: '#31a871', material: 'PLA', manufacturer: 'Bambu Lab' })
+  Object.assign(form, {
+    name: '',
+    hex: '#31a871',
+    material: 'PLA',
+    manufacturer: 'Bambu Lab',
+    unavailableSlots: [],
+  })
   dialogOpen.value = true
 }
 
@@ -48,6 +61,7 @@ function openEdit(color: AdminColor) {
     hex: color.hex,
     material: color.material,
     manufacturer: color.manufacturer,
+    unavailableSlots: [...color.unavailableSlots],
   })
   dialogOpen.value = true
 }
@@ -145,6 +159,7 @@ const columns = [
   { key: 'stockGrams', label: 'Bestand (g)', align: 'right' as const },
   { key: 'amsSlot', label: 'AMS', align: 'right' as const },
   { key: 'active', label: 'Status' },
+  { key: 'unavailableSlots', label: 'Nicht verfügbar für' },
   { key: 'actions', label: '' },
 ]
 </script>
@@ -186,6 +201,11 @@ const columns = [
       <template #cell-active="{ value }">
         <PsBadge :variant="value ? 'brand' : 'default'">{{ value ? 'aktiv' : 'inaktiv' }}</PsBadge>
       </template>
+      <template #cell-unavailableSlots="{ value }">
+        <span class="text-caption" data-testid="color-unavailable-slots">
+          {{ (value as ColorZoneSlot[]).map((z) => ZONE_LABELS[z]).join(', ') || '–' }}
+        </span>
+      </template>
       <template #cell-actions="{ row }">
         <span v-if="auth.can('colors:write')" class="flex justify-end gap-xs">
           <PsButton
@@ -214,6 +234,25 @@ const columns = [
         <PsInput v-model="form.hex" label="Hex-Wert" required placeholder="#31a871" />
         <PsInput v-model="form.material" label="Material" required />
         <PsInput v-model="form.manufacturer" label="Hersteller" required />
+        <fieldset class="flex flex-col gap-xs">
+          <legend class="text-label-medium">Nicht verfügbar für</legend>
+          <p class="text-caption text-secondary">
+            Im Shop in dieser Zone durchgestrichen, Kunden sehen einen Hinweis.
+          </p>
+          <label
+            v-for="zone in COLOR_ZONE_SLOTS"
+            :key="zone"
+            class="flex items-center gap-sm text-body-regular"
+          >
+            <input
+              v-model="form.unavailableSlots"
+              type="checkbox"
+              :value="zone"
+              :data-testid="`color-unavailable-${zone}`"
+            />
+            {{ ZONE_LABELS[zone] }}
+          </label>
+        </fieldset>
         <PsButton type="submit" data-testid="save-color">{{
           editingId ? 'Speichern' : 'Anlegen'
         }}</PsButton>

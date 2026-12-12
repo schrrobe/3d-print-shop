@@ -71,6 +71,8 @@ export interface ApiColor {
   manufacturer: string
   active: boolean
   outOfStock?: boolean
+  /** Zones this colour cannot currently be printed in */
+  unavailableSlots?: ColorZoneSlot[]
 }
 
 export function pickTranslation(product: ApiProduct, locale: string): ApiTranslation {

@@ -1,5 +1,5 @@
 import type { ConfigurationZone } from '@print-shop/ui'
-import type { ColorSelection } from '@print-shop/types'
+import type { ColorSelection, ColorZoneSlot } from '@print-shop/types'
 import type { Ref } from 'vue'
 import { computed, ref, watch } from 'vue'
 import type { ApiColor, ApiProduct } from '~/composables/useShop'
@@ -61,15 +61,19 @@ export function useProductConfiguration(options: UseProductConfigurationOptions)
       .filter((name): name is string => Boolean(name)),
   )
 
-  function isColorUnavailable(color: ApiColor | undefined) {
-    return color ? color.outOfStock === true || color.active === false : false
+  function isColorUnavailable(color: ApiColor | undefined, slot: ColorZoneSlot) {
+    return color
+      ? color.outOfStock === true ||
+          color.active === false ||
+          Boolean(color.unavailableSlots?.includes(slot))
+      : false
   }
 
   const unavailableZones = computed(() =>
     options.product.value.colorSlots
       .map((zone) => {
         const color = options.colors.value.find((c) => c.id === selection.value[zone.slot])
-        const unavailable = isColorUnavailable(color)
+        const unavailable = isColorUnavailable(color, zone.slot)
         return { slot: zone.slot, label: zone.label, colorName: color?.name ?? '', unavailable }
       })
       .filter((z) => z.unavailable),
@@ -83,7 +87,7 @@ export function useProductConfiguration(options: UseProductConfigurationOptions)
         label: zone.label,
         colorName: color?.name ?? '',
         hex: color?.hex ?? '#000000',
-        unavailable: isColorUnavailable(color),
+        unavailable: isColorUnavailable(color, zone.slot),
       }
     }),
   )

@@ -403,6 +403,8 @@ model Color {
   minStockGrams Int?
   /// „Aktuell nicht verfügbar": bleibt im Shop sichtbar, aber nicht wählbar (active=false versteckt komplett)
   outOfStock    Boolean @default(false)
+  /// Zonen, in denen die Farbe nicht verfügbar ist (z. B. nur Beschriftung): wie outOfStock, aber pro Zone
+  unavailableSlots ColorZoneSlot[] @default([])
 
   defaultForSlots ProductColorSlot[]
   filamentSpools  FilamentSpool[]

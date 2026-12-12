@@ -30,6 +30,7 @@ interface ColorInfo {
   name: string
   active: boolean
   outOfStock: boolean
+  unavailableSlots: string[]
 }
 
 /** Pure aggregation — exported for unit tests. */
@@ -65,9 +66,14 @@ export function aggregatePopularConfigurations(
           name: color?.name ?? 'Unbekannt',
         }
       })
-      const available = Object.values(entry.selection).every((colorId) => {
+      const available = Object.entries(entry.selection).every(([slot, colorId]) => {
         const color = colorById.get(colorId)
-        return color != null && color.active && !color.outOfStock
+        return (
+          color != null &&
+          color.active &&
+          !color.outOfStock &&
+          !color.unavailableSlots.includes(slot)
+        )
       })
       return { selectedColors: entry.selection, count: entry.count, swatches, available }
     })
@@ -96,7 +102,14 @@ export async function popularConfigurationsForProduct(
       select: { colorSelection: true },
     }),
     prisma.color.findMany({
-      select: { id: true, hex: true, name: true, active: true, outOfStock: true },
+      select: {
+        id: true,
+        hex: true,
+        name: true,
+        active: true,
+        outOfStock: true,
+        unavailableSlots: true,
+      },
     }),
   ])
 
