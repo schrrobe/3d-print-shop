@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.30.0](https://github.com/schrrobe/3d-print-shop/compare/api-v0.29.0...api-v0.30.0) (2026-12-12)
+
+
+### Features
+
+* **colors:** Farbe pro Zone als nicht verfügbar markieren ([#173](https://github.com/schrrobe/3d-print-shop/issues/173)) ([0f88198](https://github.com/schrrobe/3d-print-shop/commit/0f88198520cb89ef70ba866caef91a957c5931f7))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/validators bumped to 0.18.0
+
 ## [0.29.0](https://github.com/schrrobe/3d-print-shop/compare/api-v0.28.1...api-v0.29.0) (2026-12-10)
 
 

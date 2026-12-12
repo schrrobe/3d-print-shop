@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.35.1](https://github.com/schrrobe/3d-print-shop/compare/web-v0.35.0...web-v0.35.1) (2026-12-12)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/validators bumped to 0.18.0
+
 ## [0.35.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.34.0...web-v0.35.0) (2026-12-12)
 
 
