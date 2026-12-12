@@ -39,8 +39,9 @@ configurationsRouter.post('/', sensitiveLimiter, async (req, res, next) => {
     const existing = existingRows.find(
       (row) => canonicalColorSelection(row.selectedColors as Record<string, string>) === canonical,
     )
-    const shareToken = existing?.shareToken
-      ?? (
+    const shareToken =
+      existing?.shareToken ??
+      (
         await prisma.savedConfiguration.create({
           data: {
             productId: product.id,
@@ -71,13 +72,25 @@ configurationsRouter.get('/:shareToken', async (req, res, next) => {
     const selection = configuration.selectedColors as Record<string, string>
     const colors = await prisma.color.findMany({
       where: { id: { in: Object.values(selection) } },
-      select: { id: true, name: true, hex: true, active: true, outOfStock: true },
+      select: {
+        id: true,
+        name: true,
+        hex: true,
+        active: true,
+        outOfStock: true,
+        unavailableSlots: true,
+      },
     })
     const colorById = new Map(colors.map((c) => [c.id, c]))
     const availability = Object.fromEntries(
       Object.entries(selection).map(([slot, colorId]) => {
         const color = colorById.get(colorId)
-        const state = !color || !color.active ? 'unavailable' : color.outOfStock ? 'out_of_stock' : 'ok'
+        const state =
+          !color || !color.active
+            ? 'unavailable'
+            : color.outOfStock || (color.unavailableSlots as string[]).includes(slot)
+              ? 'out_of_stock'
+              : 'ok'
         return [slot, state]
       }),
     )

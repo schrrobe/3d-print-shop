@@ -22,8 +22,8 @@ function select(slot: ColorZoneSlot, colorId: string) {
 function chosen(slot: ColorZoneSlot) {
   return props.colors.find((c) => c.id === model.value[slot])
 }
-function unavailable(c: ApiColor) {
-  return Boolean(c.outOfStock) || !c.active
+function unavailable(c: ApiColor, slot: ColorZoneSlot) {
+  return Boolean(c.outOfStock) || !c.active || Boolean(c.unavailableSlots?.includes(slot))
 }
 // Light swatches need a dark tick, dark ones a light tick
 function tickClass(hex: string) {
@@ -43,7 +43,7 @@ function tickClass(hex: string) {
         <span class="font-bold">{{ zone.label }}</span>
         <span class="text-ink-2" aria-live="polite">
           {{ chosen(zone.slot)?.name ?? t('shop.configurator.noColor') }}
-          <template v-if="chosen(zone.slot) && unavailable(chosen(zone.slot)!)">
+          <template v-if="chosen(zone.slot) && unavailable(chosen(zone.slot)!, zone.slot)">
             · <span class="font-semibold text-warn">{{ t('configurator.unavailableShort') }}</span>
           </template>
         </span>
@@ -61,7 +61,7 @@ function tickClass(hex: string) {
           :style="{ backgroundColor: color.hex }"
           :aria-pressed="model[zone.slot] === color.id"
           :aria-label="
-            unavailable(color)
+            unavailable(color, zone.slot)
               ? `${color.name} (${t('configurator.unavailableShort')})`
               : color.name
           "
@@ -70,7 +70,7 @@ function tickClass(hex: string) {
           @click="select(zone.slot, color.id)"
         >
           <svg
-            v-if="unavailable(color)"
+            v-if="unavailable(color, zone.slot)"
             class="absolute inset-0 size-full"
             viewBox="0 0 10 10"
             preserveAspectRatio="none"

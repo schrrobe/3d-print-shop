@@ -409,6 +409,7 @@ export const colorCreateSchema = z.object({
   active: z.boolean().default(true),
   stockGrams: z.number().int().min(0).nullable().optional(),
   amsSlot: z.number().int().min(1).max(16).nullable().optional(),
+  unavailableSlots: z.array(colorZoneSlotSchema).optional(),
 })
 
 export const colorUpdateSchema = colorCreateSchema.partial()
