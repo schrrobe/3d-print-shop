@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.34.0...web-v0.35.0) (2026-12-12)
+
+
+### Features
+
+* **shop:** Patronen-Silhouette pro Kaliber nach echten Maßen ([#171](https://github.com/schrrobe/3d-print-shop/issues/171)) ([fa2d43f](https://github.com/schrrobe/3d-print-shop/commit/fa2d43fb9539c61f14d981a27038b1f2282cf48d))
+
 ## [0.34.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.33.0...web-v0.34.0) (2026-12-10)
 
 
