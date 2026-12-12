@@ -56,7 +56,12 @@ const latchCenters = computed(() => {
 // Fallback icons are drawn in a 24×72 box; real cartridges in mm, centred on x = 0
 const ICON_PISTOL = 'M2 30C2 12 7 2 12 2S22 12 22 30ZM2 30H22V66H2ZM0 66H24V71H0Z'
 const ICON_RIFLE = 'M8 24L12 2L16 24ZM8 24V32L3 40V66H21V40L16 32V24M1 66H23V71H1Z'
-const cartridge = computed(() => (props.caliberSlug ? CARTRIDGES[props.caliberSlug] : undefined))
+// hasOwn: slugs like "constructor" must not hit Object.prototype
+const cartridge = computed(() =>
+  props.caliberSlug && Object.hasOwn(CARTRIDGES, props.caliberSlug)
+    ? CARTRIDGES[props.caliberSlug]
+    : undefined,
+)
 const icon = computed(() =>
   cartridge.value
     ? { d: cartridgePath(cartridge.value), h: cartridge.value.oal, cx: 0 }
