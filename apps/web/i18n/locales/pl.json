@@ -24,6 +24,11 @@
       "insert": "Podgląd przedstawia wkład na {count} nabojów.",
       "open": "Otwórz pudełko",
       "close": "Zamknij pudełko",
+      "slideOut": "Wysuń wkład",
+      "slideIn": "Wsuń wkład",
+      "showInsert": "Pokaż wkład",
+      "disassemble": "Rozłóż na części",
+      "assemble": "Złóż ponownie",
       "reset": "Resetuj widok 3D",
       "hint": "Podgląd 3D · Obracaj przeciąganiem lub strzałkami · Powiększaj kółkiem myszy lub +/−"
     }

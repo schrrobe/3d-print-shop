@@ -24,6 +24,11 @@
       "insert": "The preview shows the {count}-round insert.",
       "open": "Open box",
       "close": "Close box",
+      "slideOut": "Slide insert out",
+      "slideIn": "Slide insert in",
+      "showInsert": "Show insert",
+      "disassemble": "Take apart",
+      "assemble": "Reassemble",
       "reset": "Reset 3D view",
       "hint": "3D preview · Drag or use arrow keys to rotate · Zoom with the wheel or +/−"
     }

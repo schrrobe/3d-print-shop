@@ -24,6 +24,11 @@
       "insert": "L’anteprima mostra l’inserto per {count} cartucce.",
       "open": "Apri scatola",
       "close": "Chiudi scatola",
+      "slideOut": "Estrai inserto",
+      "slideIn": "Reinserisci inserto",
+      "showInsert": "Mostra inserto",
+      "disassemble": "Smonta",
+      "assemble": "Rimonta",
       "reset": "Ripristina vista 3D",
       "hint": "Anteprima 3D · Trascina o usa le frecce per ruotare · Zoom con la rotellina o +/−"
     }

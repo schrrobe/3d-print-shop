@@ -97,9 +97,13 @@ git remote add origin https://github.com/<user>/3d-print-shop.git && git push -u
   `true` kennzeichnet Näherungen bei fehlender oder abweichender 3MF-Vorlage.
   Neue Produkte erhalten bis zur Zuordnung eine schematische Ansicht nach Kapazität
   und Kalibergruppe. Die Vorschau verändert keine Bestell- oder Versanddaten.
-  Das Material `Printed` zeigt
-  die gewählten Farben und die Beschriftung. Der Einsatz bleibt dunkel. Die Animation
-  `Open` bewegt Verschlüsse und Deckel. Beim Schließen läuft sie rückwärts.
+  Das Material `Printed` zeigt die gewählten Farben und die Beschriftung.
+  „Einsatz herausziehen“ öffnet die Box und schiebt den dunklen Einsatz zur Seite.
+  „Box zerlegen“ trennt zusätzlich Deckel, Verschlüsse und ggf. beide Einsätze.
+  „Zusammenbauen“ führt zur offenen Box zurück. „Box schließen“ ist jederzeit möglich.
+  `apps/web/app/utils/boxMotion.ts` ergänzt die GLB-Animation `Open` anhand der
+  Modellmaße. Die Knoten `Insert0`, `Insert1` liegen neben `Lid` und die Verschlüsse
+  `Latch0`, `Latch1` unter `Lid`. Die jeweils zweiten Teile sind optional.
   Ohne WebGL oder bei Ladefehlern bleibt die interaktive SVG-Zeichnung sichtbar.
 - **Zusätzliche 3D-Modelle** lassen sich im Admin unter „3D-Modell“ als GLB hochladen.
   Die API liefert sie aus `UPLOAD_DIR/models/` über `GET /api/models/:filename` aus.

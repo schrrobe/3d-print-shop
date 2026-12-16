@@ -24,6 +24,11 @@
       "insert": "Het voorbeeld toont de inzet voor {count} patronen.",
       "open": "Doos openen",
       "close": "Doos sluiten",
+      "slideOut": "Inzet uitschuiven",
+      "slideIn": "Inzet inschuiven",
+      "showInsert": "Inzet tonen",
+      "disassemble": "Uit elkaar halen",
+      "assemble": "In elkaar zetten",
       "reset": "3D-weergave herstellen",
       "hint": "3D-voorbeeld · Draai door te slepen of met de pijltjestoetsen · Zoom met het muiswiel of +/−"
     }
