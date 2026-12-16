@@ -94,6 +94,7 @@ function navigate(event: KeyboardEvent) {
       view.phi += Math.PI / 12
       break
     case '+':
+    case '=':
       view.radius /= 1.15
       break
     case '-':
@@ -132,6 +133,7 @@ function dispose() {
 
 function fallback() {
   ready.value = false
+  moving.value = false
   emit('ready', false)
   dispose()
 }

@@ -103,7 +103,8 @@ export function boxProfile({
   calibers,
 }: Pick<ApiProduct, 'slug' | 'capacity' | 'calibers'>) {
   const match = Object.hasOwn(profiles, slug) ? profiles[slug] : undefined
-  if (match && (capacity == null || capacity === match[1])) {
+  // Multi-insert boxes ('50/60') match any of their listed counts.
+  if (match && (capacity == null || String(match[1]).split('/').includes(String(capacity)))) {
     const [model, count, approximate = false] = match
     return {
       size: model.startsWith('double-') ? 'double' : 'single',
