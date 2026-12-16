@@ -21,7 +21,11 @@
       "production": "Jede Box wird im 3D-Druck hergestellt. Dabei sind feine Schichtlinien und leichte Strukturen an der Oberfläche sichtbar, das ist bei diesem Verfahren üblich. Funktion, Stabilität und Haltbarkeit leiden darunter nicht."
     },
     "viewer": {
-      "hint": "Ziehen zum Drehen · Scrollen zum Zoomen"
+      "insert": "Die Vorschau zeigt den Einsatz für {count} Patronen.",
+      "open": "Box öffnen",
+      "close": "Box schließen",
+      "reset": "3D-Ansicht zurücksetzen",
+      "hint": "3D · Drehen durch Ziehen oder mit Pfeiltasten · Zoom mit Mausrad oder +/−"
     }
   },
   "cart": {

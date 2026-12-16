@@ -1,21 +1,171 @@
 import { expect, test } from '@playwright/test'
 import { ShopPage } from '../pages/shop.js'
+import { adminApiContext } from '../helpers/api.js'
 import { gotoHydrated } from '../helpers/hydration.js'
 
 test.describe('box configurator', () => {
-  test('renders the live box drawing instead of a placeholder 3d model', async ({ page }) => {
+  for (const [slug, model, count, size] of [
+    ['patronenbox-12-gauge-30-shells', 'double-t4-30', '30', 'large'],
+    ['patronenbox-22lr-120-112-105-rounds', 'single-t1-120', '120/112/105', 'medium'],
+  ] as const) {
+    test(`matches the ${count} insert and lid even without a capacity field`, async ({ page }) => {
+      const admin = await adminApiContext()
+      let id: string | undefined
+      try {
+        const response = await admin.post('/api/admin/products', {
+          data: {
+            slug,
+            priceCents: 999,
+            active: true,
+            capacity: null,
+            colorSlots: [],
+            translations: [{ locale: 'de', name: 'Testbox', description: '' }],
+          },
+        })
+        expect(response.status()).toBe(201)
+        id = (await response.json()).product.id
+        const request = page.waitForRequest(`**/models/boxes/${model}.glb`)
+        await gotoHydrated(page, `/products/${slug}`)
+        await request
+        const viewer = page.getByTestId('model-viewer')
+        await expect(viewer.getByRole('button', { name: 'Box öffnen' })).toBeVisible()
+        const canvas = viewer.locator('canvas')
+        await expect(canvas).toHaveAccessibleName(new RegExp(`${count} Schuss`))
+        await canvas.dispatchEvent('webglcontextlost')
+        const drawing = page.getByTestId('product-detail').getByTestId('box-drawing')
+        await expect(drawing).toHaveAttribute('data-size', size)
+        await expect(drawing).toHaveAttribute('data-capacity', count)
+      } finally {
+        if (id) await admin.delete(`/api/admin/products/${id}`)
+        await admin.dispose()
+      }
+    })
+  }
+
+  test('renders and rotates the double box, with live body, print and name updates', async ({
+    page,
+  }) => {
     await gotoHydrated(page, '/products/patronenbox-308-win-100')
+    await new ShopPage(page).acceptConsent()
+    const canvas = page.getByTestId('model-viewer').locator('canvas')
+    await expect(canvas).toBeVisible()
+    await expect(page.getByTestId('product-detail').getByTestId('box-drawing')).toHaveCount(0)
+    await expect(canvas).toHaveAccessibleName(/\.308 Win.*100/)
+    const initial = await canvas.screenshot()
+    await canvas.press('ArrowRight')
+    const rotated = await canvas.screenshot()
+    expect(rotated).not.toEqual(initial)
+    await canvas.press('+')
+    expect(await canvas.screenshot()).not.toEqual(rotated)
+    await page.getByRole('button', { name: '3D-Ansicht zurücksetzen' }).click()
+    expect(await canvas.screenshot()).toEqual(initial)
+    const picker = page.getByTestId('color-picker')
+    await picker.locator('[data-zone="zone_1_main"]').getByLabel('Brand Green').click()
+    const green = await canvas.screenshot()
+    expect(green).not.toEqual(initial)
+    await picker.locator('[data-zone="zone_4_text"]').getByLabel('Deep Black').click()
+    const blackPrint = await canvas.screenshot()
+    expect(blackPrint).not.toEqual(green)
+    const input = page.getByTestId('personalization')
+    await input.fill('Robert')
+    await expect(canvas).toHaveAccessibleName(/Robert/)
+    expect(await canvas.screenshot()).not.toEqual(blackPrint)
+    await input.fill('Robert!')
+    await expect(canvas).not.toHaveAccessibleName(/Robert/)
+    expect(await canvas.screenshot()).toEqual(blackPrint)
+  })
+
+  test('opens the box, allows rotation and closes with the current configuration', async ({
+    page,
+  }) => {
+    await gotoHydrated(page, '/products/patronenbox-308-win-100')
+    await new ShopPage(page).acceptConsent()
+    const viewer = page.getByTestId('model-viewer')
+    const canvas = viewer.locator('canvas')
+    const open = viewer.getByRole('button', { name: 'Box öffnen' })
+    const close = viewer.getByRole('button', { name: 'Box schließen' })
+    await expect(open).toBeVisible()
+    const closed = await canvas.screenshot()
+    // A second click while opening reverses the motion.
+    await open.click()
+    await expect(viewer).toHaveAttribute('aria-busy', 'true')
+    await close.click()
+    await expect(viewer).toHaveAttribute('aria-busy', 'false')
+    expect(await canvas.screenshot()).toEqual(closed)
+    await open.click()
+    await expect(viewer).toHaveAttribute('aria-busy', 'true')
+    await expect(viewer).toHaveAttribute('aria-busy', 'false')
+    const opened = await canvas.screenshot()
+    expect(opened).not.toEqual(closed)
+    await canvas.press('ArrowLeft')
+    expect(await canvas.screenshot()).not.toEqual(opened)
+    await canvas.press('Home')
+    await page
+      .getByTestId('color-picker')
+      .locator('[data-zone="zone_1_main"]')
+      .getByLabel('Brand Green')
+      .click()
+    expect(await canvas.screenshot()).not.toEqual(opened)
+    await page.getByTestId('personalization').fill('Nora')
+    await close.click()
+    await expect(viewer).toHaveAttribute('aria-busy', 'false')
+    await expect(open).toBeVisible()
+    await expect(canvas).toHaveAccessibleName(/Brand Green.*Nora/)
+    expect(await canvas.screenshot()).not.toEqual(closed)
+  })
+
+  test('fits the single box on mobile and supports dragging', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await gotoHydrated(page, '/products/patronenbox-9mm-luger-50')
+    await new ShopPage(page).acceptConsent()
+    const canvas = page.getByTestId('model-viewer').locator('canvas')
+    await expect(canvas).toBeVisible()
+    await expect(canvas).toHaveCSS('touch-action', 'none')
+    const initial = await canvas.screenshot()
+    const bounds = await canvas.boundingBox()
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(390)
+    await canvas.hover()
+    await page.mouse.down()
+    await page.mouse.move(bounds!.x + 40, bounds!.y + 90, { steps: 5 })
+    await page.mouse.up()
+    expect(await canvas.screenshot()).not.toEqual(initial)
+    await canvas.press('Home')
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    const viewer = page.getByTestId('model-viewer')
+    await viewer.getByRole('button', { name: 'Box öffnen' }).click()
+    expect(await viewer.getAttribute('aria-busy')).toBe('false')
+    expect(await canvas.screenshot()).not.toEqual(initial)
+    await viewer.getByRole('button', { name: 'Box schließen' }).click()
+    expect(await canvas.screenshot()).toEqual(initial)
+  })
+
+  test('uses the live drawing when the preview cannot load', async ({ page }) => {
+    await page.route('**/models/boxes/*.glb', (route) => route.abort())
+    const request = page.waitForRequest('**/models/boxes/double-high.glb')
+    await gotoHydrated(page, '/products/patronenbox-308-win-100')
+    await request
     const drawing = page.getByTestId('product-detail').getByTestId('box-drawing')
     await expect(drawing).toBeVisible()
     await expect(drawing).toHaveAttribute('data-capacity', '100')
     await expect(drawing).toHaveAttribute('data-cartridge', '308-win')
-    // no GLB uploaded for seeded boxes → no 3d viewer
-    await expect(page.getByTestId('model-viewer')).toHaveCount(0)
   })
 
-  test('size switch moves between the 50 and 100 round box and keeps the colours', async ({
-    page,
-  }) => {
+  test('keeps the name and colours if WebGL stops working', async ({ page }) => {
+    await gotoHydrated(page, '/products/patronenbox-9mm-luger-50')
+    await new ShopPage(page).acceptConsent()
+    const canvas = page.getByTestId('model-viewer').locator('canvas')
+    await expect(canvas).toBeVisible()
+    const picker = page.getByTestId('color-picker')
+    await picker.locator('[data-zone="zone_4_text"]').getByLabel('Signal Red').click()
+    await page.getByTestId('personalization').fill('Müller')
+    await canvas.dispatchEvent('webglcontextlost')
+    await expect(canvas).toBeHidden()
+    const name = page.getByTestId('product-detail').getByTestId('box-drawing-name')
+    await expect(name).toHaveText('Müller')
+    await expect(name).toHaveAttribute('fill', '#d23f31')
+  })
+
+  test('size switch keeps colours and the name on the new box', async ({ page }) => {
     await gotoHydrated(page, '/products/patronenbox-9mm-luger-50')
     await new ShopPage(page).acceptConsent()
     const swatch = page
@@ -24,10 +174,14 @@ test.describe('box configurator', () => {
       .getByTestId('color-swatch')
       .nth(2)
     await swatch.click()
+    await page.getByTestId('personalization').fill('Nora')
     const chosen = await swatch.getAttribute('aria-label')
     await page.getByTestId('size-switch').getByRole('link', { name: /100/ }).click()
     await page.waitForURL(/patronenbox-9mm-luger-100/)
-    await expect(page.getByTestId('box-drawing').first()).toHaveAttribute('data-capacity', '100')
+    await expect(page.getByTestId('model-viewer').locator('canvas')).toHaveAccessibleName(
+      /100.*Nora/,
+    )
+    await expect(page.getByTestId('personalization')).toHaveValue('Nora')
     await expect(
       page
         .getByTestId('color-picker')
@@ -78,6 +232,7 @@ test.describe('box configurator', () => {
 
   test('lid and latches read the product caliber; lettering is not editable', async ({ page }) => {
     const shop = new ShopPage(page)
+    await page.route('**/models/boxes/*.glb', (route) => route.abort())
     await gotoHydrated(page, '/products/patronenbox-9mm-luger-50')
     await shop.acceptConsent()
     const drawing = page.getByTestId('product-detail').getByTestId('box-drawing')
@@ -88,6 +243,7 @@ test.describe('box configurator', () => {
   })
 
   test('personalisation is drawn above the cartridge, invalid input is not', async ({ page }) => {
+    await page.route('**/models/boxes/*.glb', (route) => route.abort())
     await gotoHydrated(page, '/products/patronenbox-9mm-luger-50')
     const drawing = page.getByTestId('product-detail').getByTestId('box-drawing')
     const input = page.getByTestId('personalization')

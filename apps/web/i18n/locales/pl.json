@@ -21,7 +21,11 @@
       "production": "Każde pudełko jest drukowane w technologii 3D. Widoczne są na nim delikatne linie warstw i lekka struktura powierzchni, co jest typowe dla tej metody. Nie wpływa to na działanie, stabilność ani trwałość."
     },
     "viewer": {
-      "hint": "Przeciągnij, aby obrócić · Scroll, aby przybliżyć"
+      "insert": "Podgląd przedstawia wkład na {count} nabojów.",
+      "open": "Otwórz pudełko",
+      "close": "Zamknij pudełko",
+      "reset": "Resetuj widok 3D",
+      "hint": "Podgląd 3D · Obracaj przeciąganiem lub strzałkami · Powiększaj kółkiem myszy lub +/−"
     }
   },
   "cart": {

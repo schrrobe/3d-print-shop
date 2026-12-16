@@ -25,13 +25,12 @@ sortiert ausgeliefert. Das erste Foto ist das Coverbild (Listing, SEO, Warenkorb
 
 ## Storefront
 
-- **Detailseite** (`/products/:slug`): oben die Foto-**Galerie** (Hauptbild + Thumbnails ab
-  2 Fotos) neben Name/Preis/Beschreibung und dem Kauf-Block. Ohne Fotos erscheint oben ein
-  **Platzhalter**, nie das 3D-Modell.
-- **Konfigurator** (3D-Modell + Farbauswahl + beliebte Kombinationen) sitzt in einer eigenen
-  Sektion **darunter** (`data-testid="configurator"`).
-- **Listing** (`/products`): `PsProductCard` zeigt stets das Coverbild bzw. einen Platzhalter,
-  nie den Konfigurator.
+- Auf der **Detailseite** (`/products/:slug`) zeigt die Vorschau der Patronenbox die
+  gewählten Farben und den Namen. Beim Laden und ohne WebGL übernimmt die SVG-Zeichnung.
+- Die **Fotogalerie** folgt unter der Vorschau, sofern Fotos vorhanden sind.
+  Ab zwei Fotos erscheinen zusätzlich Vorschaubilder. Ein separat hochgeladenes
+  GLB-Modell erscheint unter der Galerie.
+- In der **Produktliste** (`/products`) zeigt `ShopProductRow` die kompakte SVG-Zeichnung.
 
 ## Komponente
 

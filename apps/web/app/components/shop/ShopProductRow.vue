@@ -15,8 +15,9 @@ const { t, locale } = useI18n()
 const localePath = useLocalePath()
 
 const colorsFor = computed(() => boxColors(props.family.lead, props.colors))
+const profile = computed(() => boxProfile(props.family.lead))
 const sizes = computed(() =>
-  props.family.products.map((p) => p.capacity).filter((c): c is number => typeof c === 'number'),
+  props.family.products.map((p) => boxProfile(p).capacity).filter((c) => c != null),
 )
 const sizesLabel = computed(() =>
   sizes.value.length > 0
@@ -42,7 +43,8 @@ const priceLabel = computed(() =>
     >
       <ShopBoxDrawing
         compact
-        :capacity="family.lead.capacity"
+        :size="profile.size"
+        :capacity="profile.capacity"
         :box-hex="colorsFor.box"
         :label-hex="colorsFor.label"
         :caliber-label="family.caliberName"

@@ -89,16 +89,25 @@ git remote add origin https://github.com/<user>/3d-print-shop.git && git push -u
 - **Fonts:** Momo Trust Sans ist lizenzpflichtig und nicht enthalten. WOFF2-Dateien nach
   `apps/web/public/fonts/` legen und die `@font-face`-Blöcke in
   `packages/config/tailwind/fonts.css` einkommentieren. Bis dahin greift der System-Fallback.
-- **3D-Modelle:** GLB-Upload direkt im Admin (`/admin/products/<id>` → „3D-Modell“) — Ablage
-  unter `UPLOAD_DIR/models/`, ausgeliefert über `GET /api/models/:filename`. Alternativ statisch
-  unter `apps/web/public/models/<slug>.glb`. Meshes/Materialien nach Farbzonen benannt:
-  `zone_1_main`, `zone_2_accent`, `zone_3_detail`, `zone_4_text`. Ohne GLB rendert der Viewer
-  ein prozedurales Fallback-Modell mit denselben Zonen. STL eignet sich nicht für die farbige
-  Web-Vorschau.
+- Die **3D-Vorschau der Patronenboxen** lässt sich öffnen, schließen und von allen Seiten
+  betrachten. In `apps/web/app/utils/boxProfile.ts` ist jedem Produkt-Slug ein Modell aus
+  `apps/web/public/models/boxes/` mit seiner angezeigten Kapazität zugeordnet. Die Form
+  des Gehäuses bestimmt auch das Layout der Beschriftung und der SVG-Zeichnung.
+  Bei mehreren Kapazitäten zeigt die Vorschau den ersten Einsatz. Der dritte Wert
+  `true` kennzeichnet Näherungen bei fehlender oder abweichender 3MF-Vorlage.
+  Neue Produkte erhalten bis zur Zuordnung eine schematische Ansicht nach Kapazität
+  und Kalibergruppe. Die Vorschau verändert keine Bestell- oder Versanddaten.
+  Das Material `Printed` zeigt
+  die gewählten Farben und die Beschriftung. Der Einsatz bleibt dunkel. Die Animation
+  `Open` bewegt Verschlüsse und Deckel. Beim Schließen läuft sie rückwärts.
+  Ohne WebGL oder bei Ladefehlern bleibt die interaktive SVG-Zeichnung sichtbar.
+- **Zusätzliche 3D-Modelle** lassen sich im Admin unter „3D-Modell“ als GLB hochladen.
+  Die API liefert sie aus `UPLOAD_DIR/models/` über `GET /api/models/:filename` aus.
+  Die Namen der Meshes oder Materialien bestimmen die Farbzonen
+  `zone_1_main`, `zone_2_accent`, `zone_3_detail` und `zone_4_text`.
 - **Produktfotos:** 1–4 Fotos je Produkt im Admin (`/admin/products/<id>` → „Produktfotos“) —
   Ablage unter `UPLOAD_DIR/products/`, öffentlich über `GET /api/product-images/:filename`.
-  Auf der Produktseite oben als Galerie, der Konfigurator (3D-Modell + Farben) rückt eine
-  Sektion tiefer. Ohne Fotos zeigt der Shop einen Platzhalter — [docs/product-photos.md](docs/product-photos.md).
+  Die [Fotogalerie](docs/product-photos.md) erscheint unter der Live-Vorschau.
 - **Brevo (E-Mails, SMTP):** ohne `SMTP_HOST` werden Mails im Dev-Modus geloggt
   (Konsole + `EmailLog`-Tabelle, einsehbar via `GET /api/dev/emails`). 16 Templates in
   `packages/emails`; Absenderdomain bei Brevo verifizieren, dann `SMTP_HOST=smtp-relay.brevo.com`, `SMTP_USER` (Login) und `SMTP_PASS` (SMTP-Schlüssel) in `.env` setzen.

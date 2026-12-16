@@ -4,13 +4,7 @@ import { gotoHydrated } from '../helpers/hydration.js'
 
 /** WCAG A/AA scans on the core shop pages (design system targets AA). */
 async function scan(page: Page) {
-  return (
-    new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa'])
-      // 3D canvas has no text alternative concept in axe
-      .exclude('[data-testid="model-viewer"]')
-      .analyze()
-  )
+  return new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
 }
 
 test.describe('accessibility (axe, wcag aa)', () => {
@@ -31,6 +25,9 @@ test.describe('accessibility (axe, wcag aa)', () => {
       // reach matchMedia here (verified against Playwright 1.61).
       await page.emulateMedia({ reducedMotion: 'reduce' })
       await gotoHydrated(page, route)
+      if (route.startsWith('/products/')) {
+        await expect(page.getByTestId('model-viewer').locator('canvas')).toBeVisible()
+      }
       // settle consent banner into the scan too — it must be accessible itself
       const results = await scan(page)
       const severe = results.violations.filter((v) =>

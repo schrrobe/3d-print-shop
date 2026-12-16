@@ -21,7 +21,11 @@
       "production": "Ogni scatola è realizzata con la stampa 3D. Sulla superficie si vedono sottili linee di strato e una leggera texture, cosa normale con questo procedimento. Funzionalità, stabilità e durata non ne risentono."
     },
     "viewer": {
-      "hint": "Trascina per ruotare · Scorri per lo zoom"
+      "insert": "L’anteprima mostra l’inserto per {count} cartucce.",
+      "open": "Apri scatola",
+      "close": "Chiudi scatola",
+      "reset": "Ripristina vista 3D",
+      "hint": "Anteprima 3D · Trascina o usa le frecce per ruotare · Zoom con la rotellina o +/−"
     }
   },
   "cart": {
