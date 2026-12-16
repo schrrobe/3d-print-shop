@@ -106,7 +106,7 @@ test.describe('product photos', () => {
     expect(await detail.getByTestId('product-gallery-main').getAttribute('srcset')).toContain(
       '1200w',
     )
-    // Without an uploaded GLB there is no 3D viewer; the live box drawing leads instead.
+    // Products without a caliber, capacity or GLB keep the existing drawing.
     await expect(detail.getByTestId('model-viewer')).toHaveCount(0)
     await expect(detail.getByTestId('box-drawing')).toBeVisible()
   })
@@ -125,12 +125,10 @@ test.describe('product photos', () => {
   })
 
   // Seeded cartridge boxes only carry a schematic SVG: the live drawing replaces it, no gallery.
-  test('seeded product shows the live drawing with configurator and purchase panel', async ({
-    page,
-  }) => {
+  test('seeded product shows the 3D box with configurator and purchase panel', async ({ page }) => {
     await gotoHydrated(page, '/products/patronenbox-9mm-luger-50')
     const detail = page.getByTestId('product-detail')
-    await expect(detail.getByTestId('box-drawing')).toBeVisible()
+    await expect(detail.getByTestId('model-viewer').locator('canvas')).toBeVisible()
     await expect(detail.getByTestId('product-gallery')).toHaveCount(0)
 
     await expect(page.getByTestId('purchase-panel')).toBeVisible()

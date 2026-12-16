@@ -21,7 +21,11 @@
       "production": "Každá krabička se tiskne na 3D tiskárně. Jsou na ní vidět jemné vrstvy a lehká struktura povrchu, což je u této metody obvyklé. Funkci, stabilitu ani životnost to nijak neovlivňuje."
     },
     "viewer": {
-      "hint": "Tažením otáčet · Kolečkem přiblížit"
+      "insert": "Náhled zobrazuje vložku na {count} nábojů.",
+      "open": "Otevřít krabičku",
+      "close": "Zavřít krabičku",
+      "reset": "Obnovit 3D pohled",
+      "hint": "3D náhled · Otáčejte tažením nebo šipkami · Přibližujte kolečkem nebo +/−"
     }
   },
   "cart": {

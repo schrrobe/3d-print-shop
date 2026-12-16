@@ -21,7 +21,11 @@
       "production": "Elke box wordt 3D-geprint. Daarbij zijn fijne laaglijnen en lichte structuren aan het oppervlak zichtbaar; dat is gebruikelijk bij dit procedé. Functie, stabiliteit en duurzaamheid lijden er niet onder."
     },
     "viewer": {
-      "hint": "Sleep om te draaien · Scroll om te zoomen"
+      "insert": "Het voorbeeld toont de inzet voor {count} patronen.",
+      "open": "Doos openen",
+      "close": "Doos sluiten",
+      "reset": "3D-weergave herstellen",
+      "hint": "3D-voorbeeld · Draai door te slepen of met de pijltjestoetsen · Zoom met het muiswiel of +/−"
     }
   },
   "cart": {

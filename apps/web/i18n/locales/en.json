@@ -21,7 +21,11 @@
       "production": "Every box is 3D printed, so fine layer lines and slight surface textures are visible. That is usual for the process. It does not affect function, stability or durability."
     },
     "viewer": {
-      "hint": "Drag to rotate · Scroll to zoom"
+      "insert": "The preview shows the {count}-round insert.",
+      "open": "Open box",
+      "close": "Close box",
+      "reset": "Reset 3D view",
+      "hint": "3D preview · Drag or use arrow keys to rotate · Zoom with the wheel or +/−"
     }
   },
   "cart": {

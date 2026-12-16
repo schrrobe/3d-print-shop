@@ -21,7 +21,11 @@
       "production": "Chaque boîte est imprimée en 3D. De fines lignes de couche et de légères structures de surface sont visibles, ce qui est habituel avec ce procédé. La fonction, la stabilité et la durabilité n'en sont pas affectées."
     },
     "viewer": {
-      "hint": "Glisser pour tourner · Molette pour zoomer"
+      "insert": "L’aperçu montre le plateau de {count} cartouches.",
+      "open": "Ouvrir la boîte",
+      "close": "Fermer la boîte",
+      "reset": "Réinitialiser la vue 3D",
+      "hint": "Aperçu 3D · Glisser ou utiliser les flèches pour tourner · Zoom avec la molette ou +/−"
     }
   },
   "cart": {

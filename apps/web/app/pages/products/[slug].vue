@@ -77,10 +77,11 @@ const {
 })
 
 const drawingColors = computed(() => boxColors(product.value, colors.value, selection.value))
+const profile = computed(() => boxProfile(product.value))
 const drawingDescription = computed(() =>
   t('shop.product.drawingAlt', {
     caliber: caliberName.value,
-    capacity: product.value.capacity ?? '',
+    capacity: profile.value.capacity ?? '',
     box: drawingColors.value.boxName,
     label: drawingColors.value.labelName,
   }),
@@ -90,6 +91,25 @@ const editKey = computed(() => (route.query.edit ? String(route.query.edit) : ''
 const quantity = ref(1)
 const personalization = ref('')
 const personalizationValid = computed(() => PERSONALIZATION_PATTERN.test(personalization.value))
+const boxPreview = computed(() => ({
+  size: profile.value.size,
+  capacity: profile.value.capacity,
+  boxHex: drawingColors.value.box,
+  labelHex: drawingColors.value.label,
+  caliberLabel: caliberName.value,
+  caliberSlug: caliber.value?.slug,
+  rifle: caliber.value?.group === 'RIFLE',
+  name: personalizationValid.value ? personalization.value.trim() : '',
+}))
+const boxReady = ref(false)
+const configurationSummary = computed(() =>
+  t('shop.product.summary', {
+    caliber: caliberName.value,
+    capacity: profile.value.capacity ?? '',
+    box: drawingColors.value.boxName,
+    label: drawingColors.value.labelName,
+  }),
+)
 // The colour zone that tints the drawing's lettering is shown as "Schriftfarbe"
 const pickerZones = computed(() => {
   const textSlot = boxZones(product.value).label?.slot
@@ -102,17 +122,20 @@ const unitPriceCents = computed(() =>
   personalizedUnitPriceCents(product.value.priceCents, personalization.value.trim()),
 )
 
-// Switching 50 ↔ 100 navigates to the sibling product; carry the colours across
-const carry = useState<{ family: string; selection: ColorSelection; quantity: number } | null>(
-  'kb-size-carry',
-  () => null,
-)
+// Switching 50 ↔ 100 navigates to the sibling product; keep the current configuration
+const carry = useState<{
+  family: string
+  selection: ColorSelection
+  quantity: number
+  personalization: string
+} | null>('kb-size-carry', () => null)
 function rememberForSibling() {
   if (product.value.familyKey) {
     carry.value = {
       family: product.value.familyKey,
       selection: { ...selection.value },
       quantity: quantity.value,
+      personalization: personalization.value,
     }
   }
 }
@@ -143,6 +166,7 @@ onMounted(() => {
       ),
     }
     quantity.value = carry.value.quantity
+    personalization.value = carry.value.personalization
   }
   carry.value = null
 })
@@ -375,18 +399,28 @@ useHead({
       <div class="lg:col-start-1 lg:row-span-3 lg:row-start-1">
         <div class="lg:sticky lg:top-24">
           <figure class="border border-rule bg-paper-raised p-4 sm:p-6">
+            <ClientOnly v-if="caliber || profile.capacity">
+              <LazyModelViewer
+                :key="product.id"
+                :src="profile.url"
+                :box="boxPreview"
+                :description="[configurationSummary, boxPreview.name].filter(Boolean).join(' · ')"
+                @ready="boxReady = $event"
+              />
+            </ClientOnly>
             <ShopBoxDrawing
-              :capacity="product.capacity"
-              :box-hex="drawingColors.box"
-              :label-hex="drawingColors.label"
-              :caliber-label="caliberName"
-              :name="personalizationValid ? personalization.trim() : ''"
-              :caliber-slug="caliber?.slug"
-              :rifle="caliber?.group === 'RIFLE'"
+              v-if="!boxReady"
+              v-bind="boxPreview"
               :description="drawingDescription"
             />
-            <figcaption class="mt-3 text-sm text-ink-2">
+            <figcaption v-if="!boxReady || profile.approximate" class="mt-3 text-sm text-ink-2">
               {{ t('shop.product.drawingCaption') }}
+            </figcaption>
+            <figcaption
+              v-else-if="typeof profile.capacity === 'string'"
+              class="mt-3 text-sm text-ink-2"
+            >
+              {{ t('products.viewer.insert', { count: profile.capacity.split('/')[0] }) }}
             </figcaption>
           </figure>
 
@@ -397,12 +431,12 @@ useHead({
             :placeholder-label="t('products.gallery.placeholder')"
           />
           <ClientOnly v-if="glb">
-            <div class="mt-6 border border-rule">
-              <ModelViewer :src="glb" :color-hex-by-zone="colorHexByZone" />
-              <p class="border-t border-rule px-4 py-2 text-sm text-ink-2">
-                {{ t('products.viewer.hint') }}
-              </p>
-            </div>
+            <LazyModelViewer
+              class="mt-6 border border-rule p-4"
+              :src="glb"
+              :description="translation.name"
+              :color-hex-by-zone="colorHexByZone"
+            />
           </ClientOnly>
         </div>
       </div>
@@ -578,14 +612,7 @@ useHead({
             </button>
           </div>
           <p class="text-sm text-ink-2" data-testid="purchase-configuration-summary">
-            {{
-              t('shop.product.summary', {
-                caliber: caliberName,
-                capacity: product.capacity ?? '',
-                box: drawingColors.boxName,
-                label: drawingColors.labelName,
-              })
-            }}
+            {{ configurationSummary }}
           </p>
         </div>
 
@@ -648,7 +675,7 @@ useHead({
           <div class="min-w-0 flex-1">
             <p class="truncate font-bold">
               {{ caliberName
-              }}<template v-if="product.capacity"> · {{ product.capacity }}</template>
+              }}<template v-if="profile.capacity"> · {{ profile.capacity }}</template>
             </p>
             <p class="kb-num text-sm text-on-mirror-2">
               {{ price(unitPriceCents * quantity)
