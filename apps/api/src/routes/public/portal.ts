@@ -222,7 +222,14 @@ portalRouter.get('/configurations', async (req, res, next) => {
       take: 100,
     })
     const colors = await prisma.color.findMany({
-      select: { id: true, name: true, hex: true, active: true, outOfStock: true },
+      select: {
+        id: true,
+        name: true,
+        hex: true,
+        active: true,
+        outOfStock: true,
+        unavailableSlots: true,
+      },
     })
     const colorById = new Map(colors.map((c) => [c.id, c]))
     const seen = new Set<string>()
@@ -243,7 +250,9 @@ portalRouter.get('/configurations', async (req, res, next) => {
           hex: colorById.get(colorId)?.hex ?? '#000000',
           name: colorById.get(colorId)?.name ?? 'Unbekannt',
           available:
-            (colorById.get(colorId)?.active ?? false) && !colorById.get(colorId)?.outOfStock,
+            (colorById.get(colorId)?.active ?? false) &&
+            !colorById.get(colorId)?.outOfStock &&
+            !(colorById.get(colorId)?.unavailableSlots as string[] | undefined)?.includes(slot),
         })),
       })
     }

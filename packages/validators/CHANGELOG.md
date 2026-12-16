@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.17.0...validators-v0.18.0) (2026-12-12)
+
+
+### Features
+
+* **colors:** Farbe pro Zone als nicht verfügbar markieren ([#173](https://github.com/schrrobe/3d-print-shop/issues/173)) ([0f88198](https://github.com/schrrobe/3d-print-shop/commit/0f88198520cb89ef70ba866caef91a957c5931f7))
+
 ## [0.17.0](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.16.0...validators-v0.17.0) (2026-12-10)
 
 
