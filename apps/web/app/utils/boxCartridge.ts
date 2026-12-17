@@ -1,6 +1,65 @@
 import * as THREE from 'three'
 import type { Cartridge } from './cartridges'
 
+// At 1 mm below the top, the inward normals of each pocket point to its centre.
+// This also works for staggered rows and for pockets joined by slots.
+function pocketCenters(insert: THREE.Mesh, seat: THREE.Vector3) {
+  const { index, attributes, boundingBox } = insert.geometry
+  const count = insert.userData.pockets
+  if (!index || !boundingBox || !Number.isInteger(count) || count < 1) return []
+
+  const y = boundingBox.max.y - 1
+  const walls = []
+  const a = new THREE.Vector3()
+  const b = new THREE.Vector3()
+  const start = new THREE.Vector2()
+  const end = new THREE.Vector2()
+  let radius = Infinity
+  for (let i = 0; i < index.count; i += 3) {
+    let crossing = false
+    for (let j = 0; j < 3; j++) {
+      a.fromBufferAttribute(attributes.position!, index.getX(i + j))
+      b.fromBufferAttribute(attributes.position!, index.getX(i + ((j + 1) % 3)))
+      const fromAbove = a.y > y
+      const toAbove = b.y > y
+      if (fromAbove === toAbove) continue
+      a.lerp(b, (y - a.y) / (b.y - a.y))
+      const point = toAbove ? start : end
+      point.set(a.x, a.z)
+      radius = Math.min(radius, Math.hypot(a.x - seat.x, a.z - seat.z))
+      crossing = true
+    }
+    if (crossing) {
+      const normal = new THREE.Vector2(end.y - start.y, start.x - end.x)
+      walls.push({ point: start.clone().lerp(end, 0.5), normal })
+    }
+  }
+
+  // Weight by wall length to account for uneven triangle density.
+  const centers: { point: THREE.Vector2; length: number }[] = []
+  for (const { point, normal } of walls) {
+    const length = normal.length()
+    if (length < 0.05 || length > radius) continue
+    point.addScaledVector(normal, radius / length)
+    const near = centers.find((c) => c.point.distanceToSquared(point) < (radius / 2) ** 2)
+    if (near) {
+      near.length += length
+      near.point.lerp(point, length / near.length)
+    } else centers.push({ point, length })
+  }
+
+  // Exclude the outer rim and finger cutouts. Keep the original marked seat first.
+  const pockets = centers
+    .filter((c) => c.length >= 2 * radius)
+    .sort((a, b) => b.length - a.length)
+    .slice(0, count)
+  const anchor = new THREE.Vector2(seat.x, seat.z)
+  const first = pockets.findIndex((c) => c.point.distanceTo(anchor) < radius / 2)
+  if (pockets.length !== count || first < 0) return []
+  pockets.splice(first, 1)
+  return [anchor, ...pockets.map((c) => c.point)]
+}
+
 // The tip points down. Heights on the profile run from the tip to the case head.
 export function createCartridgeMotion(model: THREE.Group, c: Cartridge) {
   const insert = model.getObjectByName('Insert0')
@@ -8,13 +67,20 @@ export function createCartridgeMotion(model: THREE.Group, c: Cartridge) {
   if (!(insert instanceof THREE.Mesh) || !seat) return
 
   const round = new THREE.Group()
-  // The simplified inserts have slightly narrower openings than the print meshes.
-  round.scale.setScalar(0.96)
+  round.position.fromArray(seat)
+  const centers = pocketCenters(insert, round.position)
+  // Wide rims such as .303 British need a little more clearance between neighbours.
+  let spacing = Infinity
+  for (let i = 0; i < centers.length; i++) {
+    for (let j = 0; j < i; j++)
+      spacing = Math.min(spacing, centers[i]!.distanceToSquared(centers[j]!))
+  }
+  round.scale.setScalar(Math.min(0.96, (Math.sqrt(spacing) - 0.05) / (2 * c.rim_r)))
   const seated = seat[1] - c.oal * round.scale.y
   const top = insert.geometry.boundingBox?.max.y
   if (top == null || seated < 0 || seated >= top) return
 
-  const materials: THREE.MeshStandardMaterial[] = []
+  const surfaces: THREE.Mesh<THREE.LatheGeometry, THREE.MeshStandardMaterial>[] = []
   function surface(profile: THREE.Path, color: number, metalness = 0.32) {
     const material = new THREE.MeshStandardMaterial({
       color,
@@ -22,8 +88,9 @@ export function createCartridgeMotion(model: THREE.Group, c: Cartridge) {
       metalness,
       transparent: true,
     })
-    materials.push(material)
-    round.add(new THREE.Mesh(new THREE.LatheGeometry(profile.getPoints(12), 40), material))
+    const mesh = new THREE.Mesh(new THREE.LatheGeometry(profile.getPoints(12), 40), material)
+    surfaces.push(mesh)
+    round.add(mesh)
   }
 
   const h = c.oal
@@ -77,14 +144,48 @@ export function createCartridgeMotion(model: THREE.Group, c: Cartridge) {
   }
   surface(brass, 0xf3bd59)
 
-  round.position.fromArray(seat)
   round.visible = false
-  insert.add(round)
-  return (progress: number) => {
-    round.visible = progress > 0
-    const travel = THREE.MathUtils.smoothstep(progress, 0.15, 1)
-    round.position.y = THREE.MathUtils.lerp(top + 12, seated, travel)
-    for (const material of materials)
-      material.opacity = THREE.MathUtils.smoothstep(progress, 0, 0.15)
+  const batches: THREE.Group[] = []
+  const materials = surfaces.map(({ material }) => material.clone())
+  let capacity = 1
+  // Both halves of a split box share an insert mesh but move independently.
+  for (const tray of insert.parent?.children ?? []) {
+    if (
+      !(tray instanceof THREE.Mesh) ||
+      tray.geometry !== insert.geometry ||
+      !/^Insert\d+$/.test(tray.name)
+    )
+      continue
+    const places = tray === insert ? centers.slice(1) : centers
+    if (!places.length) continue
+    capacity += places.length
+    const group = new THREE.Group()
+    group.visible = false
+    const matrix = new THREE.Matrix4().scale(round.scale)
+    surfaces.forEach(({ geometry }, i) => {
+      const mesh = new THREE.InstancedMesh(geometry, materials[i], places.length)
+      places.forEach(({ x, y }, j) => mesh.setMatrixAt(j, matrix.setPosition(x, 0, y)))
+      group.add(mesh)
+    })
+    batches.push(group)
+    tray.add(group)
   }
+  insert.add(round)
+  // The shorter approach keeps the outer cartridges in frame on the mini box.
+  const height = (value: number) =>
+    THREE.MathUtils.lerp(top + 6, seated, THREE.MathUtils.smoothstep(value, 0.15, 1))
+  function move(progress: number) {
+    round.visible = progress > 0
+    round.position.y = height(progress)
+    for (const { material } of surfaces)
+      material.opacity = THREE.MathUtils.smoothstep(progress, 0, 0.15)
+    for (const group of batches) {
+      group.visible = progress > 1
+      group.position.y = height(progress - 1)
+    }
+    for (const material of materials)
+      material.opacity = THREE.MathUtils.smoothstep(progress, 1, 1.15)
+  }
+  move.capacity = capacity
+  return move
 }

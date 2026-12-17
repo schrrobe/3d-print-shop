@@ -25,7 +25,14 @@ const insertLabel = computed(() => {
   return t(boxView.value === 'insert' ? 'products.viewer.slideIn' : 'products.viewer.slideOut')
 })
 const cartridge = shallowRef<ReturnType<typeof createCartridgeMotion>>()
-const inserted = ref(false)
+const load = ref<0 | 1 | 2>(0)
+const canFill = computed(() => load.value === 1 && (cartridge.value?.capacity ?? 1) > 1)
+const cartridgeLabel = computed(() => {
+  if (!load.value) return t('products.viewer.insertCartridge')
+  if (canFill.value)
+    return t('products.viewer.fillCartridges', { count: cartridge.value?.capacity })
+  return t(load.value === 2 ? 'products.viewer.emptyCartridges' : 'products.viewer.removeCartridge')
+})
 const moving = ref<'box' | 'cartridge'>()
 let insertion = 0
 let time = 0
@@ -43,17 +50,16 @@ function render() {
   renderer?.render(scene, camera)
 }
 
-function showBox(target: BoxView, load = target !== 'closed' && inserted.value) {
+function showBox(target: BoxView, to = target === 'closed' ? 0 : load.value) {
   const animation = motion.value
   if (!animation) return
   cancelAnimationFrame(frame)
   boxView.value = target
-  inserted.value = load
+  load.value = to
   const end = animation.times[target]
   const start = time
   const from = insertion
-  const to = Number(load)
-  const cartridgeDuration = Math.abs(to - from) * 1.2
+  const cartridgeDuration = Math.min(1, Math.abs(to - from)) * 1.2
   const boxDuration = Math.abs(end - start)
   const duration = cartridgeDuration + boxDuration
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -141,6 +147,7 @@ function dispose() {
   texture?.dispose()
   scene.traverse((mesh) => {
     if (!(mesh instanceof THREE.Mesh)) return
+    if (mesh instanceof THREE.InstancedMesh) mesh.dispose()
     mesh.geometry.dispose()
     for (const material of [mesh.material].flat()) {
       for (const value of Object.values(material)) {
@@ -290,12 +297,12 @@ onMounted(async () => {
           v-if="cartridge && boxView !== 'closed'"
           type="button"
           class="kb-btn col-span-full p-2 disabled:opacity-50"
-          :class="inserted ? 'kb-btn-ink' : 'kb-btn-line'"
+          :class="load ? 'kb-btn-ink' : 'kb-btn-line'"
           :disabled="moving === 'box'"
-          @click="showBox(boxView, !inserted)"
+          @click="showBox(boxView, !load ? 1 : canFill ? 2 : 0)"
         >
-          <ShopIcon name="arrow-right" :class="inserted ? '-rotate-90' : 'rotate-90'" />
-          {{ t(inserted ? 'products.viewer.removeCartridge' : 'products.viewer.insertCartridge') }}
+          <ShopIcon name="arrow-right" :class="load && !canFill ? '-rotate-90' : 'rotate-90'" />
+          {{ cartridgeLabel }}
         </button>
       </div>
       <div class="flex items-center justify-between gap-3">

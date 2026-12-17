@@ -31,6 +31,8 @@
       "assemble": "Remonter",
       "insertCartridge": "Insérer une cartouche",
       "removeCartridge": "Retirer la cartouche",
+      "fillCartridges": "Compléter à {count} cartouches",
+      "emptyCartridges": "Retirer toutes les cartouches",
       "reset": "Réinitialiser la vue 3D",
       "hint": "Aperçu 3D · Glisser ou utiliser les flèches pour tourner · Zoom avec la molette ou +/−"
     }

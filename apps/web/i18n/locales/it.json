@@ -31,6 +31,8 @@
       "assemble": "Rimonta",
       "insertCartridge": "Inserisci cartuccia",
       "removeCartridge": "Estrai cartuccia",
+      "fillCartridges": "Riempi fino a {count} cartucce",
+      "emptyCartridges": "Estrai tutte le cartucce",
       "reset": "Ripristina vista 3D",
       "hint": "Anteprima 3D · Trascina o usa le frecce per ruotare · Zoom con la rotellina o +/−"
     }

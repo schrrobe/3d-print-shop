@@ -31,6 +31,8 @@
       "assemble": "Složit",
       "insertCartridge": "Vložit náboj",
       "removeCartridge": "Vyjmout náboj",
+      "fillCartridges": "Doplnit na {count} nábojů",
+      "emptyCartridges": "Vyjmout všechny náboje",
       "reset": "Obnovit 3D pohled",
       "hint": "3D náhled · Otáčejte tažením nebo šipkami · Přibližujte kolečkem nebo +/−"
     }
