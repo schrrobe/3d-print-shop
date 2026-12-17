@@ -632,7 +632,12 @@ useHead({
             <dd class="text-ink-2">{{ t('shop.product.contentsText') }}</dd>
           </div>
           <!-- GPSR Art. 19: manufacturer name, postal and electronic address -->
-          <div class="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]" data-testid="product-manufacturer">
+          <!-- shortcut: hidden for now on request, but GPSR Art. 19 requires it on listings; switch back on before relying on it legally -->
+          <div
+            v-if="false"
+            class="grid gap-1 py-4 sm:grid-cols-[12rem_1fr]"
+            data-testid="product-manufacturer"
+          >
             <dt class="font-bold">{{ t('shop.product.manufacturerTitle') }}</dt>
             <dd class="text-ink-2">
               {{ company.name }}, {{ company.street }}, {{ company.zip }} {{ company.city }},
