@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.37.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.36.0...web-v0.37.0) (2026-12-17)
+
+
+### Features
+
+* **shop:** 3D-Boxen mit passenden Einsätzen, Patronenanimation und Live-Beschriftung ([#178](https://github.com/schrrobe/3d-print-shop/issues/178)) ([cf98f59](https://github.com/schrrobe/3d-print-shop/commit/cf98f594af5dcf74116bb8a617e39300901e166e))
+
 ## [0.36.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.35.1...web-v0.36.0) (2026-12-17)
 
 
