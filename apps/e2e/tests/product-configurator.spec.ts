@@ -50,6 +50,7 @@ test.describe('box configurator', () => {
     const canvas = page.getByTestId('model-viewer').locator('canvas')
     // Clicks below the fold scroll the page, and the sticky header or a sub-pixel offset then
     // changes the screenshot bytes; capture every frame from the top of the page instead.
+    // 'instant' is required: main.css sets scroll-behavior: smooth, so a plain scrollTo animates.
     const shot = async () => {
       await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
       return canvas.screenshot()
