@@ -58,6 +58,8 @@ test.describe('box configurator', () => {
     await canvas.press('+')
     expect(await canvas.screenshot()).not.toEqual(rotated)
     await page.getByRole('button', { name: '3D-Ansicht zurücksetzen' }).click()
+    // The click scrolls the sticky viewer to a sub-pixel offset, which changes the screenshot bytes.
+    await page.evaluate(() => window.scrollTo(0, 0))
     expect(await canvas.screenshot()).toEqual(initial)
     const picker = page.getByTestId('color-picker')
     await picker.locator('[data-zone="zone_1_main"]').getByLabel('Brand Green').click()
@@ -107,6 +109,12 @@ test.describe('box configurator', () => {
     await viewer.getByRole('button', { name: 'Box zerlegen' }).click()
     await expect(viewer).toHaveAttribute('aria-busy', 'false')
     expect(await canvas.screenshot()).not.toEqual(extended)
+    await viewer.getByRole('button', { name: 'Zusammenbauen' }).click()
+    await expect(viewer).toHaveAttribute('aria-busy', 'false')
+    expect(await canvas.screenshot()).toEqual(opened)
+    // Reversing mid-motion must return to the open box without a jump.
+    await viewer.getByRole('button', { name: 'Box zerlegen' }).click()
+    await expect(viewer).toHaveAttribute('aria-busy', 'true')
     await viewer.getByRole('button', { name: 'Zusammenbauen' }).click()
     await expect(viewer).toHaveAttribute('aria-busy', 'false')
     expect(await canvas.screenshot()).toEqual(opened)
