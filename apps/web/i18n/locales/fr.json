@@ -29,6 +29,8 @@
       "showInsert": "Voir le plateau",
       "disassemble": "Démonter",
       "assemble": "Remonter",
+      "insertCartridge": "Insérer une cartouche",
+      "removeCartridge": "Retirer la cartouche",
       "reset": "Réinitialiser la vue 3D",
       "hint": "Aperçu 3D · Glisser ou utiliser les flèches pour tourner · Zoom avec la molette ou +/−"
     }

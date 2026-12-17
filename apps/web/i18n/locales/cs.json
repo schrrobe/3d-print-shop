@@ -29,6 +29,8 @@
       "showInsert": "Zobrazit vložku",
       "disassemble": "Rozložit",
       "assemble": "Složit",
+      "insertCartridge": "Vložit náboj",
+      "removeCartridge": "Vyjmout náboj",
       "reset": "Obnovit 3D pohled",
       "hint": "3D náhled · Otáčejte tažením nebo šipkami · Přibližujte kolečkem nebo +/−"
     }

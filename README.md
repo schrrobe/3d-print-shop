@@ -107,6 +107,12 @@ git remote add origin https://github.com/<user>/3d-print-shop.git && git push -u
   als Vorlage. Die Geschossform ist beispielhaft und kann je nach Hersteller abweichen.
   „Einsatz herausziehen“ öffnet die Box und schiebt den dunklen Einsatz zur Seite.
   „Box zerlegen“ trennt zusätzlich Deckel, Verschlüsse und ggf. beide Einsätze.
+  „Patrone einsetzen“ und „Patrone herausnehmen“ bewegen eine Beispielpatrone
+  des angezeigten Kalibers. Sie fährt mit dem Einsatz mit und wird vor dem
+  Schließen herausgenommen. Bei unbekanntem Kaliber entfällt die Schaltfläche.
+  Der GLB-Knoten `Insert0` enthält in `extras.cartridgeSeat` den Mittelpunkt
+  des eingesetzten Hülsenbodens in lokalen Koordinaten. Für die vereinfachten
+  Öffnungen wird die Patrone mit 96 % der Größe aus der Kalibertabelle gezeigt.
   „Zusammenbauen“ führt zur offenen Box zurück. „Box schließen“ ist jederzeit möglich.
   `apps/web/app/utils/boxMotion.ts` ergänzt die GLB-Animation `Open` anhand der
   Modellmaße. Die Knoten `Insert0`, `Insert1` liegen neben `Lid` und die Verschlüsse

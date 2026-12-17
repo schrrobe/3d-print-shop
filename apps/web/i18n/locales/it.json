@@ -29,6 +29,8 @@
       "showInsert": "Mostra inserto",
       "disassemble": "Smonta",
       "assemble": "Rimonta",
+      "insertCartridge": "Inserisci cartuccia",
+      "removeCartridge": "Estrai cartuccia",
       "reset": "Ripristina vista 3D",
       "hint": "Anteprima 3D · Trascina o usa le frecce per ruotare · Zoom con la rotellina o +/−"
     }
