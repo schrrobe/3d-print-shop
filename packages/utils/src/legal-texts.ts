@@ -77,8 +77,8 @@ const de: Partial<Record<LegalDocumentKey, LegalDocumentTranslation>> = {
         heading: '5. Preise und Versandkosten',
         paragraphs: [
           'Alle angegebenen Preise sind Endpreise in Euro. Als Kleinunternehmer im Sinne von § 19 UStG weisen wir keine Umsatzsteuer aus.',
-          'Zusätzlich fallen Versandkosten an: innerhalb Deutschlands 6,99 € (versandkostenfrei ab 100,00 € Bestellwert), in die übrigen EU-Mitgliedstaaten 17,49 €, in die Schweiz 26,99 € und nach Island 29,99 € (außerhalb Deutschlands versandkostenfrei ab 200,00 € Bestellwert). Ab einem Bestellwert von 150,00 € erhältst du zusätzlich eine 50er Patronenbox nach Wahl kostenlos.',
-          'Bei Lieferungen in die Schweiz und nach Island können bei der Einfuhr Zölle, Einfuhrumsatzsteuer und Gebühren des Versanddienstleisters anfallen. Diese sind nicht im Preis enthalten und von dir zu tragen.',
+          'Zusätzlich fallen Versandkosten an: innerhalb Deutschlands 6,99 € (versandkostenfrei ab 100,00 € Bestellwert), in die übrigen EU-Mitgliedstaaten 17,49 €, in die Schweiz 26,99 €, nach Island 29,99 € (außerhalb Deutschlands versandkostenfrei ab 200,00 € Bestellwert) und in die USA pauschal 50,00 € unabhängig vom Bestellwert. Ab einem Bestellwert von 150,00 € erhältst du zusätzlich eine 50er Patronenbox nach Wahl kostenlos.',
+          'Bei Lieferungen in die Schweiz, nach Island und in die USA können bei der Einfuhr Zölle, Einfuhrumsatzsteuer und Gebühren des Versanddienstleisters anfallen. Diese sind nicht im Preis enthalten und von dir zu tragen.',
         ],
       },
       {
@@ -90,7 +90,7 @@ const de: Partial<Record<LegalDocumentKey, LegalDocumentTranslation>> = {
       {
         heading: '7. Lieferung',
         paragraphs: [
-          'Wir liefern nach Deutschland, in alle übrigen Mitgliedstaaten der Europäischen Union, in die Schweiz und nach Island. Die Lieferzeit einschließlich Produktion beträgt ca. 2 Wochen ab vollständigem Zahlungseingang. Bei individuell angefragten Druckaufträgen nennen wir die voraussichtliche Lieferzeit im Angebot. Der Versand erfolgt mit DHL oder Hermes.',
+          'Wir liefern nach Deutschland, in alle übrigen Mitgliedstaaten der Europäischen Union, in die Schweiz, nach Island und in die USA. Die Lieferzeit einschließlich Produktion beträgt ca. 2 Wochen ab vollständigem Zahlungseingang. Bei individuell angefragten Druckaufträgen nennen wir die voraussichtliche Lieferzeit im Angebot. Der Versand erfolgt mit DHL oder Hermes.',
         ],
       },
       {

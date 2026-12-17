@@ -131,7 +131,11 @@ const christmasOffered = computed(
       {{ t('cart.voucherReason.min_order_not_met', { amount: money(cart.voucher.minOrderCents) }) }}
     </p>
 
-    <div v-if="missingForFree > 0" class="mt-4" data-testid="free-shipping-hint">
+    <div
+      v-if="missingForFree > 0 && Number.isFinite(missingForFree)"
+      class="mt-4"
+      data-testid="free-shipping-hint"
+    >
       <p class="text-sm">{{ t('cart.freeShippingHint', { amount: money(missingForFree) }) }}</p>
       <div class="mt-2 h-1.5 bg-paper-sunk" aria-hidden="true">
         <div

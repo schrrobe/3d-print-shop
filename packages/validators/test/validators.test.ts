@@ -103,7 +103,7 @@ describe('checkoutSchema', () => {
       checkoutSchema.safeParse({ ...base, address: { ...validAddress, country: 'IS' } }).success,
     ).toBe(true)
     expect(
-      checkoutSchema.safeParse({ ...base, address: { ...validAddress, country: 'US' } }).success,
+      checkoutSchema.safeParse({ ...base, address: { ...validAddress, country: 'JP' } }).success,
     ).toBe(false)
   })
 
