@@ -32,13 +32,21 @@ describe('shipping', () => {
     expect(calcShippingCents(999999, 'NL')).toBe(0)
   })
 
+  it('charges a flat 50 € to the USA, never free', () => {
+    expect(calcShippingCents(1, 'US')).toBe(5000)
+    expect(calcShippingCents(999999, 'us')).toBe(5000)
+    expect(isFreeShipping(999999, 'US')).toBe(false)
+    expect(centsUntilFreeShipping(999999, 'US')).toBe(Infinity)
+  })
+
   it('falls back to the highest European rate for unlisted countries', () => {
     expect(calcShippingCents(5000, 'NO')).toBe(2999)
   })
 
-  it('ships to all EU countries, Switzerland and Iceland only', () => {
+  it('ships to all EU countries, Switzerland, Iceland and the USA only', () => {
     expect(SHIPPING_COUNTRIES[0]).toBe('DE')
-    expect(SHIPPING_COUNTRIES).toHaveLength(29)
+    expect(SHIPPING_COUNTRIES).toHaveLength(30)
+    expect(isShippingCountry('us')).toBe(true)
     expect(isShippingCountry('is')).toBe(true)
     expect(isShippingCountry('NO')).toBe(false)
     expect(isShippingCountry('toString')).toBe(false)

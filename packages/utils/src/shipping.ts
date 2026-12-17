@@ -13,6 +13,8 @@ export const EU_SHIPPING_CENTS = 1749 // DHL zone 1
 export const SWITZERLAND_SHIPPING_CENTS = 2699 // DHL zone 2
 export const REST_OF_EUROPE_SHIPPING_CENTS = 2999 // DHL zone 3 (Iceland, Norway, …)
 export const INTERNATIONAL_FREE_SHIPPING_CENTS = 20000
+/** USA: flat 50 €, never free (DHL zone 5 costs more than the free threshold could carry). */
+export const USA_SHIPPING_CENTS = 5000
 
 const EU_COUNTRIES = [
   'AT',
@@ -49,6 +51,7 @@ const SHIPPING_CENTS_BY_COUNTRY: Record<string, number> = {
   ...Object.fromEntries(EU_COUNTRIES.map((c) => [c, EU_SHIPPING_CENTS])),
   CH: SWITZERLAND_SHIPPING_CENTS,
   IS: REST_OF_EUROPE_SHIPPING_CENTS,
+  US: USA_SHIPPING_CENTS,
 }
 
 /** Delivery countries offered in checkout (ISO alpha-2), Germany first. */
@@ -63,8 +66,9 @@ export const FREE_BOX_CAPACITY = 50
 
 const isDomestic = (country: string) => country.toUpperCase() === DOMESTIC_COUNTRY
 
-/** Order subtotal (in cents) from which shipping to `country` is free. */
+/** Order subtotal (in cents) from which shipping to `country` is free; Infinity = never. */
 export function freeShippingThresholdCents(country: string): number {
+  if (country.toUpperCase() === 'US') return Infinity
   return isDomestic(country) ? DOMESTIC_FREE_SHIPPING_CENTS : INTERNATIONAL_FREE_SHIPPING_CENTS
 }
 
@@ -83,7 +87,7 @@ export function isFreeShipping(subtotalCents: number, country: string): boolean 
   return subtotalCents >= freeShippingThresholdCents(country)
 }
 
-/** How many cents are missing for free shipping (0 if already free). */
+/** How many cents are missing for free shipping (0 if already free, Infinity if never). */
 export function centsUntilFreeShipping(subtotalCents: number, country: string): number {
   return Math.max(0, freeShippingThresholdCents(country) - subtotalCents)
 }

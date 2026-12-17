@@ -38,9 +38,10 @@ export const ALPHA3: Record<string, string> = {
   SE: 'SWE',
   CH: 'CHE',
   IS: 'ISL',
+  US: 'USA',
 }
 /** Delivery countries outside the EU customs union need a customs declaration (CN23). */
-const CUSTOMS_COUNTRIES = new Set(['CH', 'IS'])
+const CUSTOMS_COUNTRIES = new Set(['CH', 'IS', 'US'])
 /** Bounds every DHL call; label creation usually answers within a few seconds. */
 const TIMEOUT_MS = 30_000
 /** Worst case of one dhlFetch: token + call, once more after a 401. */

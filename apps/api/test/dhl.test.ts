@@ -97,8 +97,11 @@ describe('toDhlShipment', () => {
     expect(SHIPPING_COUNTRIES.filter((c) => !ALPHA3[c])).toEqual([])
   })
 
-  it('adds a CN23 for Iceland (outside the EU customs union) but not for EU countries', () => {
+  it('adds a CN23 for Iceland and the USA (outside the EU customs union) but not for EU countries', () => {
     expect(toDhlShipment(order({ country: 'IS' }), items, 900, shipper).customs).toBeDefined()
+    const us = toDhlShipment(order({ country: 'US' }), items, 900, shipper)
+    expect(us.customs).toBeDefined()
+    expect(us.consignee.country).toBe('USA')
     expect('customs' in toDhlShipment(order({ country: 'SE' }), items, 900, shipper)).toBe(false)
   })
 
@@ -107,7 +110,7 @@ describe('toDhlShipment', () => {
   })
 
   it('rejects countries the shop does not deliver to', () => {
-    expect(() => toDhlShipment(order({ country: 'US' }), items, 900, shipper)).toThrow(/US/)
+    expect(() => toDhlShipment(order({ country: 'JP' }), items, 900, shipper)).toThrow(/JP/)
   })
 })
 
