@@ -46,8 +46,13 @@ export function groupFamilies(products: ApiProduct[], locale: string): ProductFa
 export function boxZones(product: ApiProduct) {
   const slots = product.colorSlots
   const box = slots.find((s) => s.slot === 'zone_1_main') ?? slots[0]
-  const label = slots.find((s) => s.slot === 'zone_4_text') ?? slots[slots.length - 1]
-  return { box, label: label && label !== box ? label : undefined }
+  // Catalogue boxes use the accent slot for lettering. The API can return it first.
+  const other = slots.filter((s) => s !== box)
+  const label =
+    other.find((s) => s.slot === 'zone_4_text') ??
+    other.find((s) => s.slot === 'zone_2_accent') ??
+    other[0]
+  return { box, label }
 }
 
 const FALLBACK_BOX = '#2b2f36'
