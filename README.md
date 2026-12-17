@@ -93,7 +93,9 @@ git remote add origin https://github.com/<user>/3d-print-shop.git && git push -u
   betrachten. In `apps/web/app/utils/boxProfile.ts` ist jedem Produkt-Slug ein Modell aus
   `apps/web/public/models/boxes/` mit seiner angezeigten Kapazität zugeordnet. Die Form
   des Gehäuses bestimmt auch das Layout der Beschriftung und der SVG-Zeichnung.
-  Bei mehreren Kapazitäten zeigt die Vorschau den ersten Einsatz. Der dritte Wert
+  Die Einsätze sind für den Browser vereinfachte Modelle aus den 3MF-Druckprojekten.
+  Auch bei gleicher Kapazität können sich Öffnungen, Stege und Füße je nach Kaliber
+  unterscheiden. Bei mehreren Kapazitäten zeigt die Vorschau den ersten Einsatz. Der dritte Wert
   `true` kennzeichnet Näherungen bei fehlender oder abweichender 3MF-Vorlage.
   Neue Produkte erhalten bis zur Zuordnung eine schematische Ansicht nach Kapazität
   und Kalibergruppe. Die Vorschau verändert keine Bestell- oder Versanddaten.
