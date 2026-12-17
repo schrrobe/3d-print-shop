@@ -98,6 +98,11 @@ git remote add origin https://github.com/<user>/3d-print-shop.git && git push -u
   Neue Produkte erhalten bis zur Zuordnung eine schematische Ansicht nach Kapazität
   und Kalibergruppe. Die Vorschau verändert keine Bestell- oder Versanddaten.
   Das Material `Printed` zeigt die gewählten Farben und die Beschriftung.
+  Die Gehäuseböden bleiben auch ohne Einsatz unbeschriftet. Deckel und SVG
+  verwenden dieselben Patronenkonturen aus `apps/web/app/utils/cartridges.ts`.
+  Abweichende Kaliber-Slugs stehen dort in `aliases`. Für 6 mm BR dient die
+  [6 mm BR Norma](https://bobp.cip-bobp.org/uploads/tdcc/tab-i/tabical-de-page12.pdf)
+  als Vorlage. Die Geschossform ist beispielhaft und kann je nach Hersteller abweichen.
   „Einsatz herausziehen“ öffnet die Box und schiebt den dunklen Einsatz zur Seite.
   „Box zerlegen“ trennt zusätzlich Deckel, Verschlüsse und ggf. beide Einsätze.
   „Zusammenbauen“ führt zur offenen Box zurück. „Box schließen“ ist jederzeit möglich.

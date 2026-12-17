@@ -15,8 +15,7 @@ const ICON_PISTOL = 'M2 30C2 12 7 2 12 2S22 12 22 30ZM2 30H22V66H2ZM0 66H24V71H0
 const ICON_RIFLE = 'M8 24L12 2L16 24ZM8 24V32L3 40V66H21V40L16 32V24M1 66H23V71H1Z'
 
 export function boxIcon({ caliberSlug, rifle }: BoxPreview) {
-  const cartridge =
-    caliberSlug && Object.hasOwn(CARTRIDGES, caliberSlug) ? CARTRIDGES[caliberSlug] : undefined
+  const cartridge = caliberSlug && cartridgeFor(caliberSlug)
   return cartridge
     ? { d: cartridgePath(cartridge), h: cartridge.oal, cx: 0, slug: caliberSlug }
     : { d: rifle ? ICON_RIFLE : ICON_PISTOL, h: 72, cx: 12, slug: 'generic' }
@@ -37,15 +36,17 @@ export function paintBox(ctx: CanvasRenderingContext2D, box: BoxPreview) {
     ctx.fillText(text, 512, y, maxWidth)
   }
 
-  if (box.name) print(box.name, mini ? 347 : 206, mini ? 42 : 62, width)
-  print(box.caliberLabel, mini ? 668 : 795, mini ? 55 : wide ? 100 : 75, width)
+  const icon = boxIcon(box)
+  const height = mini ? 185 : Math.max(300, Math.min(430, icon.h * 6.5))
+  const center = 500 - (box.name ? 0 : mini ? 34 : 65)
+  const top = center - height / 2
+  if (box.name) print(box.name, top - (mini ? 60 : 85), mini ? 42 : 62, width)
+  print(box.caliberLabel, top + height + (mini ? 70 : 100), mini ? 55 : wide ? 100 : 75, width)
   print(box.caliberLabel, 1164, 49, 176)
 
-  const icon = boxIcon(box)
-  const height = mini ? 185 : 405
   const scale = height / icon.h
   ctx.save()
-  ctx.translate(512 - icon.cx * scale, (mini ? 414 : 290) - (box.name ? 0 : mini ? 34 : 65))
+  ctx.translate(512 - icon.cx * scale, top)
   ctx.scale(scale, scale)
   ctx.lineWidth = (mini ? 5 : 7) / scale
   ctx.lineJoin = 'round'
