@@ -31,6 +31,8 @@
       "assemble": "Zusammenbauen",
       "insertCartridge": "Patrone einsetzen",
       "removeCartridge": "Patrone herausnehmen",
+      "fillCartridges": "Auf {count} Patronen auffüllen",
+      "emptyCartridges": "Alle Patronen herausnehmen",
       "reset": "3D-Ansicht zurücksetzen",
       "hint": "3D · Drehen durch Ziehen oder mit Pfeiltasten · Zoom mit Mausrad oder +/−"
     }

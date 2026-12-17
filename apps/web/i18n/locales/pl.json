@@ -31,6 +31,8 @@
       "assemble": "Złóż ponownie",
       "insertCartridge": "Włóż nabój",
       "removeCartridge": "Wyjmij nabój",
+      "fillCartridges": "Uzupełnij do {count} nabojów",
+      "emptyCartridges": "Wyjmij wszystkie naboje",
       "reset": "Resetuj widok 3D",
       "hint": "Podgląd 3D · Obracaj przeciąganiem lub strzałkami · Powiększaj kółkiem myszy lub +/−"
     }

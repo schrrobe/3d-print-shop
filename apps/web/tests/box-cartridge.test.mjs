@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { Box3, Group, Vector3 } from 'three'
+import { Box3, Group, Matrix4, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { createCartridgeMotion } from '../app/utils/boxCartridge.ts'
 import { createBoxMotion } from '../app/utils/boxMotion.ts'
@@ -17,19 +17,27 @@ test('models without a marked insert keep their original controls', () => {
   assert.equal(createCartridgeMotion(new Group(), cartridgeFor('9mm')), undefined)
 })
 
-for (const [model, caliber] of [
-  ['single-low', '9mm'],
-  ['double-high', '308'],
-  ['double-t1-300', '22lr'],
-  ['double-t4-30', '12-gauge'],
+for (const [model, caliber, capacity] of [
+  ['single-low', '9mm', 50],
+  ['double-high', '308', 100],
+  ['double-t1-300', '22lr', 300],
+  ['double-t4-30', '12-gauge', 30],
+  ['single-303', '303-british', 50],
 ]) {
-  test(`${caliber} travels into a pocket and stays with the insert`, async () => {
+  test(`${caliber} fills all ${capacity} pockets and stays with the insert`, async () => {
     const bytes = await readFile(new URL(`../public/models/boxes/${model}.glb`, import.meta.url))
     const { scene, animations } = await loader.parseAsync(bytes.buffer, '')
     const box = createBoxMotion(scene, animations[0], new Box3().setFromObject(scene))
     const insert = scene.getObjectByName('Insert0')
-    const move = createCartridgeMotion(scene, cartridgeFor(caliber))
+    const profile = cartridgeFor(caliber)
+    const move = createCartridgeMotion(scene, profile)
+    assert.equal(move.capacity, capacity)
+    const trays = insert.parent.children.filter((part) => /^Insert\d+$/.test(part.name))
+    const batches = trays.map((tray) =>
+      tray.children.find((group) => group.children[0]?.isInstancedMesh),
+    )
     const round = insert.children.at(-1)
+    const diameter = 2 * profile.rim_r * round.scale.x
     assert.equal(round.visible, false)
     for (const view of ['open', 'insert', 'parts']) {
       box.seek(box.times[view])
@@ -45,8 +53,35 @@ for (const [model, caliber] of [
       assert.ok(seated.min.y < top && top < seated.max.y)
       const actual = seated.getCenter(new Vector3()).setY(seated.max.y)
       assert.ok(actual.distanceTo(head) < 0.0001)
+      assert.ok(batches.every((group) => !group.visible))
+      move(1.15)
+      assert.ok(
+        batches.every(
+          (group) => group.visible && group.position.y > insert.geometry.boundingBox.max.y,
+        ),
+      )
+      move(2)
+      assert.ok(new Box3().setFromObject(round).equals(seated))
+      for (const group of batches) {
+        assert.equal(group.position.y, round.position.y)
+        const mesh = group.children[0]
+        const positions = group.parent === insert ? [round.position] : []
+        for (let i = 0; i < mesh.count; i++) {
+          const matrix = new Matrix4()
+          mesh.getMatrixAt(i, matrix)
+          const position = new Vector3().setFromMatrixPosition(matrix).add(group.position)
+          assert.ok(positions.every((p) => p.distanceTo(position) >= diameter))
+          if (model === 'double-t1-300') {
+            // The central strip is reserved for the two finger cutouts.
+            assert.ok(Math.abs(position.x) > 8 || Math.abs(position.z) > 30)
+          }
+          positions.push(position)
+        }
+        assert.equal(positions.length, capacity / trays.length)
+      }
       move(0)
       assert.equal(round.visible, false)
+      assert.ok(batches.every((group) => !group.visible))
     }
     box.stop()
   })
