@@ -24,6 +24,11 @@
       "insert": "Náhled zobrazuje vložku na {count} nábojů.",
       "open": "Otevřít krabičku",
       "close": "Zavřít krabičku",
+      "slideOut": "Vysunout vložku",
+      "slideIn": "Zasunout vložku",
+      "showInsert": "Zobrazit vložku",
+      "disassemble": "Rozložit",
+      "assemble": "Složit",
       "reset": "Obnovit 3D pohled",
       "hint": "3D náhled · Otáčejte tažením nebo šipkami · Přibližujte kolečkem nebo +/−"
     }

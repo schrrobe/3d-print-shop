@@ -3,6 +3,7 @@ import { extractZoneSlot } from '@print-shop/utils'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { createBoxMotion, type BoxView } from '~/utils/boxMotion'
 import type { BoxPreview } from '~/utils/boxPreview'
 
 const props = defineProps<{
@@ -15,9 +16,14 @@ const emit = defineEmits<{ ready: [visible: boolean] }>()
 const { t } = useI18n()
 const canvas = ref<HTMLCanvasElement>()
 const ready = ref(false)
-const opening = shallowRef<THREE.AnimationAction>()
-const isOpen = ref(false)
+const motion = shallowRef<ReturnType<typeof createBoxMotion>>()
+const boxView = ref<BoxView>('closed')
+const insertLabel = computed(() => {
+  if (boxView.value === 'parts') return t('products.viewer.showInsert')
+  return t(boxView.value === 'insert' ? 'products.viewer.slideIn' : 'products.viewer.slideOut')
+})
 const moving = ref(false)
+let time = 0
 let frame = 0
 const hintId = useId()
 const scene = new THREE.Scene()
@@ -32,23 +38,23 @@ function render() {
   renderer?.render(scene, camera)
 }
 
-function toggleBox() {
-  const action = opening.value
-  if (!action) return
+function showBox(target: BoxView) {
+  const animation = motion.value
+  if (!animation) return
   cancelAnimationFrame(frame)
-  isOpen.value = !isOpen.value
-  const end = isOpen.value ? action.getClip().duration : 0
-  const start = action.time
+  boxView.value = target
+  const end = animation.times[target]
+  const start = time
   const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ? 0
     : Math.abs(end - start) * 1000
   const since = performance.now()
 
-  // Sample the same clip in either direction, including when reversed mid-motion.
+  // Every button can reverse or continue the current motion.
   const tick = (now: number) => {
     const progress = duration ? THREE.MathUtils.clamp((now - since) / duration, 0, 1) : 1
-    action.time = THREE.MathUtils.lerp(start, end, progress)
-    action.getMixer().update(0)
+    time = THREE.MathUtils.lerp(start, end, progress)
+    animation.seek(time)
     render()
     if (progress < 1) frame = requestAnimationFrame(tick)
     else moving.value = false
@@ -111,8 +117,8 @@ function navigate(event: KeyboardEvent) {
 
 function dispose() {
   cancelAnimationFrame(frame)
-  opening.value?.stop()
-  opening.value = undefined
+  motion.value?.stop()
+  motion.value = undefined
   observer?.disconnect()
   controls?.dispose()
   texture?.dispose()
@@ -149,6 +155,8 @@ onMounted(async () => {
     const bounds = new THREE.Box3().setFromObject(model)
     const size = bounds.getSize(new THREE.Vector3()).length()
     if (!size) return fallback()
+    const clip = props.box && THREE.AnimationClip.findByName(animations, 'Open')
+    if (clip) motion.value = createBoxMotion(model, clip, bounds)
     model.position.sub(bounds.getCenter(new THREE.Vector3()))
     scene.scale.setScalar(3 / size)
 
@@ -169,11 +177,6 @@ onMounted(async () => {
           mesh.material.map = texture
         }
       })
-      const clip = THREE.AnimationClip.findByName(animations, 'Open')
-      if (clip) {
-        opening.value = new THREE.AnimationMixer(model).clipAction(clip).play()
-        opening.value.paused = true
-      }
       void document.fonts.ready.then(() => {
         if (renderer) updateColors()
       })
@@ -229,25 +232,54 @@ onMounted(async () => {
       @keydown.home.prevent="controls?.reset()"
       @webglcontextlost.prevent="fallback"
     />
-    <div
-      class="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-3 text-sm text-ink-2"
-    >
-      <button v-if="opening" type="button" class="kb-btn kb-btn-line" @click="toggleBox">
-        <ShopIcon name="chevron-down" :class="{ 'rotate-180': !isOpen }" />
-        {{ t(isOpen ? 'products.viewer.close' : 'products.viewer.open') }}
-      </button>
-      <span :id="hintId" class="order-last basis-full sm:order-none sm:flex-1">
-        {{ t('products.viewer.hint') }}
-      </span>
-      <button
-        type="button"
-        class="kb-btn kb-btn-icon hover:text-ink"
-        :aria-label="t('products.viewer.reset')"
-        :title="t('products.viewer.reset')"
-        @click="controls?.reset()"
+    <div class="@container mt-3 border-t border-rule pt-3 text-sm text-ink-2">
+      <div
+        v-if="motion"
+        class="mb-2 grid grid-cols-1 gap-2 wrap-anywhere hyphens-auto @min-[18rem]:grid-cols-2 @min-[30rem]:grid-cols-3"
       >
-        <ShopIcon name="reset" />
-      </button>
+        <button
+          type="button"
+          class="kb-btn kb-btn-line col-span-full px-2 py-2 @min-[30rem]:col-span-1"
+          @click="showBox(boxView === 'closed' ? 'open' : 'closed')"
+        >
+          <ShopIcon name="chevron-down" :class="{ 'rotate-180': boxView === 'closed' }" />
+          {{ t(boxView === 'closed' ? 'products.viewer.open' : 'products.viewer.close') }}
+        </button>
+        <button
+          v-if="motion.hasInsert"
+          type="button"
+          class="kb-btn p-2"
+          :class="boxView === 'insert' ? 'kb-btn-ink' : 'kb-btn-line'"
+          @click="showBox(boxView === 'insert' ? 'open' : 'insert')"
+        >
+          <ShopIcon :name="boxView === 'insert' ? 'arrow-left' : 'arrow-right'" />
+          {{ insertLabel }}
+        </button>
+        <button
+          v-if="motion.hasParts"
+          type="button"
+          class="kb-btn p-2"
+          :class="boxView === 'parts' ? 'kb-btn-ink' : 'kb-btn-line'"
+          @click="showBox(boxView === 'parts' ? 'open' : 'parts')"
+        >
+          <ShopIcon name="layers" />
+          {{ t(boxView === 'parts' ? 'products.viewer.assemble' : 'products.viewer.disassemble') }}
+        </button>
+      </div>
+      <div class="flex items-center justify-between gap-3">
+        <span :id="hintId">
+          {{ t('products.viewer.hint') }}
+        </span>
+        <button
+          type="button"
+          class="kb-btn kb-btn-icon hover:text-ink"
+          :aria-label="t('products.viewer.reset')"
+          :title="t('products.viewer.reset')"
+          @click="controls?.reset()"
+        >
+          <ShopIcon name="reset" />
+        </button>
+      </div>
     </div>
   </div>
 </template>

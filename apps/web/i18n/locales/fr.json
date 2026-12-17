@@ -24,6 +24,11 @@
       "insert": "L’aperçu montre le plateau de {count} cartouches.",
       "open": "Ouvrir la boîte",
       "close": "Fermer la boîte",
+      "slideOut": "Sortir le plateau",
+      "slideIn": "Rentrer le plateau",
+      "showInsert": "Voir le plateau",
+      "disassemble": "Démonter",
+      "assemble": "Remonter",
       "reset": "Réinitialiser la vue 3D",
       "hint": "Aperçu 3D · Glisser ou utiliser les flèches pour tourner · Zoom avec la molette ou +/−"
     }

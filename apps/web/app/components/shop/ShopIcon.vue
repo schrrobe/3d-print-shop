@@ -13,6 +13,7 @@ const props = defineProps<{
     | 'heart-filled'
     | 'arrow-right'
     | 'arrow-left'
+    | 'layers'
     | 'chevron-down'
     | 'check'
     | 'minus'
@@ -49,6 +50,7 @@ const paths: Record<string, string[]> = {
   ],
   'arrow-right': ['M4 12h16', 'M14 6l6 6-6 6'],
   'arrow-left': ['M20 12H4', 'M10 6l-6 6 6 6'],
+  layers: ['M2 7l10-5 10 5-10 5Z', 'M2 12l10 5 10-5', 'M2 17l10 5 10-5'],
   'chevron-down': ['M6 9l6 6 6-6'],
   check: ['M4.5 12.5l5 5 10-11'],
   minus: ['M5 12h14'],

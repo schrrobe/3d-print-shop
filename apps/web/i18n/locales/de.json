@@ -24,6 +24,11 @@
       "insert": "Die Vorschau zeigt den Einsatz für {count} Patronen.",
       "open": "Box öffnen",
       "close": "Box schließen",
+      "slideOut": "Einsatz herausziehen",
+      "slideIn": "Einsatz einschieben",
+      "showInsert": "Einsatz zeigen",
+      "disassemble": "Box zerlegen",
+      "assemble": "Zusammenbauen",
       "reset": "3D-Ansicht zurücksetzen",
       "hint": "3D · Drehen durch Ziehen oder mit Pfeiltasten · Zoom mit Mausrad oder +/−"
     }
