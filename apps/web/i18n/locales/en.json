@@ -29,6 +29,8 @@
       "showInsert": "Show insert",
       "disassemble": "Take apart",
       "assemble": "Reassemble",
+      "insertCartridge": "Insert cartridge",
+      "removeCartridge": "Remove cartridge",
       "reset": "Reset 3D view",
       "hint": "3D preview · Drag or use arrow keys to rotate · Zoom with the wheel or +/−"
     }

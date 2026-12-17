@@ -29,6 +29,8 @@
       "showInsert": "Pokaż wkład",
       "disassemble": "Rozłóż na części",
       "assemble": "Złóż ponownie",
+      "insertCartridge": "Włóż nabój",
+      "removeCartridge": "Wyjmij nabój",
       "reset": "Resetuj widok 3D",
       "hint": "Podgląd 3D · Obracaj przeciąganiem lub strzałkami · Powiększaj kółkiem myszy lub +/−"
     }

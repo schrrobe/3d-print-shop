@@ -3,8 +3,10 @@ import { extractZoneSlot } from '@print-shop/utils'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { createCartridgeMotion } from '~/utils/boxCartridge'
 import { createBoxMotion, type BoxView } from '~/utils/boxMotion'
 import type { BoxPreview } from '~/utils/boxPreview'
+import { cartridgeFor } from '~/utils/cartridges'
 
 const props = defineProps<{
   src: string
@@ -22,7 +24,10 @@ const insertLabel = computed(() => {
   if (boxView.value === 'parts') return t('products.viewer.showInsert')
   return t(boxView.value === 'insert' ? 'products.viewer.slideIn' : 'products.viewer.slideOut')
 })
-const moving = ref(false)
+const cartridge = shallowRef<ReturnType<typeof createCartridgeMotion>>()
+const inserted = ref(false)
+const moving = ref<'box' | 'cartridge'>()
+let insertion = 0
 let time = 0
 let frame = 0
 const hintId = useId()
@@ -38,28 +43,39 @@ function render() {
   renderer?.render(scene, camera)
 }
 
-function showBox(target: BoxView) {
+function showBox(target: BoxView, load = target !== 'closed' && inserted.value) {
   const animation = motion.value
   if (!animation) return
   cancelAnimationFrame(frame)
   boxView.value = target
+  inserted.value = load
   const end = animation.times[target]
   const start = time
-  const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ? 0
-    : Math.abs(end - start) * 1000
+  const from = insertion
+  const to = Number(load)
+  const cartridgeDuration = Math.abs(to - from) * 1.2
+  const boxDuration = Math.abs(end - start)
+  const duration = cartridgeDuration + boxDuration
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const since = performance.now()
 
-  // Every button can reverse or continue the current motion.
+  // Finish or reverse the cartridge travel before the lid or insert moves.
   const tick = (now: number) => {
-    const progress = duration ? THREE.MathUtils.clamp((now - since) / duration, 0, 1) : 1
-    time = THREE.MathUtils.lerp(start, end, progress)
-    animation.seek(time)
+    const elapsed = reduced ? duration : Math.max(0, (now - since) / 1000)
+    if (cartridgeDuration) {
+      insertion = THREE.MathUtils.lerp(from, to, Math.min(1, elapsed / cartridgeDuration))
+      cartridge.value?.(insertion)
+    }
+    if (boxDuration && elapsed >= cartridgeDuration) {
+      const progress = elapsed >= duration ? 1 : (elapsed - cartridgeDuration) / boxDuration
+      time = THREE.MathUtils.lerp(start, end, progress)
+      animation.seek(time)
+    }
     render()
-    if (progress < 1) frame = requestAnimationFrame(tick)
-    else moving.value = false
+    if (elapsed < duration) frame = requestAnimationFrame(tick)
+    else moving.value = undefined
   }
-  moving.value = true
+  moving.value = boxDuration ? 'box' : 'cartridge'
   tick(since)
 }
 
@@ -119,6 +135,7 @@ function dispose() {
   cancelAnimationFrame(frame)
   motion.value?.stop()
   motion.value = undefined
+  cartridge.value = undefined
   observer?.disconnect()
   controls?.dispose()
   texture?.dispose()
@@ -139,7 +156,7 @@ function dispose() {
 
 function fallback() {
   ready.value = false
-  moving.value = false
+  moving.value = undefined
   emit('ready', false)
   dispose()
 }
@@ -156,7 +173,11 @@ onMounted(async () => {
     const size = bounds.getSize(new THREE.Vector3()).length()
     if (!size) return fallback()
     const clip = props.box && THREE.AnimationClip.findByName(animations, 'Open')
-    if (clip) motion.value = createBoxMotion(model, clip, bounds)
+    if (clip) {
+      motion.value = createBoxMotion(model, clip, bounds)
+      const caliber = props.box?.caliberSlug && cartridgeFor(props.box.caliberSlug)
+      if (caliber) cartridge.value = createCartridgeMotion(model, caliber)
+    }
     model.position.sub(bounds.getCenter(new THREE.Vector3()))
     scene.scale.setScalar(3 / size)
 
@@ -220,7 +241,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div v-show="ready" data-testid="model-viewer" :aria-busy="moving">
+  <div v-show="ready" data-testid="model-viewer" :aria-busy="!!moving">
     <canvas
       ref="canvas"
       class="block aspect-square w-full cursor-grab active:cursor-grabbing"
@@ -264,6 +285,17 @@ onMounted(async () => {
         >
           <ShopIcon name="layers" />
           {{ t(boxView === 'parts' ? 'products.viewer.assemble' : 'products.viewer.disassemble') }}
+        </button>
+        <button
+          v-if="cartridge && boxView !== 'closed'"
+          type="button"
+          class="kb-btn col-span-full p-2 disabled:opacity-50"
+          :class="inserted ? 'kb-btn-ink' : 'kb-btn-line'"
+          :disabled="moving === 'box'"
+          @click="showBox(boxView, !inserted)"
+        >
+          <ShopIcon name="arrow-right" :class="inserted ? '-rotate-90' : 'rotate-90'" />
+          {{ t(inserted ? 'products.viewer.removeCartridge' : 'products.viewer.insertCartridge') }}
         </button>
       </div>
       <div class="flex items-center justify-between gap-3">

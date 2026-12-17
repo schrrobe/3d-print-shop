@@ -93,13 +93,26 @@ git remote add origin https://github.com/<user>/3d-print-shop.git && git push -u
   betrachten. In `apps/web/app/utils/boxProfile.ts` ist jedem Produkt-Slug ein Modell aus
   `apps/web/public/models/boxes/` mit seiner angezeigten Kapazität zugeordnet. Die Form
   des Gehäuses bestimmt auch das Layout der Beschriftung und der SVG-Zeichnung.
-  Bei mehreren Kapazitäten zeigt die Vorschau den ersten Einsatz. Der dritte Wert
+  Die Einsätze sind für den Browser vereinfachte Modelle aus den 3MF-Druckprojekten.
+  Auch bei gleicher Kapazität können sich Öffnungen, Stege und Füße je nach Kaliber
+  unterscheiden. Bei mehreren Kapazitäten zeigt die Vorschau den ersten Einsatz. Der dritte Wert
   `true` kennzeichnet Näherungen bei fehlender oder abweichender 3MF-Vorlage.
   Neue Produkte erhalten bis zur Zuordnung eine schematische Ansicht nach Kapazität
   und Kalibergruppe. Die Vorschau verändert keine Bestell- oder Versanddaten.
   Das Material `Printed` zeigt die gewählten Farben und die Beschriftung.
+  Die Gehäuseböden bleiben auch ohne Einsatz unbeschriftet. Deckel und SVG
+  verwenden dieselben Patronenkonturen aus `apps/web/app/utils/cartridges.ts`.
+  Abweichende Kaliber-Slugs stehen dort in `aliases`. Für 6 mm BR dient die
+  [6 mm BR Norma](https://bobp.cip-bobp.org/uploads/tdcc/tab-i/tabical-de-page12.pdf)
+  als Vorlage. Die Geschossform ist beispielhaft und kann je nach Hersteller abweichen.
   „Einsatz herausziehen“ öffnet die Box und schiebt den dunklen Einsatz zur Seite.
   „Box zerlegen“ trennt zusätzlich Deckel, Verschlüsse und ggf. beide Einsätze.
+  „Patrone einsetzen“ und „Patrone herausnehmen“ bewegen eine Beispielpatrone
+  des angezeigten Kalibers. Sie fährt mit dem Einsatz mit und wird vor dem
+  Schließen herausgenommen. Bei unbekanntem Kaliber entfällt die Schaltfläche.
+  Der GLB-Knoten `Insert0` enthält in `extras.cartridgeSeat` den Mittelpunkt
+  des eingesetzten Hülsenbodens in lokalen Koordinaten. Für die vereinfachten
+  Öffnungen wird die Patrone mit 96 % der Größe aus der Kalibertabelle gezeigt.
   „Zusammenbauen“ führt zur offenen Box zurück. „Box schließen“ ist jederzeit möglich.
   `apps/web/app/utils/boxMotion.ts` ergänzt die GLB-Animation `Open` anhand der
   Modellmaße. Die Knoten `Insert0`, `Insert1` liegen neben `Lid` und die Verschlüsse

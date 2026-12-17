@@ -29,6 +29,8 @@
       "showInsert": "Einsatz zeigen",
       "disassemble": "Box zerlegen",
       "assemble": "Zusammenbauen",
+      "insertCartridge": "Patrone einsetzen",
+      "removeCartridge": "Patrone herausnehmen",
       "reset": "3D-Ansicht zurücksetzen",
       "hint": "3D · Drehen durch Ziehen oder mit Pfeiltasten · Zoom mit Mausrad oder +/−"
     }

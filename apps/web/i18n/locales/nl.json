@@ -29,6 +29,8 @@
       "showInsert": "Inzet tonen",
       "disassemble": "Uit elkaar halen",
       "assemble": "In elkaar zetten",
+      "insertCartridge": "Patroon plaatsen",
+      "removeCartridge": "Patroon verwijderen",
       "reset": "3D-weergave herstellen",
       "hint": "3D-voorbeeld · Draai door te slepen of met de pijltjestoetsen · Zoom met het muiswiel of +/−"
     }
