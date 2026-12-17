@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.35.1...web-v0.36.0) (2026-12-17)
+
+
+### Features
+
+* **shop:** Einsatz herausziehen und Box in Einzelteilen anzeigen ([#176](https://github.com/schrrobe/3d-print-shop/issues/176)) ([fa408c9](https://github.com/schrrobe/3d-print-shop/commit/fa408c976a2eadf6b3a8782eb5b995654f89eadf))
+
 ## [0.35.1](https://github.com/schrrobe/3d-print-shop/compare/web-v0.35.0...web-v0.35.1) (2026-12-12)
 
 
