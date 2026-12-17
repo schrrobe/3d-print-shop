@@ -48,33 +48,38 @@ test.describe('box configurator', () => {
     await gotoHydrated(page, '/products/patronenbox-308-win-100')
     await new ShopPage(page).acceptConsent()
     const canvas = page.getByTestId('model-viewer').locator('canvas')
+    // Clicks below the fold scroll the page, and the sticky header or a sub-pixel offset then
+    // changes the screenshot bytes; capture every frame from the top of the page instead.
+    // 'instant' is required: main.css sets scroll-behavior: smooth, so a plain scrollTo animates.
+    const shot = async () => {
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+      return canvas.screenshot()
+    }
     await expect(canvas).toBeVisible()
     await expect(page.getByTestId('product-detail').getByTestId('box-drawing')).toHaveCount(0)
     await expect(canvas).toHaveAccessibleName(/\.308 Win.*100/)
-    const initial = await canvas.screenshot()
+    const initial = await shot()
     await canvas.press('ArrowRight')
-    const rotated = await canvas.screenshot()
+    const rotated = await shot()
     expect(rotated).not.toEqual(initial)
     await canvas.press('+')
-    expect(await canvas.screenshot()).not.toEqual(rotated)
+    expect(await shot()).not.toEqual(rotated)
     await page.getByRole('button', { name: '3D-Ansicht zurücksetzen' }).click()
-    // The click scrolls the sticky viewer to a sub-pixel offset, which changes the screenshot bytes.
-    await page.evaluate(() => window.scrollTo(0, 0))
-    expect(await canvas.screenshot()).toEqual(initial)
+    expect(await shot()).toEqual(initial)
     const picker = page.getByTestId('color-picker')
     await picker.locator('[data-zone="zone_1_main"]').getByLabel('Brand Green').click()
-    const green = await canvas.screenshot()
+    const green = await shot()
     expect(green).not.toEqual(initial)
     await picker.locator('[data-zone="zone_4_text"]').getByLabel('Deep Black').click()
-    const blackPrint = await canvas.screenshot()
+    const blackPrint = await shot()
     expect(blackPrint).not.toEqual(green)
     const input = page.getByTestId('personalization')
     await input.fill('Robert')
     await expect(canvas).toHaveAccessibleName(/Robert/)
-    expect(await canvas.screenshot()).not.toEqual(blackPrint)
+    expect(await shot()).not.toEqual(blackPrint)
     await input.fill('Robert!')
     await expect(canvas).not.toHaveAccessibleName(/Robert/)
-    expect(await canvas.screenshot()).toEqual(blackPrint)
+    expect(await shot()).toEqual(blackPrint)
   })
 
   test('opens the box, allows rotation and closes with the current configuration', async ({
