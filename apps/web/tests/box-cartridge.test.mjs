@@ -23,6 +23,9 @@ for (const [model, caliber, capacity] of [
   ['double-t1-300', '22lr', 300],
   ['double-t4-30', '12-gauge', 30],
   ['single-303', '303-british', 50],
+  ['double-416-rigby', '416-rigby', 72],
+  ['single-85x63', '8-5x63', 50],
+  ['single-103x68-mag', '10-3x68-mag', 50],
 ]) {
   test(`${caliber} fills all ${capacity} pockets and stays with the insert`, async () => {
     const bytes = await readFile(new URL(`../public/models/boxes/${model}.glb`, import.meta.url))
