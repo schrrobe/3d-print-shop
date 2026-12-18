@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.40.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.39.0...web-v0.40.0) (2026-12-18)
+
+
+### Features
+
+* **shop:** Gefüllte Boxen schließen und Patronensitz korrigieren ([#188](https://github.com/schrrobe/3d-print-shop/issues/188)) ([0a1dd51](https://github.com/schrrobe/3d-print-shop/commit/0a1dd51136be5dcbcfa19d774ad05f31bb9185cc))
+
 ## [0.39.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.38.0...web-v0.39.0) (2026-12-18)
 
 
