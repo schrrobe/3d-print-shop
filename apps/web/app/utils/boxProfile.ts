@@ -6,6 +6,7 @@ type Profile = [model: `${BoxSize}-${string}`, capacity: number | string, approx
 // Product slugs match the catalogue. The same count can use different shells and inserts.
 // Multi-capacity products show the first advertised insert. No order data is changed.
 const profiles: Record<string, Profile> = {
+  'patronenbox-10-3x68-mag-50-rounds': ['single-103x68-mag', 50],
   'patronenbox-10mm-50-rounds': ['single-10mm', 50],
   'patronenbox-12-gauge-30-shells': ['double-t4-30', 30],
   'patronenbox-16-gauge-30-shells': ['double-t4-30', 30],
@@ -56,6 +57,7 @@ const profiles: Record<string, Profile> = {
   'patronenbox-380-50-round': ['single-380', 50],
   'patronenbox-40-caliber-50-rounds': ['single-40-sw', 50],
   'patronenbox-410-gauge-72-shells': ['double-t4-72', 72],
+  'patronenbox-416-rigby-72-rounds': ['double-416-rigby', 72],
   'patronenbox-44-mag-50-rounds': ['single-44', 50],
   'patronenbox-45-70-36-rounds': ['single-t5-36', 36],
   'patronenbox-45-70-72-rounds': ['double-t5-72', 72],
@@ -89,6 +91,7 @@ const profiles: Record<string, Profile> = {
   'patronenbox-7mm-rem-mag-40-rounds': ['single-t6-40', 40],
   'patronenbox-7mm-rum-36-rounds': ['single-rum', 36],
   'patronenbox-8-5x55-blaser-50-rounds': ['single-blaser-50', 50],
+  'patronenbox-8-5x63-50-rounds': ['single-85x63', 50],
   'patronenbox-8-6-blackout-50-rounds': ['single-86blk', 50],
   'patronenbox-8x57-is-50-rounds': ['single-8x57', 50],
   'patronenbox-9-3x62-mauser-100-rounds': ['double-mauser-100', 100],
