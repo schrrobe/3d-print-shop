@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.39.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.38.0...web-v0.39.0) (2026-12-18)
+
+
+### Features
+
+* **shop:** 3D-Boxen für .416 Rigby, 8,5×63 und 10,3×68 Mag. ([#186](https://github.com/schrrobe/3d-print-shop/issues/186)) ([6f51364](https://github.com/schrrobe/3d-print-shop/commit/6f513644d8c3d8c450310630eaf7917fd96bf7ba))
+
 ## [0.38.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.37.0...web-v0.38.0) (2026-12-17)
 
 
