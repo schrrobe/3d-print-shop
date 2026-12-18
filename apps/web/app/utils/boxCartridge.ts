@@ -76,7 +76,8 @@ export function createCartridgeMotion(model: THREE.Group, c: Cartridge) {
       spacing = Math.min(spacing, centers[i]!.distanceToSquared(centers[j]!))
   }
   round.scale.setScalar(Math.min(0.96, (Math.sqrt(spacing) - 0.05) / (2 * c.rim_r)))
-  const seated = seat[1] - c.oal * round.scale.y
+  const h = c.crimpedLength ?? c.oal
+  const seated = seat[1] - h * round.scale.y
   const top = insert.geometry.boundingBox?.max.y
   if (top == null || seated < 0 || seated >= top) return
 
@@ -93,10 +94,9 @@ export function createCartridgeMotion(model: THREE.Group, c: Cartridge) {
     round.add(mesh)
   }
 
-  const h = c.oal
   const rim = h - c.rim_t
   const groove = rim - c.gr_l
-  const shell = c.case === h
+  const shell = c.case === c.oal
   const mouth = shell ? h * 0.8 : h - c.case
   const nose = mouth - c.bear
   const tip = new THREE.Path()

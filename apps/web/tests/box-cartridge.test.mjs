@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { Box3, Group, Matrix4, Vector3 } from 'three'
+import { Box3, Group, Matrix4, Mesh, Raycaster, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { createCartridgeMotion } from '../app/utils/boxCartridge.ts'
 import { createBoxMotion } from '../app/utils/boxMotion.ts'
@@ -26,6 +26,10 @@ for (const [model, caliber, capacity] of [
   ['double-416-rigby', '416-rigby', 72],
   ['single-85x63', '8-5x63', 50],
   ['single-103x68-mag', '10-3x68-mag', 50],
+  ['single-17hmr', '17hmr', 120],
+  ['single-300blk', '300-blackout', 50],
+  ['single-t4-28', '28-gauge', 28],
+  ['double-t4-72', '410', 72],
 ]) {
   test(`${caliber} fills all ${capacity} pockets and stays with the insert`, async () => {
     const bytes = await readFile(new URL(`../public/models/boxes/${model}.glb`, import.meta.url))
@@ -81,7 +85,35 @@ for (const [model, caliber, capacity] of [
           positions.push(position)
         }
         assert.equal(positions.length, capacity / trays.length)
+        if (model === 'single-103x68-mag' && view === 'open') {
+          // At the shoulder radius each pocket must narrow before the neck.
+          const tray = new Mesh(insert.geometry, insert.material)
+          const ray = new Raycaster()
+          ray.ray.direction.set(0, -1, 0)
+          for (const point of positions) {
+            ray.ray.origin.copy(point)
+            ray.ray.origin.x += profile.sh_r * round.scale.x
+            ray.ray.origin.y += profile.oal * round.scale.y
+            const [hit] = ray.intersectObject(tray, false)
+            assert.ok(hit && hit.distance / round.scale.y > profile.sh_y)
+            assert.ok(hit.distance / round.scale.y < profile.nk_y)
+          }
+        }
       }
+      box.seek(box.times.closed)
+      scene.updateMatrixWorld()
+      assert.ok(trays.every((tray) => !tray.visible))
+      assert.ok(round.visible && batches.every((group) => group.visible))
+      const lid = scene.getObjectByName('Lid')
+      assert.ok(lid instanceof Mesh)
+      const origin = round.getWorldPosition(new Vector3())
+      const [ceiling] = new Raycaster(origin, new Vector3(0, 1, 0)).intersectObject(lid, false)
+      assert.ok(ceiling && ceiling.point.y > new Box3().setFromObject(round).max.y)
+      box.seek(box.times[view])
+      scene.updateMatrixWorld()
+      assert.ok(trays.every((tray) => tray.visible))
+      assert.ok(new Box3().setFromObject(round).equals(seated))
+      assert.ok(round.visible && batches.every((group) => group.visible))
       move(0)
       assert.equal(round.visible, false)
       assert.ok(batches.every((group) => !group.visible))

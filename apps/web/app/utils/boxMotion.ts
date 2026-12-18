@@ -36,6 +36,8 @@ export function createBoxMotion(model: THREE.Group, clip: THREE.AnimationClip, b
     const slide = THREE.MathUtils.smoothstep(time, lifted, times.insert)
     const spread = THREE.MathUtils.smoothstep(time, times.insert, times.parts)
     for (const { part, position, clearance } of inserts) {
+      // Skip the enclosed tray to prevent brass speckles on the fully closed lid.
+      part.visible = time > times.closed
       part.position.copy(position)
       part.position.y += clearance * lift
       part.position.x += (size.x + gap) * slide
