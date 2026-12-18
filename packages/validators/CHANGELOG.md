@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.19.0](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.18.0...validators-v0.19.0) (2026-12-17)
+
+
+### Features
+
+* **shop:** Versand in die USA für pauschal 50 € ([#184](https://github.com/schrrobe/3d-print-shop/issues/184)) ([1720de7](https://github.com/schrrobe/3d-print-shop/commit/1720de7869fd172dedf1446a52951d77e4f23eb6))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/utils bumped to 0.15.0
+
 ## [0.18.0](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.17.0...validators-v0.18.0) (2026-12-12)
 
 

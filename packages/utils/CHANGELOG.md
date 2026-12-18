@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.0](https://github.com/schrrobe/3d-print-shop/compare/utils-v0.14.0...utils-v0.15.0) (2026-12-17)
+
+
+### Features
+
+* **shop:** Versand in die USA für pauschal 50 € ([#184](https://github.com/schrrobe/3d-print-shop/issues/184)) ([1720de7](https://github.com/schrrobe/3d-print-shop/commit/1720de7869fd172dedf1446a52951d77e4f23eb6))
+
 ## [0.14.0](https://github.com/schrrobe/3d-print-shop/compare/utils-v0.13.0...utils-v0.14.0) (2026-12-10)
 
 

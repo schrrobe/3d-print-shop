@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.38.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.37.0...web-v0.38.0) (2026-12-17)
+
+
+### Features
+
+* **shop:** Patronenbox beim zweiten Klick vollständig füllen ([#183](https://github.com/schrrobe/3d-print-shop/issues/183)) ([6ae50ce](https://github.com/schrrobe/3d-print-shop/commit/6ae50ce408554a8cf7e8806ae86acc28b33c7345))
+* **shop:** Versand in die USA für pauschal 50 € ([#184](https://github.com/schrrobe/3d-print-shop/issues/184)) ([1720de7](https://github.com/schrrobe/3d-print-shop/commit/1720de7869fd172dedf1446a52951d77e4f23eb6))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/emails bumped to 0.5.1
+    * @print-shop/ui bumped to 0.8.1
+    * @print-shop/utils bumped to 0.15.0
+    * @print-shop/validators bumped to 0.19.0
+
 ## [0.37.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.36.0...web-v0.37.0) (2026-12-17)
 
 
