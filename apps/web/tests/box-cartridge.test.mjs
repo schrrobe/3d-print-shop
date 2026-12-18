@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
-import { Box3, Group, Matrix4, Vector3 } from 'three'
+import { Box3, Group, Matrix4, Mesh, Raycaster, Vector3 } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { createCartridgeMotion } from '../app/utils/boxCartridge.ts'
 import { createBoxMotion } from '../app/utils/boxMotion.ts'
@@ -81,6 +81,20 @@ for (const [model, caliber, capacity] of [
           positions.push(position)
         }
         assert.equal(positions.length, capacity / trays.length)
+        if (model === 'single-103x68-mag' && view === 'open') {
+          // At the shoulder radius each pocket must narrow before the neck.
+          const tray = new Mesh(insert.geometry, insert.material)
+          const ray = new Raycaster()
+          ray.ray.direction.set(0, -1, 0)
+          for (const point of positions) {
+            ray.ray.origin.copy(point)
+            ray.ray.origin.x += profile.sh_r * round.scale.x
+            ray.ray.origin.y += profile.oal * round.scale.y
+            const [hit] = ray.intersectObject(tray, false)
+            assert.ok(hit && hit.distance / round.scale.y > profile.sh_y)
+            assert.ok(hit.distance / round.scale.y < profile.nk_y)
+          }
+        }
       }
       move(0)
       assert.equal(round.visible, false)
