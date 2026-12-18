@@ -50,7 +50,7 @@ function render() {
   renderer?.render(scene, camera)
 }
 
-function showBox(target: BoxView, to = target === 'closed' ? 0 : load.value) {
+function showBox(target: BoxView, to = load.value) {
   const animation = motion.value
   if (!animation) return
   cancelAnimationFrame(frame)

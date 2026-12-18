@@ -9,6 +9,7 @@
  * Straight-walled cases have sh_y = nk_y = case and sh_r = nk_r = mouth radius.
  * Belted cases add belt_r / belt_y (belt radius / top of the belt from the base).
  * Shotshells have no bullet: bear = 0, mep = b_r, oal = case.
+ * crimpedLength approximates the loaded shell in the 3D preview of the shortest box variant.
  */
 export interface Cartridge {
   rim_r: number
@@ -25,6 +26,7 @@ export interface Cartridge {
   bear: number
   mep: number
   oal: number
+  crimpedLength?: number
   rings?: number
   belt_r?: number
   belt_y?: number
@@ -106,11 +108,11 @@ export const CARTRIDGES: Record<string, Cartridge> = {
   '8x68s': { rim_r: 6.5, rim_t: 1.4, gr_r: 5.6, gr_l: 2.1, base_r: 6.65, sh_y: 53.2, sh_r: 6.08, nk_y: 59, nk_r: 4.57, case: 67.5, b_r: 4.11, bear: 3.5, mep: 0.5, oal: 87 },
   '9-3x62': { rim_r: 5.97, rim_t: 1.3, gr_r: 5.25, gr_l: 1.9, base_r: 6.05, sh_y: 51.79, sh_r: 5.72, nk_y: 54.22, nk_r: 4.96, case: 62, b_r: 4.65, bear: 3, mep: 0.8, oal: 83.6 },
   '10-3x68-mag': { rim_r: 6.755, rim_t: 1.27, gr_r: 6.035, gr_l: 1.61, base_r: 6.515, sh_y: 55, sh_r: 6.21, nk_y: 56.33, nk_r: 5.59, case: 68, b_r: 5.255, bear: 6, mep: 0.415, oal: 91.44, belt_r: 6.755, belt_y: 5.59 },
-  '410': { rim_r: 6.8, rim_t: 1.55, gr_r: 6, gr_l: 0, base_r: 6, sh_y: 76, sh_r: 5.88, nk_y: 76, nk_r: 5.88, case: 76, b_r: 5.88, bear: 0, mep: 5.88, oal: 76 },
-  '12-gauge': { rim_r: 11.22, rim_t: 1.85, gr_r: 10.3, gr_l: 0, base_r: 10.3, sh_y: 69.8, sh_r: 10.1, nk_y: 69.8, nk_r: 10.1, case: 69.8, b_r: 10.1, bear: 0, mep: 10.1, oal: 69.8 },
-  '16-gauge': { rim_r: 10.32, rim_t: 1.65, gr_r: 9.45, gr_l: 0, base_r: 9.45, sh_y: 69.8, sh_r: 9.28, nk_y: 69.8, nk_r: 9.28, case: 69.8, b_r: 9.28, bear: 0, mep: 9.28, oal: 69.8 },
-  '20-gauge': { rim_r: 9.7, rim_t: 1.55, gr_r: 8.85, gr_l: 0, base_r: 8.85, sh_y: 69.8, sh_r: 8.68, nk_y: 69.8, nk_r: 8.68, case: 69.8, b_r: 8.68, bear: 0, mep: 8.68, oal: 69.8 },
-  '28-gauge': { rim_r: 8.7, rim_t: 1.55, gr_r: 7.92, gr_l: 0, base_r: 7.92, sh_y: 69.8, sh_r: 7.78, nk_y: 69.8, nk_r: 7.78, case: 69.8, b_r: 7.78, bear: 0, mep: 7.78, oal: 69.8 },
+  '410': { rim_r: 6.8, rim_t: 1.55, gr_r: 6, gr_l: 0, base_r: 6, sh_y: 76, sh_r: 5.88, nk_y: 76, nk_r: 5.88, case: 76, b_r: 5.88, bear: 0, mep: 5.88, oal: 76, crimpedLength: 56 },
+  '12-gauge': { rim_r: 11.22, rim_t: 1.85, gr_r: 10.3, gr_l: 0, base_r: 10.3, sh_y: 69.8, sh_r: 10.1, nk_y: 69.8, nk_r: 10.1, case: 69.8, b_r: 10.1, bear: 0, mep: 10.1, oal: 69.8, crimpedLength: 62 },
+  '16-gauge': { rim_r: 10.32, rim_t: 1.65, gr_r: 9.45, gr_l: 0, base_r: 9.45, sh_y: 69.8, sh_r: 9.28, nk_y: 69.8, nk_r: 9.28, case: 69.8, b_r: 9.28, bear: 0, mep: 9.28, oal: 69.8, crimpedLength: 62 },
+  '20-gauge': { rim_r: 9.7, rim_t: 1.55, gr_r: 8.85, gr_l: 0, base_r: 8.85, sh_y: 69.8, sh_r: 8.68, nk_y: 69.8, nk_r: 8.68, case: 69.8, b_r: 8.68, bear: 0, mep: 8.68, oal: 69.8, crimpedLength: 62 },
+  '28-gauge': { rim_r: 8.7, rim_t: 1.55, gr_r: 7.92, gr_l: 0, base_r: 7.92, sh_y: 69.8, sh_r: 7.78, nk_y: 69.8, nk_r: 7.78, case: 69.8, b_r: 7.78, bear: 0, mep: 7.78, oal: 69.8, crimpedLength: 62 },
   '17hmr': { rim_r: 3.73, rim_t: 1.27, gr_r: 3.08, gr_l: 0, base_r: 3.08, sh_y: 22.2, sh_r: 3.08, nk_y: 23.54, nk_r: 2.45, case: 27.03, b_r: 2.19, bear: 1.5, mep: 0.3, oal: 34.67 },
   '22wmr': { rim_r: 3.73, rim_t: 1.27, gr_r: 3.08, gr_l: 0, base_r: 3.08, sh_y: 26.8, sh_r: 3.08, nk_y: 26.8, nk_r: 3.08, case: 26.8, b_r: 2.85, bear: 1.5, mep: 0, oal: 34.29 },
 }
