@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.0](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.19.0...validators-v0.20.0) (2026-12-19)
+
+
+### Features
+
+* **admin:** Entwurfsnachrichten für Support-Tickets ([#191](https://github.com/schrrobe/3d-print-shop/issues/191)) ([2bccc3f](https://github.com/schrrobe/3d-print-shop/commit/2bccc3f690b002e8a8d118351cdf038c28b40b9a))
+
 ## [0.19.0](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.18.0...validators-v0.19.0) (2026-12-17)
 
 
