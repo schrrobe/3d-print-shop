@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.41.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.40.0...web-v0.41.0) (2026-12-19)
+
+
+### Features
+
+* **admin:** Bestelldatum in der Bestellliste anzeigen ([#190](https://github.com/schrrobe/3d-print-shop/issues/190)) ([519baeb](https://github.com/schrrobe/3d-print-shop/commit/519baeb424330d6cf5a9d05f0301caae765f5fb8))
+* **admin:** Entwurfsnachrichten für Support-Tickets ([#191](https://github.com/schrrobe/3d-print-shop/issues/191)) ([2bccc3f](https://github.com/schrrobe/3d-print-shop/commit/2bccc3f690b002e8a8d118351cdf038c28b40b9a))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/validators bumped to 0.20.0
+
 ## [0.40.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.39.0...web-v0.40.0) (2026-12-18)
 
 
