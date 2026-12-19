@@ -1,6 +1,11 @@
 import { renderTicketReply } from '@print-shop/emails'
 import { assertTicketTransition, statusAfterStaffReply } from '@print-shop/utils'
-import { ticketMessageSchema, ticketStatusSchema, ticketUpdateSchema } from '@print-shop/validators'
+import {
+  ticketDraftSchema,
+  ticketMessageSchema,
+  ticketStatusSchema,
+  ticketUpdateSchema,
+} from '@print-shop/validators'
 import { Router } from 'express'
 import { env } from '../../env.js'
 import { audit } from '../../lib/audit.js'
@@ -87,7 +92,10 @@ adminTicketsRouter.post('/:id/messages', requirePermission('tickets:write'), asy
           body: input.body,
         },
       }),
-      prisma.ticket.update({ where: { id: ticket.id }, data: { status: nextStatus } }),
+      prisma.ticket.update({
+        where: { id: ticket.id },
+        data: { status: nextStatus, replyDraft: null },
+      }),
     ])
 
     await sendEmail(
@@ -106,6 +114,26 @@ adminTicketsRouter.post('/:id/messages', requirePermission('tickets:write'), asy
     )
     await audit(req, 'ticket.reply', { type: 'ticket', id: ticket.id }, { status: nextStatus })
     res.status(201).json({ ok: true, status: nextStatus })
+  } catch (err) {
+    next(err)
+  }
+})
+
+/** Save (or with an empty body delete) the reply draft. Nothing is sent to the customer. */
+adminTicketsRouter.put('/:id/draft', requirePermission('tickets:write'), async (req, res, next) => {
+  try {
+    const { body } = ticketDraftSchema.parse(req.body)
+    const existing = await prisma.ticket.findUnique({ where: { id: String(req.params.id) } })
+    if (!existing) throw notFound('Ticket not found')
+    if (existing.status === 'closed') throw conflict('Ticket is closed')
+
+    const ticket = await prisma.ticket.update({
+      where: { id: existing.id },
+      data: { replyDraft: body || null },
+      select: { replyDraft: true },
+    })
+    await audit(req, 'ticket.draft', { type: 'ticket', id: existing.id }, { cleared: !body })
+    res.json({ replyDraft: ticket.replyDraft })
   } catch (err) {
     next(err)
   }
