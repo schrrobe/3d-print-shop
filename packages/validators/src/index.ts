@@ -653,6 +653,11 @@ export const ticketMessageSchema = z.object({
 })
 export type TicketMessageInput = z.infer<typeof ticketMessageSchema>
 
+/** Reply draft; an empty body deletes the draft. */
+export const ticketDraftSchema = z.object({
+  body: z.string().trim().max(4000),
+})
+
 export const ticketUpdateSchema = z.object({
   priority: z.enum(TICKET_PRIORITIES).optional(),
   category: z.enum(TICKET_CATEGORIES).optional(),

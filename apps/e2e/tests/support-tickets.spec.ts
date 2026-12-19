@@ -117,6 +117,48 @@ test.describe('support tickets', () => {
     await expect(page.getByTestId('ticket-reply-submit')).toBeHidden()
   })
 
+  test('reply draft stays internal until it is approved and sent', async ({ page }) => {
+    const email = `ticket-draft-${Date.now()}@example.com`
+    const { ticketNumber, accessToken } = await createTicketViaApi(email)
+    const { id } = await ticketByNumber(ticketNumber)
+
+    // Draft via API (the way the AI assistant will write it)
+    const adminCtx = await adminApiContext()
+    const saved = await adminCtx.put(`/api/admin/tickets/${id}/draft`, {
+      data: { body: 'Hallo, Ihr Paket ist unterwegs.' },
+    })
+    expect(await saved.json()).toEqual({ replyDraft: 'Hallo, Ihr Paket ist unterwegs.' })
+    await adminCtx.dispose()
+
+    // Customer sees nothing, no email went out
+    const ctx = await apiContext()
+    const view = (await (await ctx.get(`/api/tickets/${accessToken}`)).json()) as {
+      ticket: Record<string, unknown> & { messages: unknown[] }
+    }
+    expect(view.ticket.messages).toHaveLength(1)
+    expect(JSON.stringify(view)).not.toContain('Paket ist unterwegs')
+    await ctx.dispose()
+    expect(await emailsFor(email)).not.toContain('ticket_reply')
+
+    // Staff opens the ticket: draft is in the editor, approve sends it and clears the draft
+    const admin = new AdminPage(page)
+    await admin.login()
+    await gotoHydrated(page, `/admin/tickets/${id}`)
+    await expect(page.getByTestId('admin-ticket-draft-badge')).toBeVisible()
+    const editor = page.getByTestId('admin-ticket-reply').locator('textarea')
+    await expect(editor).toHaveValue('Hallo, Ihr Paket ist unterwegs.')
+    await editor.fill('Hallo, Ihr Paket ist seit heute unterwegs.')
+    await page.getByTestId('admin-ticket-reply-submit').click()
+
+    await expect(page.getByTestId('admin-ticket-message')).toHaveCount(2)
+    await expect(page.getByTestId('admin-ticket-message').last()).toContainText('seit heute unterwegs')
+    await expect(page.getByTestId('admin-ticket-draft-badge')).toBeHidden()
+    await expect(editor).toHaveValue('')
+    await expect
+      .poll(async () => emailsFor(email), { timeout: 10_000 })
+      .toEqual(expect.arrayContaining(['ticket_reply']))
+  })
+
   test('admin list shows seeded tickets with filters and assignment', async ({ page }) => {
     const admin = new AdminPage(page)
     await admin.login()

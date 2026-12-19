@@ -929,6 +929,8 @@ model Ticket {
   order        Order?         @relation(fields: [orderId], references: [id])
   assignedToId String?
   assignedTo   User?          @relation("TicketAssignee", fields: [assignedToId], references: [id])
+  /// Unsent staff reply (written by staff or the AI assistant); never shown to the customer, cleared on send
+  replyDraft   String?
   resolvedAt   DateTime?
   closedAt     DateTime?
   createdAt    DateTime       @default(now())

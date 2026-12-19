@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { TicketCategory, TicketPriority, TicketStatus } from '@print-shop/types'
 import { TICKET_PRIORITIES, TICKET_STATUSES } from '@print-shop/types'
-import { PsAdminTable, PsTicketPriorityBadge, PsTicketStatusBadge } from '@print-shop/ui'
+import { PsAdminTable, PsBadge, PsTicketPriorityBadge, PsTicketStatusBadge } from '@print-shop/ui'
 
 definePageMeta({ layout: 'admin', middleware: 'admin-auth' })
 
@@ -19,6 +19,7 @@ interface AdminTicketRow {
   createdAt: string
   order: { orderNumber: string } | null
   assignedTo: { id: string; name: string } | null
+  replyDraft: string | null
   _count: { messages: number }
 }
 
@@ -90,7 +91,12 @@ const columns = [
         <PsTicketPriorityBadge :priority="(row as unknown as AdminTicketRow).priority" />
       </template>
       <template #cell-status="{ row }">
-        <PsTicketStatusBadge :status="(row as unknown as AdminTicketRow).status" />
+        <div class="flex flex-wrap gap-xs">
+          <PsTicketStatusBadge :status="(row as unknown as AdminTicketRow).status" />
+          <PsBadge v-if="(row as unknown as AdminTicketRow).replyDraft" variant="warning" data-testid="ticket-draft-badge">
+            Entwurf
+          </PsBadge>
+        </div>
       </template>
       <template #cell-assignedTo="{ row }">
         <span class="text-body-regular text-secondary">

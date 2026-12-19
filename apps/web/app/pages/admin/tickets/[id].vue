@@ -3,6 +3,7 @@ import type { TicketCategory, TicketPriority, TicketStatus } from '@print-shop/t
 import { TICKET_CATEGORIES, TICKET_PRIORITIES } from '@print-shop/types'
 import { TICKET_STATUS_TRANSITIONS } from '@print-shop/utils'
 import {
+  PsBadge,
   PsButton,
   PsCard,
   PsSelect,
@@ -30,6 +31,7 @@ interface AdminTicketDetail {
   createdAt: string
   order: { id: string; orderNumber: string; status: string } | null
   assignedTo: { id: string; name: string } | null
+  replyDraft: string | null
   messages: {
     id: string
     authorType: 'customer' | 'staff'
@@ -58,7 +60,30 @@ const assigneeOptions = computed(() => [
 ])
 
 const reply = ref('')
+// Load the stored draft into the editor; refreshes that leave it unchanged keep what is being typed.
+watch(
+  () => ticket.value?.replyDraft,
+  (draft) => {
+    reply.value = draft ?? ''
+  },
+  { immediate: true },
+)
 const { run, pending: submitting } = useAdminAction({ refresh })
+
+function saveDraft() {
+  return run(
+    () =>
+      $fetch(`/api/admin/tickets/${ticketId}/draft`, {
+        method: 'PUT',
+        body: { body: reply.value },
+        credentials: 'include',
+      }),
+    {
+      success: reply.value.trim() ? 'Entwurf gespeichert' : 'Entwurf gelöscht',
+      error: 'Entwurf speichern fehlgeschlagen',
+    },
+  )
+}
 
 async function sendReply() {
   const sent = await run(
@@ -132,12 +157,28 @@ function update(patch: { priority?: string; category?: string; assignedToId?: st
         </PsCard>
 
         <PsCard v-if="auth.can('tickets:write') && ticket.status !== 'closed'">
-          <h3 class="text-label-medium">Antworten</h3>
+          <div class="flex items-center gap-sm">
+            <h3 class="text-label-medium">Antworten</h3>
+            <PsBadge v-if="ticket.replyDraft" variant="warning" data-testid="admin-ticket-draft-badge">
+              Entwurf, nicht gesendet
+            </PsBadge>
+          </div>
           <form class="mt-md flex flex-col gap-md" @submit.prevent="sendReply">
-            <PsTextarea v-model="reply" label="Antwort an den Kunden" name="reply" required :rows="4" data-testid="admin-ticket-reply" />
-            <PsButton type="submit" :disabled="submitting || reply.trim().length === 0" data-testid="admin-ticket-reply-submit">
-              Antwort senden
-            </PsButton>
+            <PsTextarea v-model="reply" label="Antwort an den Kunden" name="reply" required :rows="8" data-testid="admin-ticket-reply" />
+            <div class="flex flex-wrap gap-sm">
+              <PsButton type="submit" :disabled="submitting || reply.trim().length === 0" data-testid="admin-ticket-reply-submit">
+                {{ ticket.replyDraft ? 'Entwurf freigeben & senden' : 'Antwort senden' }}
+              </PsButton>
+              <PsButton
+                type="button"
+                variant="secondary"
+                :disabled="submitting || (reply.trim().length === 0 && !ticket.replyDraft)"
+                data-testid="admin-ticket-draft-save"
+                @click="saveDraft"
+              >
+                {{ reply.trim() || !ticket.replyDraft ? 'Als Entwurf speichern' : 'Entwurf löschen' }}
+              </PsButton>
+            </div>
           </form>
         </PsCard>
       </div>
