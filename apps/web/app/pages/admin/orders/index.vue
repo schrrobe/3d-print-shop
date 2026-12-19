@@ -50,6 +50,7 @@ watch([statusFilter, sourceFilter, fulfillmentFilter], () => refresh())
 
 const columns = [
   { key: 'orderNumber', label: 'Bestellnummer' },
+  { key: 'createdAt', label: 'Datum' },
   { key: 'email', label: 'Kunde' },
   { key: 'status', label: 'Status' },
   { key: 'personalization', label: 'Personalisiert', sortValue: personalizations },
@@ -139,6 +140,11 @@ const columns = [
             Extern: {{ externalProvider(row) }}
           </PsBadge>
         </span>
+      </template>
+      <template #cell-createdAt="{ value }">
+        <span class="whitespace-nowrap" data-testid="order-date">{{
+          new Date(String(value)).toLocaleDateString('de-DE')
+        }}</span>
       </template>
       <template #cell-personalization="{ row }">
         <span class="text-body-regular" data-testid="order-personalization">{{
