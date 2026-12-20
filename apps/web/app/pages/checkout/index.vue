@@ -76,7 +76,14 @@ const form = reactive({
 // Shipping depends on the delivery country; the shared totals follow the select.
 watch(
   () => form.country,
-  (country) => {
+  (country, previous) => {
+    // Browser autofill (Safari) can set a country we don't offer: no option matches, so
+    // v-model writes undefined. Keep the last valid country instead of crashing the totals;
+    // after nextTick, so v-model re-selects it in the <select> (it skips the sync mid-change).
+    if (!SHIPPING_COUNTRIES.includes(country)) {
+      nextTick(() => (form.country = previous ?? 'DE'))
+      return
+    }
     cart.country = country
   },
   { immediate: true },

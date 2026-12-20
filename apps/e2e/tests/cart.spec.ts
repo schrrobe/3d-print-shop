@@ -54,6 +54,26 @@ test.describe('cart', () => {
     await expect(page.getByTestId('free-box-hint')).toBeHidden()
   })
 
+  test('checkout survives autofill of a country we do not ship to', async ({ page }) => {
+    const errors: string[] = []
+    page.on('pageerror', (e) => errors.push(e.message))
+    const shop = new ShopPage(page)
+    await shop.addProductToCart('patronenbox-9mm-luger-50')
+    await gotoHydrated(page, '/checkout')
+    const country = page.locator('select[name="country"]')
+    await country.selectOption('AT')
+
+    // Safari autofill sets a value no <option> matches; v-model then writes undefined.
+    await country.evaluate((el: HTMLSelectElement) => {
+      el.value = 'GB'
+      el.dispatchEvent(new Event('change'))
+    })
+
+    await expect(country).toHaveValue('AT')
+    await expect(page.getByTestId('checkout-shipping')).toContainText('17,49')
+    expect(errors).toEqual([])
+  })
+
   test('cart persists across reloads (localStorage)', async ({ page }) => {
     const shop = new ShopPage(page)
     await shop.addProductToCart('patronenbox-9mm-luger-50')
