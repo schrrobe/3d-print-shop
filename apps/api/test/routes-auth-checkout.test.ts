@@ -421,7 +421,11 @@ describe('POST /api/t/events', () => {
     )
 
     expect(res.status).toBe(403)
-    expect(await res.json()).toMatchObject({ error: 'forbidden' })
+    expect(await res.json()).toMatchObject({
+      error: 'forbidden',
+      message:
+        'Cross-site tracking ingest is not allowed (origin=https://attacker.example sec-fetch-site=cross-site)',
+    })
   })
 
   it('stores nothing for a marketing-only batch (forwarded to the conversion APIs only)', async () => {
