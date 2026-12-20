@@ -15,6 +15,12 @@ test('inverted ranges are rejected instead of being sent to the API', () => {
   assert.equal(analyticsRange('2026-12-11', '0002-12-16'), null)
 })
 
+test('a half-typed `from` year is rejected although it sorts before `to`', () => {
+  for (const year of ['0002', '0020', '0202']) {
+    assert.equal(analyticsRange(`${year}-12-11`, '2026-12-16'), null)
+  }
+})
+
 test('empty or unparsable days are rejected', () => {
   assert.equal(analyticsRange('', '2026-12-16'), null)
   assert.equal(analyticsRange('2026-12-11', 'nope'), null)
