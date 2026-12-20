@@ -16,7 +16,9 @@ trackRouter.use((req, _res, next) => {
   // CORS does not prevent a browser from sending a simple text/plain POST.
   // Reject cross-site browser traffic before it can pollute analytics.
   if (fetchSite === 'cross-site' || (origin && origin !== webOrigin)) {
-    next(forbidden('Cross-site tracking ingest is not allowed'))
+    // Headers in the message so the error log shows who was rejected (proxy vs. foreign site).
+    const from = `origin=${origin ?? '-'} sec-fetch-site=${fetchSite ?? '-'}`.slice(0, 160)
+    next(forbidden(`Cross-site tracking ingest is not allowed (${from})`))
     return
   }
   next()
