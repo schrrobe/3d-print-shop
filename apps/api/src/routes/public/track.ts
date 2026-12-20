@@ -17,7 +17,9 @@ trackRouter.use((req, _res, next) => {
   // Reject cross-site browser traffic before it can pollute analytics.
   if (fetchSite === 'cross-site' || (origin && origin !== webOrigin)) {
     // Headers in the message so the error log shows who was rejected (proxy vs. foreign site).
-    const from = `origin=${origin ?? '-'} sec-fetch-site=${fetchSite ?? '-'}`.slice(0, 160)
+    // Caller-controlled: keep only URL characters so no free text reaches the error log.
+    const safe = (value?: string) => (value ?? '-').replace(/[^\w.:/-]/g, '?').slice(0, 80)
+    const from = `origin=${safe(origin)} sec-fetch-site=${safe(fetchSite)}`
     next(forbidden(`Cross-site tracking ingest is not allowed (${from})`))
     return
   }
