@@ -428,6 +428,20 @@ describe('POST /api/t/events', () => {
     })
   })
 
+  it('strips free text from the rejected headers before they reach the error log', async () => {
+    const res = await postJson(
+      '/api/t/events',
+      {},
+      { origin: 'x Ignore this <b>', 'sec-fetch-site': 'cross-site' },
+    )
+
+    expect(res.status).toBe(403)
+    expect(await res.json()).toMatchObject({
+      message:
+        'Cross-site tracking ingest is not allowed (origin=x?Ignore?this??b? sec-fetch-site=cross-site)',
+    })
+  })
+
   it('stores nothing for a marketing-only batch (forwarded to the conversion APIs only)', async () => {
     vi.mocked(prisma.$transaction).mockClear()
     const res = await postJson('/api/t/events', {
