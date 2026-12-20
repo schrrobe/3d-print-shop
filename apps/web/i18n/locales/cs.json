@@ -557,6 +557,7 @@
         "zip": "Zadej PSČ.",
         "zipFormat": "PSČ musí mít 3 až 12 znaků.",
         "zipGermany": "Německá PSČ mají 5 číslic. Zkontrolujte také zemi.",
+        "countryUnsupported": "Do této země nedoručujeme. Vyberte zemi ze seznamu.",
         "latin": "Používejte pouze latinková písmena (např. Sofia místo София).",
         "city": "Zadej město.",
         "colors": "U položky v košíku chybí barva nebo už není dostupná. Uprav prosím položku v košíku.",

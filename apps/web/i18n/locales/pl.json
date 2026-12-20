@@ -557,6 +557,7 @@
         "zip": "Podaj kod pocztowy.",
         "zipFormat": "Kod pocztowy musi mieć od 3 do 12 znaków.",
         "zipGermany": "Niemieckie kody pocztowe mają 5 cyfr. Sprawdź też kraj.",
+        "countryUnsupported": "Nie wysyłamy do tego kraju. Wybierz kraj z listy.",
         "latin": "Używaj tylko liter łacińskich (np. Sofia zamiast София).",
         "city": "Podaj miejscowość.",
         "colors": "Przy jednym z produktów w koszyku brakuje koloru lub kolor jest już niedostępny. Edytuj produkt w koszyku.",
