@@ -58,10 +58,6 @@ function inputDay(d: Date): string {
   return `${year}-${month}-${day}`
 }
 
-function localBoundary(day: string, endOfDay: boolean): string {
-  const date = new Date(`${day}T${endOfDay ? '23:59:59.999' : '00:00:00.000'}`)
-  return Number.isNaN(date.getTime()) ? '' : date.toISOString()
-}
 const today = new Date()
 const periodStart = new Date(today)
 periodStart.setDate(periodStart.getDate() - 29)
@@ -73,17 +69,18 @@ const from = useCookie('admin-analytics-from', {
 })
 const to = useCookie('admin-analytics-to', { ...cookieOpts, default: () => inputDay(today) })
 // An empty, unparsable or reversed stored range would make every overview request 400.
-if (!localBoundary(from.value, false) || !localBoundary(to.value, true) || from.value > to.value) {
+if (!analyticsRange(from.value, to.value)) {
   from.value = inputDay(periodStart)
   to.value = inputDay(today)
 }
 const compare = ref(true)
 
-const query = computed(() => ({
-  from: localBoundary(from.value, false),
-  to: localBoundary(to.value, true),
-  compare: compare.value ? '1' : '',
-}))
+// While a date is being typed (partial years) or picked past the other bound the
+// range is briefly inverted; keep querying the last valid range instead of a 400.
+const range = computed(
+  (prev?: { from: string; to: string }) => analyticsRange(from.value, to.value) ?? prev!,
+)
+const query = computed(() => ({ ...range.value, compare: compare.value ? '1' : '' }))
 
 const { data, pending, error } = await useFetch<Overview>('/api/admin/tracking/overview', {
   credentials: 'include',
