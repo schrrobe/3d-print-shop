@@ -8,9 +8,6 @@ export default defineNuxtConfig({
     // chokidar is the default watcher; the actual sandbox file-watching workaround
     // is the Vite polling config below (vite.server.watch.usePolling).
     watcher: 'chokidar',
-    // After a deploy, open tabs still request the old hashed chunks: reload on any
-    // failed chunk (not only route chunks); Nuxt guards against reload loops.
-    emitRouteChunkError: 'automatic-immediate',
   },
 
   modules: ['@pinia/nuxt', '@nuxtjs/i18n', '@nuxtjs/color-mode', 'nuxt-charts'],
