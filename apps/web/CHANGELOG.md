@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.41.1](https://github.com/schrrobe/3d-print-shop/compare/web-v0.41.0...web-v0.41.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **admin:** Analytics nur mit gültigem Zeitraum abfragen ([#193](https://github.com/schrrobe/3d-print-shop/issues/193)) ([bc03f05](https://github.com/schrrobe/3d-print-shop/commit/bc03f0575180fa3ca604b361da0517004ad4807c))
+* **admin:** halb getippte Von-Jahreszahl nicht an die Analytics-API senden ([#199](https://github.com/schrrobe/3d-print-shop/issues/199)) ([2e1c8da](https://github.com/schrrobe/3d-print-shop/commit/2e1c8dae6425a164f4ad5aea0d7b5b762a5f1181))
+* **web:** Checkout bei nicht belieferbarem Land per Autofill sperren und Hinweis zeigen ([#201](https://github.com/schrrobe/3d-print-shop/issues/201)) ([8ca57f6](https://github.com/schrrobe/3d-print-shop/commit/8ca57f6af7df4ba56fecf9d0d950ded34f7f0187))
+* **web:** Checkout stürzt nicht mehr ab, wenn Autofill ein nicht belieferbares Land setzt ([#195](https://github.com/schrrobe/3d-print-shop/issues/195)) ([97fd3a1](https://github.com/schrrobe/3d-print-shop/commit/97fd3a1b379ca36ca08486866c7c2f3c64902005))
+* **web:** offene Tabs nach Deploy nicht ohne Chunk-Fehler neu laden ([#200](https://github.com/schrrobe/3d-print-shop/issues/200)) ([19763f1](https://github.com/schrrobe/3d-print-shop/commit/19763f1d87880f52a7669476f950afad26fcc6fd))
+* **web:** Seite nach Deploy bei veraltetem Chunk neu laden ([#196](https://github.com/schrrobe/3d-print-shop/issues/196)) ([c16f46e](https://github.com/schrrobe/3d-print-shop/commit/c16f46ea0667846115f7bb1471559cc889b5d209))
+
 ## [0.41.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.40.0...web-v0.41.0) (2026-12-19)
 
 

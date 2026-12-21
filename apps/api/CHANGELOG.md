@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.32.1](https://github.com/schrrobe/3d-print-shop/compare/api-v0.32.0...api-v0.32.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **api:** Herkunft abgelehnter Tracking-Events im Fehlerprotokoll zeigen ([#194](https://github.com/schrrobe/3d-print-shop/issues/194)) ([866c37e](https://github.com/schrrobe/3d-print-shop/commit/866c37ee6e695e02d482a600a7da66966f63d35b))
+* **api:** Herkunfts-Header abgelehnter Tracking-Events vor dem Protokollieren bereinigen ([#198](https://github.com/schrrobe/3d-print-shop/issues/198)) ([3209a61](https://github.com/schrrobe/3d-print-shop/commit/3209a61a88133df461d0620b864de946e32d1485))
+
 ## [0.32.0](https://github.com/schrrobe/3d-print-shop/compare/api-v0.31.0...api-v0.32.0) (2026-12-19)
 
 
