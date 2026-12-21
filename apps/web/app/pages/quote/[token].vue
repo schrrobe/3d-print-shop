@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { PsBadge, PsInput, PsPillButton, PsPrice, PsSection } from '@print-shop/ui'
-import { isValidZip, NON_LATIN_LETTER } from '@print-shop/validators'
+import { emailDomainTypo, isValidZip, NON_LATIN_LETTER } from '@print-shop/validators'
 
 /** Public quote page — customer accepts (→ payment link) or declines. */
 const { t, locale } = useI18n()
@@ -51,7 +51,7 @@ const address = reactive({
 })
 
 type AddressField = 'firstName' | 'lastName' | 'street' | 'zip' | 'city'
-const errors = reactive<Partial<Record<AddressField, string>>>({})
+const errors = reactive<Partial<Record<AddressField | 'email', string>>>({})
 const submitError = ref('')
 
 // Same rules as the API: Latin script only, 5-digit postcodes for Germany.
@@ -62,7 +62,9 @@ function validate(): boolean {
   }
   if (!errors.zip && !isValidZip(address.zip, address.country))
     errors.zip = t('shop.checkout.errors.zipGermany')
-  return fields.every((key) => !errors[key])
+  const typo = emailDomainTypo(address.email)
+  errors.email = typo ? t('shop.checkout.errors.emailTypo', { domain: typo }) : undefined
+  return !errors.email && fields.every((key) => !errors[key])
 }
 
 async function accept() {
@@ -208,7 +210,13 @@ async function decline() {
             />
             <PsInput v-model="address.country" :label="t('checkout.country')" required />
           </div>
-          <PsInput v-model="address.email" :label="t('checkout.email')" type="email" required />
+          <PsInput
+            v-model="address.email"
+            :label="t('checkout.email')"
+            :error="errors.email"
+            type="email"
+            required
+          />
           <p
             v-if="submitError"
             class="text-caption text-red-500"

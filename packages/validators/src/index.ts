@@ -53,6 +53,7 @@ const COMMON_EMAIL_DOMAINS = [
   'posteo.de',
   'mail.de',
   'email.de',
+  'email.com',
   'mail.com',
   'yahoo.com',
   'yahoo.de',

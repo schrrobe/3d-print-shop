@@ -81,6 +81,7 @@ describe('emailDomainTypo', () => {
   it.each([
     'a@gmail.com',
     'a@mail.com',
+    'a@email.com',
     'a@yahoo.se',
     'a@live.dk',
     'a@firma.hr',
