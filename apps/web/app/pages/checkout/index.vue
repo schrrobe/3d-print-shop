@@ -8,7 +8,7 @@ import {
   qualifiesForFreeBox,
   SHIPPING_COUNTRIES,
 } from '@print-shop/utils'
-import { isValidZip, NON_LATIN_LETTER } from '@print-shop/validators'
+import { emailDomainTypo, isValidZip, NON_LATIN_LETTER } from '@print-shop/validators'
 import type { ColorSelection, Locale } from '@print-shop/types'
 import { adPlatformCookies } from '~/utils/tracking/queue'
 
@@ -133,6 +133,8 @@ function validate(): boolean {
   }
   if (form.email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
     errors.email = t('shop.checkout.errors.emailFormat')
+  } else if (emailDomainTypo(form.email)) {
+    errors.email = t('shop.checkout.errors.emailTypo', { domain: emailDomainTypo(form.email) })
   }
   const zip = form.zip.trim()
   if (zip && (zip.length < 3 || zip.length > 12)) errors.zip = t('shop.checkout.errors.zipFormat')

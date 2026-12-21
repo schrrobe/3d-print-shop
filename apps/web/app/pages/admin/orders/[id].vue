@@ -18,7 +18,7 @@ import {
   ORDER_STATUS_TRANSITIONS,
   SHIPPING_COUNTRIES,
 } from '@print-shop/utils'
-import type { DeliveryAddress } from '@print-shop/validators'
+import { emailDomainTypo, type DeliveryAddress } from '@print-shop/validators'
 import type { PaylinkLine } from '~/components/admin/AdminPaylinkLines.vue'
 import {
   PART_EDITABLE_STATUSES,
@@ -151,6 +151,7 @@ function updateOrder(body: {
   internalNote?: string | null
   trackingUrl?: string | null
   deliveryAddress?: DeliveryAddress | null
+  email?: string
 }) {
   return run(
     () =>
@@ -467,6 +468,19 @@ const deliveryShippingDiffers = computed(
 )
 async function saveDelivery(deliveryAddress: DeliveryAddress | null) {
   if (await updateOrder({ deliveryAddress })) deliveryOpen.value = false
+}
+
+// ---------- Customer email ----------
+const emailOpen = ref(false)
+const emailDraft = ref('')
+const emailTypo = computed(() => emailDomainTypo(emailDraft.value))
+function openEmail() {
+  emailDraft.value = order.value!.email
+  emailOpen.value = true
+}
+async function saveEmail() {
+  if (emailTypo.value) return
+  if (await updateOrder({ email: emailDraft.value.trim() })) emailOpen.value = false
 }
 
 // ---------- External production ----------
@@ -845,16 +859,25 @@ function ship() {
             {{ order.deliveryAddress.country }}
           </address>
         </template>
-        <PsButton
-          v-if="auth.can('orders:write') && !order.shippedAt"
-          class="mt-md"
-          variant="secondary"
-          :disabled="pending"
-          data-testid="edit-delivery-address"
-          @click="openDelivery"
-        >
-          Lieferadresse ändern
-        </PsButton>
+        <div v-if="auth.can('orders:write')" class="mt-md flex flex-wrap gap-sm">
+          <PsButton
+            v-if="!order.shippedAt"
+            variant="secondary"
+            :disabled="pending"
+            data-testid="edit-delivery-address"
+            @click="openDelivery"
+          >
+            Lieferadresse ändern
+          </PsButton>
+          <PsButton
+            variant="secondary"
+            :disabled="pending"
+            data-testid="edit-email"
+            @click="openEmail"
+          >
+            E-Mail ändern
+          </PsButton>
+        </div>
         <p class="mt-sm flex flex-wrap items-center gap-sm text-caption text-secondary">
           <span data-testid="carrier-email-consent">
             E-Mail an DHL:
@@ -1047,6 +1070,29 @@ function ship() {
           >
             An Rechnungsadresse liefern
           </PsButton>
+        </div>
+      </form>
+    </PsDialog>
+
+    <PsDialog v-model:open="emailOpen" title="E-Mail ändern">
+      <form class="flex flex-col gap-md" data-testid="email-form" @submit.prevent="saveEmail">
+        <p class="text-caption text-secondary">
+          Es wird nichts automatisch verschickt. Bestätigung oder Rechnung danach bei Bedarf erneut
+          senden.
+        </p>
+        <PsInput
+          v-model="emailDraft"
+          label="E-Mail"
+          name="editEmail"
+          type="email"
+          required
+          :error="emailTypo ? `Tippfehler? Meintest du …@${emailTypo}` : undefined"
+        />
+        <div class="flex gap-md">
+          <PsButton type="submit" :disabled="pending || !!emailTypo" data-testid="save-email">
+            Speichern
+          </PsButton>
+          <PsButton variant="ghost" type="button" @click="emailOpen = false">Abbrechen</PsButton>
         </div>
       </form>
     </PsDialog>

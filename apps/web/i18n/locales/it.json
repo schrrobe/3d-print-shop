@@ -551,6 +551,7 @@
         "summary": "Controlla i campi evidenziati ({count}).",
         "email": "Inserisci il tuo indirizzo e-mail.",
         "emailFormat": "Inserisci un indirizzo e-mail valido, ad es. nome{'@'}esempio.it.",
+        "emailTypo": "Errore di battitura? Intendevi {'@'}{domain}?",
         "firstName": "Inserisci il tuo nome.",
         "lastName": "Inserisci il tuo cognome.",
         "street": "Inserisci via e numero civico.",
