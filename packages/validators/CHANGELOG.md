@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.1](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.20.0...validators-v0.20.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **admin:** Kunden-E-Mail nachträglich korrigieren und Tippfehler in der Domain ablehnen ([#202](https://github.com/schrrobe/3d-print-shop/issues/202)) ([c6475a5](https://github.com/schrrobe/3d-print-shop/commit/c6475a562073c905582771a2f44ccc2d884cfddb))
+
 ## [0.20.0](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.19.0...validators-v0.20.0) (2026-12-19)
 
 

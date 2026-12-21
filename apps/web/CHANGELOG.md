@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.41.2](https://github.com/schrrobe/3d-print-shop/compare/web-v0.41.1...web-v0.41.2) (2026-12-21)
+
+
+### Bug Fixes
+
+* **admin:** Kunden-E-Mail nachträglich korrigieren und Tippfehler in der Domain ablehnen ([#202](https://github.com/schrrobe/3d-print-shop/issues/202)) ([c6475a5](https://github.com/schrrobe/3d-print-shop/commit/c6475a562073c905582771a2f44ccc2d884cfddb))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/validators bumped to 0.20.1
+
 ## [0.41.1](https://github.com/schrrobe/3d-print-shop/compare/web-v0.41.0...web-v0.41.1) (2026-12-21)
 
 

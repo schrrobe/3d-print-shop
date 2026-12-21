@@ -1,10 +1,10 @@
 {
-  "apps/api": "0.32.1",
-  "apps/web": "0.41.1",
+  "apps/api": "0.32.2",
+  "apps/web": "0.41.2",
   "packages/config": "0.0.1",
   "packages/emails": "0.5.1",
   "packages/types": "0.6.0",
   "packages/ui": "0.8.1",
   "packages/utils": "0.15.0",
-  "packages/validators": "0.20.0"
+  "packages/validators": "0.20.1"
 }
