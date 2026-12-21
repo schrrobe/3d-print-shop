@@ -76,18 +76,15 @@ const form = reactive({
 // Shipping depends on the delivery country; the shared totals follow the select.
 watch(
   () => form.country,
-  (country, previous) => {
+  (country) => {
     // Browser autofill (Safari) can set a country we don't offer: no option matches, so
-    // v-model writes undefined. Keep the last valid country instead of crashing the totals;
-    // after nextTick, so v-model re-selects it in the <select> (it skips the sync mid-change).
-    if (!SHIPPING_COUNTRIES.includes(country)) {
-      nextTick(() => (form.country = previous ?? 'DE'))
-      return
-    }
-    cart.country = country
+    // v-model writes undefined. The totals keep the last valid country; the select stays
+    // empty and blocks the order until the customer picks a country from the list.
+    if (SHIPPING_COUNTRIES.includes(country)) cart.country = country
   },
   { immediate: true },
 )
+const countryUnsupported = computed(() => !SHIPPING_COUNTRIES.includes(form.country))
 
 // Free 50 box from 150 € — optional, picked here, revalidated by the API.
 const { data: productData } = useProducts()
@@ -163,6 +160,10 @@ interface CheckoutResponse {
 
 async function submit() {
   errorMessage.value = ''
+  if (countryUnsupported.value) {
+    document.querySelector<HTMLSelectElement>('#checkout-country')?.focus()
+    return
+  }
   if (!validate()) return
   if (freeBoxProduct.value?.colorSlots.some((s) => !freeBoxColors.value[s.slot])) {
     errorMessage.value = t('shop.checkout.errors.freeBoxColors')
@@ -471,11 +472,22 @@ const summaryOpen = ref(false)
                 autocomplete="country"
                 class="kb-input"
                 required
+                :aria-invalid="countryUnsupported ? 'true' : undefined"
+                :aria-describedby="countryUnsupported ? 'checkout-country-error' : undefined"
               >
                 <option v-for="c in countryOptions" :key="c.code" :value="c.code">
                   {{ c.name }}
                 </option>
               </select>
+              <p
+                v-if="countryUnsupported"
+                id="checkout-country-error"
+                class="kb-error"
+                role="alert"
+                data-testid="checkout-country-error"
+              >
+                {{ t('shop.checkout.errors.countryUnsupported') }}
+              </p>
             </div>
           </div>
         </fieldset>
@@ -667,7 +679,7 @@ const summaryOpen = ref(false)
         <button
           type="submit"
           class="kb-btn kb-btn-hit w-full text-[1.0625rem]"
-          :disabled="submitting || !hydrated"
+          :disabled="submitting || !hydrated || countryUnsupported"
           :aria-busy="submitting"
           data-testid="submit-order"
         >

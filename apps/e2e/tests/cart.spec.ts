@@ -69,8 +69,17 @@ test.describe('cart', () => {
       el.dispatchEvent(new Event('change'))
     })
 
-    await expect(country).toHaveValue('AT')
+    // Totals keep the last valid country; the order is blocked until a listed country is picked.
     await expect(page.getByTestId('checkout-shipping')).toContainText('17,49')
+    const countryError = page.getByTestId('checkout-country-error')
+    await expect(countryError).toBeVisible()
+    await expect(country).toHaveAttribute('aria-invalid', 'true')
+    await expect(page.getByTestId('submit-order')).toBeDisabled()
+
+    await country.selectOption('AT')
+    await expect(countryError).toBeHidden()
+    await expect(country).not.toHaveAttribute('aria-invalid')
+    await expect(page.getByTestId('submit-order')).toBeEnabled()
     expect(errors).toEqual([])
   })
 
