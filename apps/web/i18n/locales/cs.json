@@ -551,6 +551,7 @@
         "summary": "Zkontroluj označená pole ({count}).",
         "email": "Zadej e-mailovou adresu.",
         "emailFormat": "Zadej platnou e-mailovou adresu, např. jmeno{'@'}priklad.cz.",
+        "emailTypo": "Překlep? Myslel jsi {'@'}{domain}?",
         "firstName": "Zadej jméno.",
         "lastName": "Zadej příjmení.",
         "street": "Zadej ulici a číslo domu.",

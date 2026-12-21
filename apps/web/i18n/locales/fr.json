@@ -551,6 +551,7 @@
         "summary": "Veuillez vérifier les champs signalés ({count}).",
         "email": "Veuillez saisir votre adresse e-mail.",
         "emailFormat": "Veuillez saisir une adresse e-mail valide, par ex. nom{'@'}exemple.fr.",
+        "emailTypo": "Faute de frappe ? Vouliez-vous dire {'@'}{domain} ?",
         "firstName": "Veuillez saisir votre prénom.",
         "lastName": "Veuillez saisir votre nom.",
         "street": "Veuillez saisir la rue et le numéro.",

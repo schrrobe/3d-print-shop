@@ -551,6 +551,7 @@
         "summary": "Controleer de gemarkeerde velden ({count}).",
         "email": "Vul je e-mailadres in.",
         "emailFormat": "Vul een geldig e-mailadres in, bijv. naam{'@'}voorbeeld.nl.",
+        "emailTypo": "Typfout? Bedoelde je {'@'}{domain}?",
         "firstName": "Vul je voornaam in.",
         "lastName": "Vul je achternaam in.",
         "street": "Vul straat en huisnummer in.",

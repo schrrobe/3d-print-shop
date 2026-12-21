@@ -551,6 +551,7 @@
         "summary": "Bitte prüfe {count} markierte Felder.",
         "email": "Bitte gib deine E-Mail-Adresse ein.",
         "emailFormat": "Bitte gib eine gültige E-Mail-Adresse ein, z. B. name{'@'}beispiel.de.",
+        "emailTypo": "Tippfehler? Meintest du {'@'}{domain}?",
         "firstName": "Bitte gib deinen Vornamen ein.",
         "lastName": "Bitte gib deinen Nachnamen ein.",
         "street": "Bitte gib Straße und Hausnummer ein.",

@@ -551,6 +551,7 @@
         "summary": "Sprawdź oznaczone pola ({count}).",
         "email": "Podaj adres e-mail.",
         "emailFormat": "Podaj prawidłowy adres e-mail, np. imie{'@'}przyklad.pl.",
+        "emailTypo": "Literówka? Czy chodziło o {'@'}{domain}?",
         "firstName": "Podaj imię.",
         "lastName": "Podaj nazwisko.",
         "street": "Podaj ulicę i numer domu.",

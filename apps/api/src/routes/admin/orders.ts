@@ -595,8 +595,9 @@ adminOrdersRouter.post(
 )
 
 /**
- * Order detail edits: staff-only note (orders:write) and tracking link
- * (orders:ship — may be added after shipping, no new shipping email).
+ * Order detail edits: staff-only note, delivery address and customer email
+ * (orders:write) and tracking link (orders:ship — may be added after shipping,
+ * no new shipping email). An email fix sends nothing; staff resend what's needed.
  */
 adminOrdersRouter.patch('/:id', requirePermission('orders:read'), async (req, res, next) => {
   try {
@@ -606,7 +607,10 @@ adminOrdersRouter.patch('/:id', requirePermission('orders:read'), async (req, re
       throw forbidden()
     if (input.trackingUrl !== undefined && !hasPermission(req.user!.role, 'orders:ship'))
       throw forbidden()
-    if (input.deliveryAddress !== undefined && !hasPermission(req.user!.role, 'orders:write'))
+    if (
+      (input.deliveryAddress !== undefined || input.email !== undefined) &&
+      !hasPermission(req.user!.role, 'orders:write')
+    )
       throw forbidden()
     const existing = await prisma.order.findUnique({
       where: { id: String(req.params.id) },
@@ -627,6 +631,7 @@ adminOrdersRouter.patch('/:id', requirePermission('orders:read'), async (req, re
         data: {
           internalNote: input.internalNote === undefined ? undefined : input.internalNote || null,
           trackingUrl: input.trackingUrl === undefined ? undefined : input.trackingUrl || null,
+          email: input.email,
           deliveryAddress:
             input.deliveryAddress === undefined
               ? undefined

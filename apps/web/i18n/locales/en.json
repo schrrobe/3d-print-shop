@@ -551,6 +551,7 @@
         "summary": "Please check {count} marked fields.",
         "email": "Please enter your email address.",
         "emailFormat": "Please enter a valid email address, e.g. name{'@'}example.com.",
+        "emailTypo": "Typo? Did you mean {'@'}{domain}?",
         "firstName": "Please enter your first name.",
         "lastName": "Please enter your last name.",
         "street": "Please enter street and house number.",

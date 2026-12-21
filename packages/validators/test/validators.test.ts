@@ -8,7 +8,9 @@ import {
   colorCreateSchema,
   consentLogSchema,
   deliveryAddressSchema,
+  emailDomainTypo,
   loginSchema,
+  orderUpdateSchema,
   productCreateSchema,
   productUpdateSchema,
   quoteCreateSchema,
@@ -61,6 +63,40 @@ describe('addressSchema', () => {
     expect(zip(' de ', '1010')).toBe(false)
     const delivery = { firstName: 'A', lastName: 'B', street: 'S 1', city: 'X', country: 'de' }
     expect(deliveryAddressSchema.safeParse({ ...delivery, zip: '1000' }).success).toBe(false)
+  })
+})
+
+describe('emailDomainTypo', () => {
+  it.each([
+    ['ivan@gmail.comi', 'gmail.com'],
+    ['a@gmail.con', 'gmail.com'],
+    ['a@gmial.com', 'gmail.com'],
+    ['a@gmx.dee', 'gmx.de'],
+    ['a@wbe.de', 'web.de'],
+    ['A@GMAIL.COMI ', 'gmail.com'],
+  ])('flags %s as a typo of %s', (email, domain) => {
+    expect(emailDomainTypo(email)).toBe(domain)
+  })
+
+  it.each([
+    'a@gmail.com',
+    'a@mail.com',
+    'a@email.com',
+    'a@yahoo.se',
+    'a@live.dk',
+    'a@firma.hr',
+    'a@t-com.hr',
+    'nope',
+  ])('accepts %s', (email) => expect(emailDomainTypo(email)).toBeUndefined())
+
+  it('makes checkout and the admin email fix reject the typo', () => {
+    expect(addressSchema.safeParse({ ...validAddress, email: 'ivan@gmail.comi' }).success).toBe(
+      false,
+    )
+    expect(orderUpdateSchema.safeParse({ email: 'ivan@gmail.comi' }).success).toBe(false)
+    expect(orderUpdateSchema.parse({ email: ' ivan@gmail.com ' })).toEqual({
+      email: 'ivan@gmail.com',
+    })
   })
 })
 

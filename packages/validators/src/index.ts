@@ -36,6 +36,82 @@ export const hexColorSchema = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Invalid hex
 export const cuidSchema = z.string().min(1).max(64)
 export const priceCentsSchema = z.number().int().min(0).max(100_000_000)
 
+// ---------- Email ----------
+
+const COMMON_EMAIL_DOMAINS = [
+  'gmail.com',
+  'googlemail.com',
+  'gmx.de',
+  'gmx.net',
+  'gmx.at',
+  'gmx.ch',
+  'gmx.com',
+  'web.de',
+  't-online.de',
+  'freenet.de',
+  'arcor.de',
+  'posteo.de',
+  'mail.de',
+  'email.de',
+  'email.com',
+  'mail.com',
+  'yahoo.com',
+  'yahoo.de',
+  'ymail.com',
+  'hotmail.com',
+  'hotmail.de',
+  'outlook.com',
+  'outlook.de',
+  'live.com',
+  'live.de',
+  'msn.com',
+  'icloud.com',
+  'me.com',
+  'mac.com',
+  'aol.com',
+  'proton.me',
+  'protonmail.com',
+  'bluewin.ch',
+]
+
+/** True when b differs from a by one insert, delete, substitution or adjacent swap. */
+function oneEditApart(a: string, b: string): boolean {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false
+  let i = 0
+  while (a[i] === b[i]) i++
+  return (
+    a.slice(i + 1) === b.slice(i + 1) ||
+    a.slice(i) === b.slice(i + 1) ||
+    a.slice(i + 1) === b.slice(i) ||
+    (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2))
+  )
+}
+
+/** yahoo.se next to yahoo.de is a real country domain, not a typo. */
+const ccTldVariant = (a: string, b: string) => {
+  const re = /^(.+)\.[a-z]{2}$/
+  const [ma, mb] = [re.exec(a), re.exec(b)]
+  return !!ma && !!mb && ma[1] === mb[1]
+}
+
+/**
+ * The domain the customer most likely meant when theirs is one typo away from a
+ * big mail provider (gmail.comi → gmail.com); undefined when it looks fine.
+ */
+export function emailDomainTypo(email: string): string | undefined {
+  const domain = email.trim().toLowerCase().split('@')[1]
+  if (!domain || COMMON_EMAIL_DOMAINS.includes(domain)) return undefined
+  return COMMON_EMAIL_DOMAINS.find((d) => oneEditApart(domain, d) && !ccTldVariant(domain, d))
+}
+
+/** Customer email: well-formed and no obvious provider typo, since every order mail goes there. */
+export const customerEmailSchema = z
+  .string()
+  .trim()
+  .email()
+  .max(254)
+  .refine((v) => !emailDomainTypo(v), 'Email domain looks like a typo')
+
 // ---------- Address / customer ----------
 
 /** A letter outside the Latin script (Cyrillic, Greek, …); umlauts and accents are Latin. */
@@ -53,7 +129,7 @@ const addressFields = z.object({
   zip: latinText(z.string().trim().min(3).max(12)),
   city: latinText(z.string().trim().min(1).max(100)),
   country: z.string().trim().length(2, 'ISO 3166-1 alpha-2'),
-  email: z.string().trim().email().max(254),
+  email: customerEmailSchema,
   phone: z.string().trim().max(30).optional(),
 })
 
@@ -464,6 +540,8 @@ export const orderUpdateSchema = z.object({
   trackingUrl: trackingUrlSchema.nullable().optional(),
   /** null removes it — goods go to the billing address again. */
   deliveryAddress: deliveryAddressSchema.nullable().optional(),
+  /** Fix a mistyped customer address; later mails go to the new one. */
+  email: customerEmailSchema.optional(),
 })
 
 /** DHL label: parcel weight in grams (DHL Paket max. 31,5 kg). */
