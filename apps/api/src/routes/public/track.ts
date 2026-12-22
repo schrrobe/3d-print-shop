@@ -15,7 +15,9 @@ trackRouter.use((req, _res, next) => {
   const fetchSite = req.get('sec-fetch-site')
   // CORS does not prevent a browser from sending a simple text/plain POST.
   // Reject cross-site browser traffic before it can pollute analytics.
-  if (fetchSite === 'cross-site' || (origin && origin !== webOrigin)) {
+  // Firefox/Safari send `Origin: null` for our own beacons once a page set referrer=no-referrer.
+  const ownNullOrigin = origin === 'null' && fetchSite === 'same-origin'
+  if (fetchSite === 'cross-site' || (origin && origin !== webOrigin && !ownNullOrigin)) {
     // Headers in the message so the error log shows who was rejected (proxy vs. foreign site).
     // Caller-controlled: keep only URL characters so no free text reaches the error log.
     const safe = (value?: string) => (value ?? '-').replace(/[^\w.:/-]/g, '?').slice(0, 80)

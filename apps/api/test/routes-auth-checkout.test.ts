@@ -442,6 +442,51 @@ describe('POST /api/t/events', () => {
     })
   })
 
+  it('accepts the own beacon with a null origin and stores no portal token', async () => {
+    const tx = {
+      trackingVisitor: { upsert: vi.fn() },
+      trackingSession: { upsert: vi.fn(), updateMany: vi.fn() },
+      trackingEvent: { createMany: vi.fn().mockResolvedValue({ count: 1 }) },
+    }
+    vi.mocked(prisma.$transaction).mockImplementation(((fn: (client: unknown) => unknown) =>
+      fn(tx)) as never)
+
+    const res = await postJson(
+      '/api/t/events',
+      {
+        v: 1,
+        sessionId: '0197fa3e-1111-7111-8111-111111111111',
+        visitorId: null,
+        consent: { statistics: true, marketing: false },
+        session: { landingPath: '/en/portal/secret-token' },
+        events: [{ ...event, path: '/portal/secret-token' }],
+      },
+      { origin: 'null', 'sec-fetch-site': 'same-origin', 'content-type': 'text/plain' },
+    )
+
+    expect(res.status).toBe(202)
+    expect(tx.trackingEvent.createMany.mock.calls[0]![0].data[0].path).toBeNull()
+    expect(tx.trackingSession.upsert.mock.calls[0]![0].create.landingPath).toBe('/')
+    const writes = [tx.trackingSession.upsert, tx.trackingSession.updateMany]
+    expect(JSON.stringify(writes.map((w) => w.mock.calls))).not.toContain('secret-token')
+  })
+
+  it.each([
+    ['null', undefined],
+    ['null', 'cross-site'],
+    ['null', 'same-site'],
+    ['null', 'none'],
+    ['https://attacker.example', 'same-origin'],
+  ])('rejects origin %s with sec-fetch-site %s', async (origin, fetchSite) => {
+    const res = await postJson(
+      '/api/t/events',
+      {},
+      { origin, ...(fetchSite && { 'sec-fetch-site': fetchSite }) },
+    )
+
+    expect(res.status).toBe(403)
+  })
+
   it('stores nothing for a marketing-only batch (forwarded to the conversion APIs only)', async () => {
     vi.mocked(prisma.$transaction).mockClear()
     const res = await postJson('/api/t/events', {
