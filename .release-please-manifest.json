@@ -1,5 +1,5 @@
 {
-  "apps/api": "0.32.2",
+  "apps/api": "0.32.3",
   "apps/web": "0.41.2",
   "packages/config": "0.0.1",
   "packages/emails": "0.5.1",
