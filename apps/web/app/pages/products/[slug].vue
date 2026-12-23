@@ -29,7 +29,8 @@ const slug = String(route.params.slug)
 const { data, error } = await useFetch<{ product: ApiProduct }>(`/api/products/${slug}`)
 const { data: colorData } = await useColors()
 
-if (error.value) {
+// Nuxt drops the data without an error when the visitor leaves while this setup still awaits: stop here then.
+if (error.value || !data.value) {
   throw createError({ statusCode: 404, statusMessage: 'Product not found' })
 }
 
@@ -279,6 +280,11 @@ const [{ data: popularData }, { data: reviewData }, { data: recommendationData }
       default: (): ProductRecommendations => ({ products: [], source: 'fallback' }),
     }),
   ])
+
+// Same check again: the visitor can also leave during the requests above.
+if (!data.value) {
+  throw createError({ statusCode: 404, statusMessage: 'Product not found' })
+}
 
 const popular = computed(() => popularData.value?.combinations ?? [])
 const reviews = computed(() => reviewData.value ?? { reviews: [], averageRating: null, count: 0 })
