@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/schrrobe/3d-print-shop/compare/ui-v0.8.1...ui-v0.9.0) (2026-12-24)
+
+
+### Features
+
+* **shop:** Kaliber-Leiste auf der Startseite, Versandkosten an der Kaufleiste, UTM in Social-Links ([#208](https://github.com/schrrobe/3d-print-shop/issues/208)) ([8e84d99](https://github.com/schrrobe/3d-print-shop/commit/8e84d99edd9a6ca7426b5f69e0ded3259c9e9efe))
+
 ## [0.8.1](https://github.com/schrrobe/3d-print-shop/compare/ui-v0.8.0...ui-v0.8.1) (2026-12-17)
 
 

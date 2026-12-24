@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.41.4](https://github.com/schrrobe/3d-print-shop/compare/web-v0.41.3...web-v0.41.4) (2026-12-24)
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/ui bumped to 0.9.0
+
 ## [0.41.3](https://github.com/schrrobe/3d-print-shop/compare/web-v0.41.2...web-v0.41.3) (2026-12-24)
 
 
