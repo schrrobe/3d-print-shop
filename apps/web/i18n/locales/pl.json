@@ -500,6 +500,7 @@
       "deliveryTime": "Czas produkcji i dostawy: ok. 2 tygodnie od otrzymania płatności.",
       "shippingCost": "Wysyłka na terenie Niemiec {price}, od {free} gratis.",
       "shippingShort": "+ {price} wysyłka (DE) · dostawa ok. 2 tygodnie",
+      "shippingFreeShort": "Darmowa wysyłka (DE) · dostawa ok. 2 tygodnie",
       "manufacturerTitle": "Producent",
       "colorsMissing": "Wybierz kolor dla każdej strefy."
     },

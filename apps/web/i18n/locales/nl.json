@@ -500,6 +500,7 @@
       "deliveryTime": "Productie- en levertijd: ca. 2 weken na ontvangst van de betaling.",
       "shippingCost": "Verzending binnen Duitsland {price}, gratis vanaf {free}.",
       "shippingShort": "+ {price} verzending (DE) · levering ca. 2 weken",
+      "shippingFreeShort": "Gratis verzending (DE) · levering ca. 2 weken",
       "manufacturerTitle": "Fabrikant",
       "colorsMissing": "Kies voor elke zone een kleur."
     },

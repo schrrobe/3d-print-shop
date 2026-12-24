@@ -59,7 +59,11 @@ const heroCtaVisible = useInView(heroCta)
 const picker = ref<HTMLElement | null>(null)
 const pickerVisible = useInView(picker)
 const picked = ref(false)
+// Keyboard picks change the value; a tap on the already chosen chip does not, so count chip clicks too
 watch(chosen, () => (picked.value = true))
+function onPickerClick(event: MouseEvent) {
+  if ((event.target as Element | null)?.closest('[data-caliber]')) picked.value = true
+}
 </script>
 
 <template>
@@ -117,6 +121,7 @@ watch(chosen, () => (picked.value = true))
         v-if="calibers.length"
         ref="picker"
         class="md:col-start-1 md:row-start-3 md:max-w-[36rem]"
+        @click="onPickerClick"
       >
         <ShopCaliberPicker
           v-model="chosen"

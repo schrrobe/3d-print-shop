@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { PsProductGallery, useToast } from '@print-shop/ui'
 import {
+  DOMESTIC_COUNTRY,
   DOMESTIC_FREE_SHIPPING_CENTS,
   DOMESTIC_SHIPPING_CENTS,
   formatCents,
+  isFreeShipping,
   PERSONALIZATION_PRICE_CENTS,
   personalizedUnitPriceCents,
 } from '@print-shop/utils'
@@ -128,6 +130,13 @@ const pickerZones = computed(() => {
 const unitPriceCents = computed(() =>
   personalizedUnitPriceCents(product.value.priceCents, personalization.value.trim()),
 )
+// Same rule as checkout (pre-discount subtotal); the line being edited is replaced, not added
+const shipsFree = computed(() => {
+  const others = cart.items
+    .filter((i) => i.key !== editKey.value)
+    .reduce((sum, i) => sum + i.unitPriceCents * i.quantity, 0)
+  return isFreeShipping(others + unitPriceCents.value * quantity.value, DOMESTIC_COUNTRY)
+})
 
 // Switching 50 ↔ 100 navigates to the sibling product; keep the current configuration
 const carry = useState<{
@@ -679,7 +688,11 @@ useHead({
           }}<template v-if="quantity > 1"> · {{ quantity }}×</template>
         </p>
         <p class="truncate text-xs text-on-mirror-2" data-testid="sticky-shipping">
-          {{ t('shop.product.shippingShort', shippingParams) }}
+          {{
+            shipsFree
+              ? t('shop.product.shippingFreeShort')
+              : t('shop.product.shippingShort', shippingParams)
+          }}
         </p>
       </div>
       <button

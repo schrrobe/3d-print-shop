@@ -500,6 +500,7 @@
       "deliveryTime": "Délai de fabrication et de livraison : env. 2 semaines à compter de la réception du paiement.",
       "shippingCost": "Livraison en Allemagne {price}, gratuite dès {free}.",
       "shippingShort": "+ {price} de livraison (DE) · délai env. 2 semaines",
+      "shippingFreeShort": "Livraison gratuite (DE) · délai env. 2 semaines",
       "manufacturerTitle": "Fabricant",
       "colorsMissing": "Veuillez choisir une couleur pour chaque zone."
     },
