@@ -498,6 +498,9 @@
       "contentsTitle": "Contenuto della confezione",
       "contentsText": "Una scatola porta cartucce vuota. Le munizioni non sono incluse.",
       "deliveryTime": "Tempi di produzione e consegna: circa 2 settimane dal ricevimento del pagamento.",
+      "shippingCost": "Spedizione in Germania {price}, gratuita da {free}.",
+      "shippingShort": "+ {price} spedizione (DE) · consegna ca. 2 settimane",
+      "shippingFreeShort": "Spedizione gratuita (DE) · consegna ca. 2 settimane",
       "manufacturerTitle": "Produttore",
       "colorsMissing": "Scegli un colore per ogni zona."
     },

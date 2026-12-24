@@ -22,6 +22,26 @@ test.describe('animations', () => {
     await expect(page.getByTestId('product-patronenbox-9mm-luger-50')).toBeHidden()
   })
 
+  test('a caliber picked below the call to action gets a bottom bar (mobile)', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await gotoHydrated(page, '/')
+    // The consent banner (z-50) sits over the bottom bar until it is answered
+    await page.getByTestId('consent-reject').click()
+    await expect(page.getByTestId('consent-banner')).toBeHidden()
+    await expect(page.getByTestId('caliber-bar')).toBeHidden()
+    await page.getByTestId('caliber-toggle').click()
+    // A chip at the top edge puts the hero CTA above the viewport, where taps used to look dead
+    const chip = page.locator('[data-testid="caliber-picker"] [data-caliber]').last()
+    await chip.evaluate((el) => el.scrollIntoView({ block: 'start' }))
+    await expect(page.getByTestId('hero-cta-products')).not.toBeInViewport()
+    const slug = await chip.getAttribute('data-caliber')
+    // dispatchEvent: a real click would re-scroll the chip out from under the sticky header
+    await chip.dispatchEvent('click')
+    await expect(page.getByTestId('caliber-bar')).toBeVisible()
+    await page.getByTestId('caliber-bar-cta').click()
+    await page.waitForURL(new RegExp(`/products\\?caliber=${slug}`))
+  })
+
   test('prefers-reduced-motion: content is fully visible without animation', async ({
     browser,
   }) => {

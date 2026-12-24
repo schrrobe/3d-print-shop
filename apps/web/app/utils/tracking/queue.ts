@@ -225,6 +225,8 @@ export function createTracker(): Tracker {
   let timer: ReturnType<typeof setInterval> | null = null
   let generation = 0
   let metaSentInMemory = false
+  // Read when tracking starts: by the first flush the visitor may have left the UTM landing URL
+  let landingMeta: SessionMeta | null = null
   const inFlight = new Set<Promise<void>>()
 
   function consentSnapshot(): TrackingBatch['consent'] {
@@ -275,7 +277,7 @@ export function createTracker(): Tracker {
         consent,
         attribution: consent.marketing ? adPlatformCookies() : undefined,
         events,
-        ...(!sessionMetaSent() ? { session: captureSessionMeta() } : {}),
+        ...(!sessionMetaSent() ? { session: landingMeta ?? captureSessionMeta() } : {}),
       },
       consent,
     )
@@ -391,6 +393,7 @@ export function createTracker(): Tracker {
     enabled = true
     sid = ensureSessionId()
     metaSentInMemory = false
+    landingMeta = captureSessionMeta()
     timer = setInterval(() => void flush(), FLUSH_INTERVAL_MS)
     window.addEventListener('online', onOnline)
     window.addEventListener('pagehide', onPageHide)
@@ -414,6 +417,7 @@ export function createTracker(): Tracker {
     sessionRemove(SID_KEY)
     sessionRemove(SID_META_SENT_KEY)
     metaSentInMemory = false
+    landingMeta = null
     sid = null
   }
 

@@ -498,6 +498,9 @@
       "contentsTitle": "Lieferumfang",
       "contentsText": "Eine leere Patronenbox. Munition ist nicht Bestandteil des Angebots.",
       "deliveryTime": "Produktions- und Lieferzeit: ca. 2 Wochen ab Zahlungseingang.",
+      "shippingCost": "Versand innerhalb Deutschlands {price}, ab {free} kostenlos.",
+      "shippingShort": "+ {price} Versand (DE) · Lieferung ca. 2 Wochen",
+      "shippingFreeShort": "Versandkostenfrei (DE) · Lieferung ca. 2 Wochen",
       "manufacturerTitle": "Hersteller",
       "colorsMissing": "Bitte wähle für jede Zone eine Farbe."
     },

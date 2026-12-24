@@ -11,7 +11,11 @@ keine Cold-DMs, kein Posting auf private Profile.
    und Status, Suche nach Caption/Produktname/ID.
 2. „Neuen Post erstellen" → Editor (`/admin/social/new`):
    - Plattformwahl (Instagram, Facebook oder beide)
-   - Produktauswahl → **Vorbefüllung** mit Name, Beschreibung, Preis, Produktlink + erstem Bild
+   - Produktauswahl → **Vorbefüllung** mit Name, Beschreibung, Preis, Produktlink + erstem Bild.
+     Der Produktlink trägt `utm_source=<plattform>` (bei beiden: `social`), `utm_medium=social`,
+     `utm_campaign=<produkt-slug>`. Unter „Kampagne“ in der Analyse erscheint das nur bei bezahlten
+     Bestellungen im gewählten Zeitraum, deren letzter Touchpoint dieser Link war; ein Besuch allein
+     erzeugt dort keine Zeile.
    - Caption (max. 2200 Zeichen — Instagram-Limit), Medienauswahl aus Produktbildern,
      optionaler Upload neuer Bilder (JPG/PNG/WebP)
    - Datum/Uhrzeit **zeitzonenbewusst**: Eingabe in lokaler Admin-Zeitzone

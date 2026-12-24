@@ -498,6 +498,9 @@
       "contentsTitle": "What's included",
       "contentsText": "One empty cartridge box. Ammunition is not part of the offer.",
       "deliveryTime": "Production and delivery time: approx. 2 weeks from receipt of payment.",
+      "shippingCost": "Shipping within Germany {price}, free from {free}.",
+      "shippingShort": "+ {price} shipping (DE) · delivery approx. 2 weeks",
+      "shippingFreeShort": "Free shipping (DE) · delivery approx. 2 weeks",
       "manufacturerTitle": "Manufacturer",
       "colorsMissing": "Please choose a colour for every zone."
     },

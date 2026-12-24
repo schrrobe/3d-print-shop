@@ -69,9 +69,23 @@ const selectedProduct = computed(
   () => props.products.find((p) => p.id === form.productId) ?? null,
 )
 
-function productUrl(product: SocialEditorProduct): string {
-  return `${props.siteUrl.replace(/\/$/, '')}/products/${product.slug}`
+/** UTM-getaggt, damit die Shop-Analyse Besuche und Käufe dem Post-Produkt und der Plattform zuordnet. */
+function productUrl(product: SocialEditorProduct, platforms = form.platforms): string {
+  const source = platforms.length === 1 ? platforms[0] : 'social'
+  const utm = `utm_source=${source}&utm_medium=social&utm_campaign=${product.slug}`
+  return `${props.siteUrl.replace(/\/$/, '')}/products/${product.slug}?${utm}`
 }
+
+/** Plattformwechsel: den generierten Link in der Caption mitziehen, übrige Caption-Änderungen bleiben. */
+watch(
+  () => [...form.platforms],
+  (platforms, previous) => {
+    if (!selectedProduct.value) return
+    const before = productUrl(selectedProduct.value, previous)
+    const after = productUrl(selectedProduct.value, platforms)
+    if (before !== after) form.caption = form.caption.replace(before, () => after)
+  },
+)
 
 /** Vorbefüllung bei Produktwahl: Name, Beschreibung, Preis, Link + erstes Bild. */
 watch(
