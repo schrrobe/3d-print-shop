@@ -50,6 +50,41 @@ test.describe('product catalog', () => {
     expect(response?.status()).toBe(404)
   })
 
+  // Leaving while the product (exact URL) or its extra data (reviews) still loads must not crash the abandoned page
+  for (const slowPath of ['', '/reviews']) {
+    test(`switching size back while /products/:slug${slowPath} loads reports no error`, async ({
+      page,
+    }) => {
+      const reported: string[] = []
+      await page.route('**/api/client-errors', (route) => {
+        reported.push((route.request().postDataJSON() as { message: string }).message)
+        return route.fulfill({ status: 204 })
+      })
+      let release = () => {}
+      const released = new Promise<void>((resolve) => (release = resolve))
+      const slowUrl = `/api/products/patronenbox-9mm-luger-50${slowPath}`
+      await page.route(`**${slowUrl}`, async (route) => {
+        await released
+        await route.continue()
+      })
+
+      await gotoHydrated(page, '/products/patronenbox-9mm-luger-100')
+      const sizes = page.getByTestId('size-switch')
+      const slowRequest = page.waitForRequest(`**${slowUrl}`)
+      await sizes.getByRole('link', { name: /50/ }).click()
+      await slowRequest
+      await sizes.getByRole('link', { name: /100/ }).click()
+      await expect(page).toHaveURL(/-100$/)
+
+      const slowResponse = page.waitForResponse(`**${slowUrl}`)
+      release()
+      await slowResponse
+      await page.waitForTimeout(500) // the abandoned setup continues after the response
+      expect(reported).toEqual([])
+      await expect(page.getByTestId('product-name')).toContainText('100')
+    })
+  }
+
   test('inactive products are not listed publicly', async ({ page }) => {
     // deactivate a seed product via the admin api, verify it disappears, restore it
     const admin = await adminApiContext()
