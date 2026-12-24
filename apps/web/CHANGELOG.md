@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.41.3](https://github.com/schrrobe/3d-print-shop/compare/web-v0.41.2...web-v0.41.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **web:** Produktseite stürzt nicht mehr ab, wenn sie während des Ladens verlassen wird ([#206](https://github.com/schrrobe/3d-print-shop/issues/206)) ([2f5b2b5](https://github.com/schrrobe/3d-print-shop/commit/2f5b2b5386a4116ee127ea162b73929ca037c05c))
+
 ## [0.41.2](https://github.com/schrrobe/3d-print-shop/compare/web-v0.41.1...web-v0.41.2) (2026-12-21)
 
 
