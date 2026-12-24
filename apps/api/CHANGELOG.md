@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.3](https://github.com/schrrobe/3d-print-shop/compare/api-v0.32.2...api-v0.32.3) (2026-12-22)
+
+
+### Bug Fixes
+
+* **api:** eigene Tracking-Events mit Origin null annehmen ([#204](https://github.com/schrrobe/3d-print-shop/issues/204)) ([5679008](https://github.com/schrrobe/3d-print-shop/commit/56790080188c95142093a1635dba9b21e3db794f))
+
 ## [0.32.2](https://github.com/schrrobe/3d-print-shop/compare/api-v0.32.1...api-v0.32.2) (2026-12-21)
 
 
