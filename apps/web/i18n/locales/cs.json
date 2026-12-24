@@ -498,6 +498,8 @@
       "contentsTitle": "Obsah balení",
       "contentsText": "Jedna prázdná krabička na náboje. Munice není součástí nabídky.",
       "deliveryTime": "Doba výroby a dodání: cca 2 týdny od přijetí platby.",
+      "shippingCost": "Doprava v rámci Německa {price}, od {free} zdarma.",
+      "shippingShort": "+ {price} doprava (DE) · dodání cca 2 týdny",
       "manufacturerTitle": "Výrobce",
       "colorsMissing": "Vyber barvu pro každou zónu."
     },

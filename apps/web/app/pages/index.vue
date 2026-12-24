@@ -51,6 +51,15 @@ const targetSublabel = computed(() =>
 )
 
 const steps = ['caliber', 'colors', 'print'] as const
+
+// The picker sits below the CTA on mobile: once a chip far down is tapped the CTA is off screen and
+// the tap looks dead, so a bar repeats the CTA while the reader is in the picker (never over the footer).
+const heroCta = ref<HTMLElement | null>(null)
+const heroCtaVisible = useInView(heroCta)
+const picker = ref<HTMLElement | null>(null)
+const pickerVisible = useInView(picker)
+const picked = ref(false)
+watch(chosen, () => (picked.value = true))
 </script>
 
 <template>
@@ -84,6 +93,7 @@ const steps = ['caliber', 'colors', 'print'] as const
       </NuxtLink>
 
       <div
+        ref="heroCta"
         class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5 md:col-start-1 md:row-start-4 md:self-start"
       >
         <NuxtLink
@@ -103,14 +113,18 @@ const steps = ['caliber', 'colors', 'print'] as const
         </p>
       </div>
 
-      <ShopCaliberPicker
+      <div
         v-if="calibers.length"
-        v-model="chosen"
-        :calibers="calibers"
-        :legend="t('shop.home.pickLegend')"
-        :featured="FEATURED"
+        ref="picker"
         class="md:col-start-1 md:row-start-3 md:max-w-[36rem]"
-      />
+      >
+        <ShopCaliberPicker
+          v-model="chosen"
+          :calibers="calibers"
+          :legend="t('shop.home.pickLegend')"
+          :featured="FEATURED"
+        />
+      </div>
     </section>
 
     <!-- How it works: three entries in a ruled register -->
@@ -153,6 +167,24 @@ const steps = ['caliber', 'colors', 'print'] as const
         </li>
       </ul>
     </section>
+
+    <ShopStickyBar :show="picked && pickerVisible && !heroCtaVisible" data-testid="caliber-bar">
+      <p v-if="chosenFrom" class="kb-num min-w-0 flex-1 truncate text-on-mirror-2">
+        {{ t('shop.product.fromPrice', { price: chosenFrom }) }}
+      </p>
+      <NuxtLink
+        :to="productsLink"
+        class="kb-btn kb-btn-hit ml-auto shrink-0"
+        data-testid="caliber-bar-cta"
+      >
+        {{
+          chosenCaliber
+            ? t('shop.home.cta', { caliber: chosenCaliber.name })
+            : t('shop.home.ctaAll')
+        }}
+        <ShopIcon name="arrow-right" />
+      </NuxtLink>
+    </ShopStickyBar>
 
     <!-- Storage notice -->
     <section class="kb-wrap py-14 md:py-16">

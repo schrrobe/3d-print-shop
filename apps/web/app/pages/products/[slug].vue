@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { PsProductGallery, useToast } from '@print-shop/ui'
 import {
+  DOMESTIC_FREE_SHIPPING_CENTS,
+  DOMESTIC_SHIPPING_CENTS,
   formatCents,
   PERSONALIZATION_PRICE_CENTS,
   personalizedUnitPriceCents,
@@ -48,6 +50,10 @@ const photos = computed(() =>
 )
 const glb = computed(() => productGlb(product.value))
 const price = (cents: number) => formatCents(cents, locale.value as Locale)
+const shippingParams = computed(() => ({
+  price: price(DOMESTIC_SHIPPING_CENTS),
+  free: price(DOMESTIC_FREE_SHIPPING_CENTS),
+}))
 
 const siteUrl = runtimeConfig.public.siteUrl.replace(/\/$/, '')
 const absoluteUrl = (url: string) => (url.startsWith('http') ? url : `${siteUrl}${url}`)
@@ -243,18 +249,7 @@ async function shareConfig() {
 
 // Sticky buy bar (mobile) shows whenever the buy panel is off screen — above or below
 const buyBox = ref<HTMLElement | null>(null)
-const buyBoxVisible = ref(true)
-let observer: IntersectionObserver | undefined
-// Watch the ref (not onMounted): the panel may render after the first mount tick
-watch(buyBox, (el) => {
-  observer?.disconnect()
-  if (!el || typeof IntersectionObserver === 'undefined') return
-  observer = new IntersectionObserver(([entry]) => {
-    buyBoxVisible.value = Boolean(entry?.isIntersecting)
-  })
-  observer.observe(el)
-})
-onBeforeUnmount(() => observer?.disconnect())
+const buyBoxVisible = useInView(buyBox)
 
 interface ProductReviews {
   reviews: PublicReview[]
@@ -579,6 +574,9 @@ useHead({
                 data-testid="price-note"
                 >{{ t('shop.product.priceNote') }}</NuxtLink
               >
+              <p class="mt-1 text-sm text-ink-2" data-testid="shipping-cost">
+                {{ t('shop.product.shippingCost', shippingParams) }}
+              </p>
               <p class="mt-1 text-sm text-ink-2" data-testid="delivery-time">
                 {{ t('shop.product.deliveryTime') }}
               </p>
@@ -670,46 +668,29 @@ useHead({
       :colors="colors"
     />
 
-    <!-- Mobile sticky buy bar -->
-    <Transition name="kb-bar">
-      <div
-        v-if="!buyBoxVisible"
-        class="fixed inset-x-0 bottom-0 z-40 border-t border-on-mirror/20 bg-mirror pb-[env(safe-area-inset-bottom)] text-on-mirror lg:hidden"
-        data-testid="sticky-buy-bar"
-      >
-        <div class="kb-wrap flex items-center gap-3 py-3">
-          <div class="min-w-0 flex-1">
-            <p class="truncate font-bold">
-              {{ caliberName
-              }}<template v-if="profile.capacity"> · {{ profile.capacity }}</template>
-            </p>
-            <p class="kb-num text-sm text-on-mirror-2">
-              {{ price(unitPriceCents * quantity)
-              }}<template v-if="quantity > 1"> · {{ quantity }}×</template>
-            </p>
-          </div>
-          <button
-            type="button"
-            class="kb-btn kb-btn-hit shrink-0"
-            data-testid="sticky-add-to-cart"
-            @click="addToCart"
-          >
-            <ShopIcon name="cart" />
-            {{ editKey ? t('cart.saveChanges') : t('products.addToCart') }}
-          </button>
-        </div>
+    <!-- Mobile only: on desktop it would cover the controls of the sticky 3D viewer -->
+    <ShopStickyBar :show="!buyBoxVisible" class="lg:hidden" data-testid="sticky-buy-bar">
+      <div class="min-w-0 flex-1">
+        <p class="truncate font-bold">
+          {{ caliberName }}<template v-if="profile.capacity"> · {{ profile.capacity }}</template>
+        </p>
+        <p class="kb-num text-sm text-on-mirror-2">
+          {{ price(unitPriceCents * quantity)
+          }}<template v-if="quantity > 1"> · {{ quantity }}×</template>
+        </p>
+        <p class="truncate text-xs text-on-mirror-2" data-testid="sticky-shipping">
+          {{ t('shop.product.shippingShort', shippingParams) }}
+        </p>
       </div>
-    </Transition>
+      <button
+        type="button"
+        class="kb-btn kb-btn-hit shrink-0"
+        data-testid="sticky-add-to-cart"
+        @click="addToCart"
+      >
+        <ShopIcon name="cart" />
+        {{ editKey ? t('cart.saveChanges') : t('products.addToCart') }}
+      </button>
+    </ShopStickyBar>
   </div>
 </template>
-
-<style scoped>
-.kb-bar-enter-active,
-.kb-bar-leave-active {
-  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-.kb-bar-enter-from,
-.kb-bar-leave-to {
-  transform: translateY(100%);
-}
-</style>

@@ -69,8 +69,11 @@ const selectedProduct = computed(
   () => props.products.find((p) => p.id === form.productId) ?? null,
 )
 
+/** UTM-getaggt, damit die Shop-Analyse Besuche und Käufe dem Post-Produkt und der Plattform zuordnet. */
 function productUrl(product: SocialEditorProduct): string {
-  return `${props.siteUrl.replace(/\/$/, '')}/products/${product.slug}`
+  const source = form.platforms.length === 1 ? form.platforms[0] : 'social'
+  const utm = `utm_source=${source}&utm_medium=social&utm_campaign=${product.slug}`
+  return `${props.siteUrl.replace(/\/$/, '')}/products/${product.slug}?${utm}`
 }
 
 /** Vorbefüllung bei Produktwahl: Name, Beschreibung, Preis, Link + erstes Bild. */
