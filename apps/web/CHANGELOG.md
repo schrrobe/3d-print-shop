@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.42.0](https://github.com/schrrobe/3d-print-shop/compare/web-v0.41.4...web-v0.42.0) (2026-12-25)
+
+
+### Features
+
+* **shop:** 3D-Boxen für .222 Rem und 7x64 ([#210](https://github.com/schrrobe/3d-print-shop/issues/210)) ([7fa650f](https://github.com/schrrobe/3d-print-shop/commit/7fa650f4dc41dbc9055ce6aefa5f68f61eeb2fe2))
+
 ## [0.41.4](https://github.com/schrrobe/3d-print-shop/compare/web-v0.41.3...web-v0.41.4) (2026-12-24)
 
 
