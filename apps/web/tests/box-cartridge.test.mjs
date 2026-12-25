@@ -25,6 +25,8 @@ for (const [model, caliber, capacity] of [
   ['single-303', '303-british', 50],
   ['double-416-rigby', '416-rigby', 72],
   ['single-85x63', '8-5x63', 50],
+  ['single-7x64', '7x64', 50],
+  ['single-mid-small', '222-rem', 50],
   ['single-103x68-mag', '10-3x68-mag', 50],
   ['single-17hmr', '17hmr', 120],
   ['single-300blk', '300-blackout', 50],
