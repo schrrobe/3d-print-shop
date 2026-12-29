@@ -7,6 +7,7 @@ vi.mock('../src/lib/prisma.js', () => ({
     user: { findUnique: vi.fn(), update: vi.fn() },
     adminAuditLog: { create: vi.fn().mockResolvedValue({}) },
     order: { findUnique: vi.fn() },
+    quote: { findUnique: vi.fn() },
     product: { findMany: vi.fn() },
     voucher: { findUnique: vi.fn() },
     color: { findMany: vi.fn() },
@@ -147,12 +148,56 @@ describe('POST /api/admin/auth/login', () => {
   })
 })
 
+const usAddress = {
+  firstName: 'Alex',
+  lastName: 'Smith',
+  street: '1 Main Street',
+  zip: '10001',
+  city: 'New York',
+  country: ' us ',
+  email: 'alex@example.com',
+}
+
+it('rejects US delivery when accepting a quote', async () => {
+  vi.mocked(prisma.quote.findUnique).mockResolvedValueOnce({
+    status: 'sent',
+    validUntil: new Date(Date.now() + 60_000),
+    order: null,
+  } as never)
+
+  const res = await postJson('/api/quotes/test-quote-token/accept', { address: usAddress })
+
+  expect(res.status).toBe(400)
+  expect(await res.json()).toMatchObject({
+    error: 'validation_error',
+    details: { fieldErrors: { country: ['Not a delivery country'] } },
+  })
+})
+
 describe('POST /api/checkout', () => {
   it('rejects an invalid body with a validation error', async () => {
     const res = await postJson('/api/checkout', { items: [] })
 
     expect(res.status).toBe(400)
     expect(await res.json()).toMatchObject({ error: 'validation_error' })
+  })
+
+  it('rejects US delivery in an otherwise valid checkout', async () => {
+    const res = await postJson(
+      '/api/checkout',
+      {
+        items: [{ productId: 'clzz00000000000000000001', quantity: 1, colorSelection: {} }],
+        address: usAddress,
+        paymentMethod: 'bank_transfer',
+      },
+      { 'idempotency-key': 'test-checkout-us-delivery' },
+    )
+
+    expect(res.status).toBe(400)
+    expect(await res.json()).toMatchObject({
+      error: 'validation_error',
+      details: { fieldErrors: { address: ['Not a delivery country'] } },
+    })
   })
 
   it('rejects unknown or inactive products', async () => {

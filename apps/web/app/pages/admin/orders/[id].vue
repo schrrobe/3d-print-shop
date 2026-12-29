@@ -15,7 +15,9 @@ import {
   calcShippingCents,
   eurosToCents,
   formatCents,
+  isUsCountry,
   ORDER_STATUS_TRANSITIONS,
+  recipientOf,
   SHIPPING_COUNTRIES,
 } from '@print-shop/utils'
 import { emailDomainTypo, type DeliveryAddress } from '@print-shop/validators'
@@ -448,21 +450,26 @@ const deliveryForm = reactive({
   country: 'DE',
 })
 const countryNames = new Intl.DisplayNames(['de'], { type: 'region' })
-const countryOptions = SHIPPING_COUNTRIES.map((code) => ({
-  value: code,
-  label: countryNames.of(code) ?? code,
-}))
+const countryOptions = computed(() => {
+  const countries =
+    order.value && isUsCountry(recipientOf(order.value).country)
+      ? [...SHIPPING_COUNTRIES, 'US']
+      : SHIPPING_COUNTRIES
+  return countries.map((code) => ({ value: code, label: countryNames.of(code) ?? code }))
+})
 function openDelivery() {
   // Start from the current recipient so support only edits what changed.
-  const to = order.value!.deliveryAddress ?? order.value!
+  const to = recipientOf(order.value!)
   for (const key of Object.keys(deliveryForm) as (keyof typeof deliveryForm)[])
     deliveryForm[key] = to[key] ?? ''
+  if (isUsCountry(deliveryForm.country)) deliveryForm.country = 'US'
   deliveryOpen.value = true
 }
 /** Shipping is not recalculated — just flag when the new country would have cost a different rate. */
 const deliveryShippingDiffers = computed(
   () =>
     !!order.value &&
+    !isUsCountry(deliveryForm.country) &&
     calcShippingCents(order.value.subtotalCents, deliveryForm.country) !==
       order.value.shippingCents,
 )

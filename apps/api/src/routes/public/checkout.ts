@@ -138,7 +138,8 @@ async function checkoutResponse(order: CheckoutOrder, stripeClientSecret?: strin
       prepaymentDiscountCents: order.prepaymentDiscountCents,
       christmasDeliveryCents: order.christmasDeliveryCents,
       totalCents: order.totalCents,
-      freeShippingApplied: isFreeShipping(order.subtotalCents, order.country),
+      freeShippingApplied:
+        order.shippingCents === 0 && isFreeShipping(order.subtotalCents, order.country),
     },
     payment: paymentResponse,
   }

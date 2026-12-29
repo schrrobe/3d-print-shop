@@ -161,6 +161,22 @@ describe('POST /api/admin/orders (paylink)', () => {
     )
   })
 
+  it('rejects new orders to the US before creating a payment link', async () => {
+    const res = await post('/api/admin/orders', {
+      ...base,
+      address: { ...base.address, country: ' us ' },
+      paymentMethod: 'stripe_payment_link',
+    })
+
+    expect(res.status).toBe(400)
+    expect(await res.json()).toMatchObject({
+      error: 'validation_error',
+      details: { fieldErrors: { address: ['Not a delivery country'] } },
+    })
+    expect(createStripePaymentLink).not.toHaveBeenCalled()
+    expect(orderCreate).not.toHaveBeenCalled()
+  })
+
   it('rejects unknown products and totals below 0,50 €', async () => {
     vi.mocked(prisma.product.count).mockResolvedValue(0)
     const unknown = await post('/api/admin/orders', {
@@ -187,6 +203,33 @@ describe('POST /api/admin/orders (paylink)', () => {
     expect(res.status).toBe(500)
     expect(vi.mocked(deactivateStripePaymentLink)).toHaveBeenCalledWith('plink_1')
   })
+})
+
+describe('PATCH /api/admin/orders/:id (US delivery address)', () => {
+  it.each([
+    { country: 'DE', deliveryAddress: null, status: 400 },
+    { country: 'US', deliveryAddress: null, status: 200 },
+    { country: 'DE', deliveryAddress: { country: 'US' }, status: 200 },
+  ])(
+    'returns $status for a US delivery edit with billing country $country and override $deliveryAddress',
+    async (order) => {
+      vi.mocked(prisma.order.findUnique).mockResolvedValueOnce(order as never)
+      if (order.status === 200) {
+        vi.mocked(prisma.order.updateMany).mockResolvedValueOnce({ count: 1 })
+        vi.mocked(prisma.order.findUniqueOrThrow).mockResolvedValueOnce(order as never)
+      }
+      const { firstName, lastName, street, city, zip } = base.address
+
+      const res = await post(
+        '/api/admin/orders/order_1',
+        { deliveryAddress: { firstName, lastName, street, city, zip, country: 'US' } },
+        'PATCH',
+      )
+
+      expect(res.status).toBe(order.status)
+      expect(prisma.order.updateMany).toHaveBeenCalledTimes(order.status === 200 ? 1 : 0)
+    },
+  )
 })
 
 describe('PUT /api/admin/orders/:id/items (edit paylink)', () => {

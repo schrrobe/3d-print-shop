@@ -1,6 +1,6 @@
 import { renderQuoteAccepted } from '@print-shop/emails'
 import type { Prisma } from '@prisma/client'
-import { addressSchema } from '@print-shop/validators'
+import { customOrderAddressSchema } from '@print-shop/validators'
 import { Router } from 'express'
 import { prisma } from '../../lib/prisma.js'
 import { generateOrderNumber, randomToken } from '../../lib/tokens.js'
@@ -131,8 +131,8 @@ quotesRouter.post('/:token/accept', sensitiveLimiter, async (req, res, next) => 
         })
         throw conflict('Quote expired')
       }
+      const address = customOrderAddressSchema.parse(req.body?.address ?? {})
       assertCompanyComplete()
-      const address = addressSchema.parse(req.body?.address ?? {})
       const orderNumber = generateOrderNumber()
       const accessToken = randomToken()
       order = await prisma.$transaction(async (tx) => {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { PsBadge, PsInput, PsPillButton, PsPrice, PsSection } from '@print-shop/ui'
+import { isUsCountry } from '@print-shop/utils'
 import { emailDomainTypo, isValidZip, NON_LATIN_LETTER } from '@print-shop/validators'
 
 /** Public quote page — customer accepts (→ payment link) or declines. */
@@ -49,6 +50,7 @@ const address = reactive({
   country: 'DE',
   email: '',
 })
+const countryUnsupported = computed(() => isUsCountry(address.country))
 
 type AddressField = 'firstName' | 'lastName' | 'street' | 'zip' | 'city'
 const errors = reactive<Partial<Record<AddressField | 'email', string>>>({})
@@ -69,7 +71,7 @@ function validate(): boolean {
 
 async function accept() {
   submitError.value = ''
-  if (!validate()) return
+  if (countryUnsupported.value || !validate()) return
   submitting.value = true
   try {
     const result = await $fetch<{ paymentUrl: string }>(`/api/quotes/${token}/accept`, {
@@ -208,7 +210,12 @@ async function decline() {
               :error="errors.city"
               required
             />
-            <PsInput v-model="address.country" :label="t('checkout.country')" required />
+            <PsInput
+              v-model="address.country"
+              :label="t('checkout.country')"
+              :error="countryUnsupported ? t('shop.checkout.errors.countryUnsupported') : undefined"
+              required
+            />
           </div>
           <PsInput
             v-model="address.email"
@@ -228,7 +235,7 @@ async function decline() {
           <PsPillButton
             type="submit"
             size="lg"
-            :disabled="submitting || !hydrated"
+            :disabled="submitting || !hydrated || countryUnsupported"
             data-testid="quote-accept-submit"
           >
             {{ t('quote.accept') }}

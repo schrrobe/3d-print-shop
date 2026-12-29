@@ -22,6 +22,7 @@ import {
 import {
   ALLOWED_UPLOAD_EXTENSIONS,
   isShippingCountry,
+  isUsCountry,
   MAX_UPLOAD_BYTES,
   UPLOAD_TERMS_VERSION,
 } from '@print-shop/utils'
@@ -146,6 +147,12 @@ const withValidZip = <T extends z.ZodTypeAny & z.ZodType<{ zip: string; country:
   })
 
 export const addressSchema = withValidZip(addressFields)
+
+/** Custom orders can use destinations outside the shop's regular delivery area. */
+export const customOrderAddressSchema = addressSchema.refine((a) => !isUsCountry(a.country), {
+  message: 'Not a delivery country',
+  path: ['country'],
+})
 
 // ---------- Cart / checkout ----------
 
@@ -377,7 +384,7 @@ const paylinkMinIssue = { message: 'Total must be at least 0,50 €', path: ['it
 /** Admin paylink order. */
 export const adminOrderCreateSchema = paylinkContent
   .extend({
-    address: addressSchema,
+    address: customOrderAddressSchema,
     locale: localeSchema.default('de'),
     paymentMethod: z.enum(['stripe_payment_link', 'bank_transfer']),
     /** Internal only — never shown to the customer. */
@@ -529,7 +536,10 @@ export const deliveryAddressSchema = withValidZip(
     .extend({
       country: addressFields.shape.country
         .toUpperCase()
-        .refine(isShippingCountry, 'Not a delivery country'),
+        .refine(
+          (country) => isShippingCountry(country) || isUsCountry(country),
+          'Not a delivery country',
+        ),
     }),
 )
 export type DeliveryAddress = z.infer<typeof deliveryAddressSchema>

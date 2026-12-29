@@ -7,7 +7,7 @@ import type { Company } from './company.js'
  * https://developer.dhl.com/api-reference/parcel-de-shipping-post-parcel-germany-v2
  */
 
-/** Shop delivery countries (SHIPPING_COUNTRIES) → ISO alpha-3, which DHL expects. */
+/** Shop delivery countries and existing US orders → ISO alpha-3, which DHL expects. */
 export const ALPHA3: Record<string, string> = {
   DE: 'DEU',
   AT: 'AUT',
