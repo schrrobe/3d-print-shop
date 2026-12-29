@@ -4,6 +4,8 @@ import {
   assertOrderTransition,
   formatCents,
   hasPermission,
+  isUsCountry,
+  recipientOf,
   REVENUE_ORDER_STATUSES,
   TERMS_PATH,
 } from '@print-shop/utils'
@@ -614,13 +616,20 @@ adminOrdersRouter.patch('/:id', requirePermission('orders:read'), async (req, re
       throw forbidden()
     const existing = await prisma.order.findUnique({
       where: { id: String(req.params.id) },
-      select: { trackingNumber: true, shippedAt: true },
+      omit: ORDER_OMIT,
     })
     if (!existing) throw notFound('Order not found')
     if (input.trackingUrl && !existing.trackingNumber)
       throw badRequest('Tracking-Link erst nach dem Versand mit Sendungsnummer')
     const shippedConflict = conflict('Lieferadresse nach dem Versand nicht mehr änderbar')
     if (input.deliveryAddress !== undefined && existing.shippedAt) throw shippedConflict
+    if (
+      input.deliveryAddress &&
+      isUsCountry(input.deliveryAddress.country) &&
+      !isUsCountry(recipientOf(existing).country)
+    ) {
+      throw badRequest('Lieferungen in die USA sind nur für bestehende US-Sendungen möglich')
+    }
     // shippedAt: null in the write itself — shipShipment() may commit between the read and here.
     const write = (db: Prisma.TransactionClient) =>
       db.order.updateMany({

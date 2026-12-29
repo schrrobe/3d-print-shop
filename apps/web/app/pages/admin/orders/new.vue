@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Locale } from '@print-shop/types'
 import { PsButton, PsCard, PsInput, PsPrice, PsSelect, PsTextarea } from '@print-shop/ui'
-import { calcShippingCents, eurosToCents } from '@print-shop/utils'
+import { calcShippingCents, eurosToCents, isUsCountry } from '@print-shop/utils'
 import type { PaylinkLine } from '~/components/admin/AdminPaylinkLines.vue'
 
 definePageMeta({ layout: 'admin', middleware: 'admin-auth' })
@@ -41,10 +41,12 @@ watchEffect(() => {
   }
 })
 const shippingCents = computed(() => eurosToCents(Number(shippingEuros.value) || 0))
+const countryUnsupported = computed(() => isUsCountry(form.country))
 
 const { run, pending } = useAdminAction()
 
 async function create() {
+  if (countryUnsupported.value) return
   let created: { order: { id: string } } | undefined
   const ok = await run(
     async () => {
@@ -102,7 +104,12 @@ async function create() {
           />
           <PsInput v-model="form.zip" label="PLZ" required />
           <PsInput v-model="form.city" label="Ort" required />
-          <PsInput v-model="form.country" label="Land (ISO, z. B. DE)" required />
+          <PsInput
+            v-model="form.country"
+            label="Land (ISO, z. B. DE)"
+            :error="countryUnsupported ? 'Wir liefern nicht in dieses Land.' : undefined"
+            required
+          />
           <PsInput v-model="form.phone" label="Telefon (optional)" />
           <PsInput
             v-model="form.email"
@@ -169,7 +176,11 @@ async function create() {
       </PsCard>
 
       <div class="flex gap-md">
-        <PsButton type="submit" :disabled="pending" data-testid="paylink-submit">
+        <PsButton
+          type="submit"
+          :disabled="pending || countryUnsupported"
+          data-testid="paylink-submit"
+        >
           {{
             form.paymentMethod === 'bank_transfer'
               ? 'Anlegen & Rechnung senden'

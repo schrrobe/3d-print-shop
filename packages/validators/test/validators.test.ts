@@ -138,9 +138,11 @@ describe('checkoutSchema', () => {
     expect(
       checkoutSchema.safeParse({ ...base, address: { ...validAddress, country: 'IS' } }).success,
     ).toBe(true)
-    expect(
-      checkoutSchema.safeParse({ ...base, address: { ...validAddress, country: 'JP' } }).success,
-    ).toBe(false)
+    for (const country of ['JP', 'US', ' us ']) {
+      expect(
+        checkoutSchema.safeParse({ ...base, address: { ...validAddress, country } }).success,
+      ).toBe(false)
+    }
   })
 
   it('rejects empty carts, bad payment methods and bad zone slots', () => {
