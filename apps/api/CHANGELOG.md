@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.32.4](https://github.com/schrrobe/3d-print-shop/compare/api-v0.32.3...api-v0.32.4) (2026-12-29)
+
+
+### Bug Fixes
+
+* **shop:** Versand in die USA einstellen ([#213](https://github.com/schrrobe/3d-print-shop/issues/213)) ([354dde3](https://github.com/schrrobe/3d-print-shop/commit/354dde3513fc5579d749d57cca479dce5b4dfdab))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/emails bumped to 0.5.2
+    * @print-shop/utils bumped to 0.15.1
+    * @print-shop/validators bumped to 0.20.2
+
 ## [0.32.3](https://github.com/schrrobe/3d-print-shop/compare/api-v0.32.2...api-v0.32.3) (2026-12-22)
 
 
