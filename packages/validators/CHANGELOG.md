@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.20.2](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.20.1...validators-v0.20.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **shop:** Versand in die USA einstellen ([#213](https://github.com/schrrobe/3d-print-shop/issues/213)) ([354dde3](https://github.com/schrrobe/3d-print-shop/commit/354dde3513fc5579d749d57cca479dce5b4dfdab))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+  * dependencies
+    * @print-shop/utils bumped to 0.15.1
+
 ## [0.20.1](https://github.com/schrrobe/3d-print-shop/compare/validators-v0.20.0...validators-v0.20.1) (2026-12-21)
 
 

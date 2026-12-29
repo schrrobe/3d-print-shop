@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.1](https://github.com/schrrobe/3d-print-shop/compare/utils-v0.15.0...utils-v0.15.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **shop:** Versand in die USA einstellen ([#213](https://github.com/schrrobe/3d-print-shop/issues/213)) ([354dde3](https://github.com/schrrobe/3d-print-shop/commit/354dde3513fc5579d749d57cca479dce5b4dfdab))
+
 ## [0.15.0](https://github.com/schrrobe/3d-print-shop/compare/utils-v0.14.0...utils-v0.15.0) (2026-12-17)
 
 
