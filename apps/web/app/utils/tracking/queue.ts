@@ -352,7 +352,8 @@ export function createTracker(): Tracker {
       )
       .filter((batch) => batch.consent.statistics || batch.consent.marketing)
     localRemove(RETRY_KEY)
-    const pending = buffer
+    // Another tab may have withdrawn consent, or storage is blocked: the server would answer 400.
+    const pending = currentConsent.statistics || currentConsent.marketing ? buffer : []
     buffer = []
     const batches = [...retries]
     for (let i = 0; i < pending.length; i += 20) {
