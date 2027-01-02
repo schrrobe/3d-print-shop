@@ -210,6 +210,11 @@
     "orderNumberHint": "If your request relates to an order, add the order number from your confirmation email.",
     "message": "Message",
     "submit": "Send request",
+    "errors": {
+      "name": "Please enter your name.",
+      "tooShort": "Please enter at least {min} characters.",
+      "tooLong": "Please enter no more than {max} characters."
+    },
     "categories": {
       "order": "Order",
       "payment": "Payment",

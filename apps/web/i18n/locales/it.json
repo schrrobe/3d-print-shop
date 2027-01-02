@@ -210,6 +210,11 @@
     "orderNumberHint": "Se la tua richiesta riguarda un ordine, indica il numero d'ordine che trovi nell'e-mail di conferma.",
     "message": "Messaggio",
     "submit": "Invia richiesta",
+    "errors": {
+      "name": "Inserisci il tuo nome.",
+      "tooShort": "Inserisci almeno {min} caratteri.",
+      "tooLong": "Inserisci al massimo {max} caratteri."
+    },
     "categories": {
       "order": "Ordine",
       "payment": "Pagamento",

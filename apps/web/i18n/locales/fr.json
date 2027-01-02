@@ -210,6 +210,11 @@
     "orderNumberHint": "Si votre demande concerne une commande, indiquez le numéro de commande figurant dans l’e-mail de confirmation.",
     "message": "Message",
     "submit": "Envoyer la demande",
+    "errors": {
+      "name": "Veuillez saisir votre nom.",
+      "tooShort": "Veuillez saisir au moins {min} caractères.",
+      "tooLong": "Veuillez saisir au maximum {max} caractères."
+    },
     "categories": {
       "order": "Commande",
       "payment": "Paiement",

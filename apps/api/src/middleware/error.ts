@@ -28,11 +28,29 @@ export const conflict = (message: string, details?: unknown) =>
 // sessions) and not 429 (every throttled request would flood the log).
 const LOGGED_4XX = new Set([400, 403, 409, 413])
 
+/**
+ * Names of the invalid fields for the log, never their values. Record keys come from the
+ * client, so anything that does not look like a field name or array index becomes `?`.
+ */
+function invalidFields(err: ZodError): string {
+  const paths = err.issues.map((issue) =>
+    issue.path
+      .slice(0, 5)
+      .map((p) => (typeof p === 'number' || /^[a-z]\w{0,29}$/i.test(p) ? p : '?'))
+      .join('.'),
+  )
+  return [...new Set(paths)]
+    .slice(0, 10)
+    .map((path) => path || '(root)')
+    .join(', ')
+}
+
 function reply(
   req: Request,
   res: Response,
   status: number,
   body: { error: string; message: string; details?: unknown },
+  logSuffix = '',
 ) {
   // Deliberate ApiError >= 500 are upstream failures (DHL, mail), not bugs → warn too.
   // Unsigned webhook spam has no limiter; real webhook problems log their own [stripe] line.
@@ -41,7 +59,7 @@ function reply(
   if (logged) {
     // Some routes carry tokens in the path; cap junk paths so floods stay small
     console.warn(
-      `[api] ${req.method} ${redactUrls(req.path).slice(0, 200)}: ${status} ${body.message.replace(/\s+/g, ' ')}`,
+      `[api] ${req.method} ${redactUrls(req.path).slice(0, 200)}: ${status} ${body.message.replace(/\s+/g, ' ')}${logSuffix}`,
     )
   }
   res.status(status).json(body)
@@ -60,11 +78,13 @@ export function errorHandler(err: unknown, req: Request, res: Response, next: Ne
     })
   }
   if (err instanceof ZodError) {
-    return reply(req, res, 400, {
-      error: 'validation_error',
-      message: 'Invalid request data',
-      details: err.flatten(),
-    })
+    return reply(
+      req,
+      res,
+      400,
+      { error: 'validation_error', message: 'Invalid request data', details: err.flatten() },
+      ` (${invalidFields(err)})`,
+    )
   }
   if (err instanceof InvalidStatusTransitionError) {
     return reply(req, res, 409, { error: 'invalid_transition', message: err.message })

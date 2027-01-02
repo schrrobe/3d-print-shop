@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { TICKET_CATEGORIES } from '@print-shop/types'
 import { PsInput, PsPillButton, PsSection, PsTextarea } from '@print-shop/ui'
+import { ticketErrors, type TicketErrors } from '~/utils/ticketErrors'
 
 /** Public support form → creates a ticket with a token link for the customer. */
 const { t, locale } = useI18n()
@@ -32,23 +33,32 @@ onMounted(() => {
   hydrated.value = true
 })
 const errorMessage = ref('')
+const errors = ref<TicketErrors>({})
 const result = ref<{ ticketNumber: string; accessToken: string } | null>(null)
 
 async function submit() {
-  submitting.value = true
   errorMessage.value = ''
+  const body = {
+    name: form.name,
+    email: form.email,
+    subject: form.subject,
+    message: form.message,
+    category: form.category,
+    orderNumber: form.orderNumber || undefined,
+    locale: locale.value,
+  }
+  errors.value = ticketErrors(body, t)
+  const first = Object.keys(errors.value)[0]
+  if (first) {
+    await nextTick()
+    document.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
+    return
+  }
+  submitting.value = true
   try {
     result.value = await $fetch<{ ticketNumber: string; accessToken: string }>('/api/tickets', {
       method: 'POST',
-      body: {
-        name: form.name,
-        email: form.email,
-        subject: form.subject,
-        message: form.message,
-        category: form.category,
-        orderNumber: form.orderNumber || undefined,
-        locale: locale.value,
-      },
+      body,
     })
   } catch (err) {
     errorMessage.value = t('common.error')
@@ -83,20 +93,34 @@ async function submit() {
     <form
       v-else
       class="mx-auto flex max-w-[36rem] flex-col gap-lg"
+      novalidate
       data-testid="support-form"
       @submit.prevent="submit"
     >
       <div class="grid gap-md sm:grid-cols-2">
-        <PsInput v-model="form.name" :label="t('support.name')" name="name" required />
+        <PsInput
+          v-model="form.name"
+          :label="t('support.name')"
+          :error="errors.name"
+          name="name"
+          required
+        />
         <PsInput
           v-model="form.email"
           :label="t('support.email')"
+          :error="errors.email"
           type="email"
           name="email"
           required
         />
       </div>
-      <PsInput v-model="form.subject" :label="t('support.subject')" name="subject" required />
+      <PsInput
+        v-model="form.subject"
+        :label="t('support.subject')"
+        :error="errors.subject"
+        name="subject"
+        required
+      />
       <div class="flex flex-col gap-xs">
         <label for="support-category" class="text-caption text-secondary">
           {{ t('support.category') }}
@@ -114,12 +138,18 @@ async function submit() {
         </select>
       </div>
       <div>
-        <PsInput v-model="form.orderNumber" :label="t('support.orderNumber')" name="orderNumber" />
+        <PsInput
+          v-model="form.orderNumber"
+          :label="t('support.orderNumber')"
+          :error="errors.orderNumber"
+          name="orderNumber"
+        />
         <p class="mt-xs text-caption text-secondary">{{ t('support.orderNumberHint') }}</p>
       </div>
       <PsTextarea
         v-model="form.message"
         :label="t('support.message')"
+        :error="errors.message"
         name="message"
         required
         :rows="6"

@@ -210,6 +210,11 @@
     "orderNumberHint": "Wenn sich deine Anfrage auf eine Bestellung bezieht, gib die Bestellnummer aus der Bestätigungs-E-Mail an.",
     "message": "Nachricht",
     "submit": "Anfrage senden",
+    "errors": {
+      "name": "Bitte gib deinen Namen ein.",
+      "tooShort": "Bitte gib mindestens {min} Zeichen ein.",
+      "tooLong": "Bitte gib höchstens {max} Zeichen ein."
+    },
     "categories": {
       "order": "Bestellung",
       "payment": "Zahlung",

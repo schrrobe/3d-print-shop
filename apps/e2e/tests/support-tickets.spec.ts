@@ -54,6 +54,29 @@ test.describe('support tickets', () => {
     expect(await emailsFor(email)).toContain('ticket_created')
   })
 
+  test('names the invalid fields and submits once they are fixed', async ({ page }) => {
+    const shop = new ShopPage(page)
+    await gotoHydrated(page, '/support')
+    await shop.acceptConsent()
+
+    const subject = page.locator('input[name="subject"]')
+    const message = page.locator('textarea[name="message"]')
+    await page.locator('input[name="name"]').fill('Tina Ticket')
+    await page.locator('input[name="email"]').fill(`ticket-fix-${Date.now()}@example.com`)
+    await subject.fill('Hi')
+    await message.fill('Hallo')
+    await page.getByTestId('support-submit').click()
+
+    await expect(page.getByText('Bitte gib mindestens 3 Zeichen ein.')).toBeVisible()
+    await expect(page.getByText('Bitte gib mindestens 10 Zeichen ein.')).toBeVisible()
+    await expect(subject).toBeFocused()
+
+    await subject.fill('Frage zur Lieferung')
+    await message.fill('Wie lange dauert der Versand?')
+    await page.getByTestId('support-submit').click()
+    await expect(page.getByTestId('support-success')).toBeVisible()
+  })
+
   test('links the order only when order number and email match', async () => {
     const linked = await createTicketViaApi('kunde1@example.com', {
       orderNumber: 'PS-2026-00000001',
