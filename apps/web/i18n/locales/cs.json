@@ -210,6 +210,11 @@
     "orderNumberHint": "Pokud se váš dotaz týká objednávky, uveďte číslo objednávky z potvrzovacího e-mailu.",
     "message": "Zpráva",
     "submit": "Odeslat dotaz",
+    "errors": {
+      "name": "Zadejte prosím své jméno.",
+      "tooShort": "Minimální počet znaků: {min}.",
+      "tooLong": "Maximální počet znaků: {max}."
+    },
     "categories": {
       "order": "Objednávka",
       "payment": "Platba",

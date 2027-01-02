@@ -210,6 +210,11 @@
     "orderNumberHint": "Jeśli Twoje zapytanie dotyczy zamówienia, podaj numer zamówienia z e-maila potwierdzającego.",
     "message": "Wiadomość",
     "submit": "Wyślij zapytanie",
+    "errors": {
+      "name": "Podaj imię i nazwisko.",
+      "tooShort": "Minimalna liczba znaków: {min}.",
+      "tooLong": "Maksymalna liczba znaków: {max}."
+    },
     "categories": {
       "order": "Zamówienie",
       "payment": "Płatność",

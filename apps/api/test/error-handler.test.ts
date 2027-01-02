@@ -9,6 +9,23 @@ const throwers: Record<string, () => unknown> = {
   '400': () => new ApiError(400, 'bad'),
   forged: () => new ApiError(400, 'missing\n[api] forged'),
   zod: () => z.object({ a: z.string() }).safeParse({}).error,
+  zodFields: () =>
+    z
+      .object({ subject: z.string().min(3), items: z.array(z.object({ quantity: z.number() })) })
+      .safeParse({ subject: 'Hi', items: [{ quantity: 'max@example.com' }] }).error,
+  zodKeys: () =>
+    z.record(z.number()).safeParse({
+      'max@example.com': 'x',
+      'a\n[api] forged': 'x',
+      '0170123456': 'x',
+      ['k'.repeat(31)]: 'x',
+      ok: 'x',
+    }).error,
+  zodMany: () =>
+    z
+      .record(z.number())
+      .safeParse(Object.fromEntries(Array.from({ length: 50 }, (_, i) => [`key${i}`, 'x']))).error,
+  zodRoot: () => z.object({}).strict().safeParse({ 'Max Muster': 1 }).error,
   '403': () => new ApiError(403, 'nope'),
   '409': () => new ApiError(409, 'taken'),
   transition: () => new InvalidStatusTransitionError('paid', 'pending'),
@@ -124,6 +141,18 @@ describe('errorHandler logging', () => {
   it('flattens newlines in the logged message', async () => {
     const r = await hit('forged')
     expect(r.warn).toHaveBeenCalledWith('[api] GET /boom/forged: 400 missing [api] forged')
+  })
+
+  it.each([
+    ['zodFields', 'subject, items.0.quantity'],
+    ['zodKeys', '?, ok'],
+    ['zodMany', Array.from({ length: 10 }, (_, i) => `key${i}`).join(', ')],
+    ['zodRoot', '(root)'],
+  ])('%s → names the invalid fields, never values or odd keys', async (kind, fields) => {
+    const r = await hit(kind)
+    expect(r.warn).toHaveBeenCalledWith(
+      `[api] GET /boom/${kind}: 400 Invalid request data (${fields})`,
+    )
   })
 
   it('does not log webhook 4xx (unsigned spam has no limiter)', async () => {

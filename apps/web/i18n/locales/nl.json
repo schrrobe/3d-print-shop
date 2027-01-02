@@ -210,6 +210,11 @@
     "orderNumberHint": "Gaat je vraag over een bestelling? Vermeld dan het bestelnummer uit de bevestigingsmail.",
     "message": "Bericht",
     "submit": "Verzoek versturen",
+    "errors": {
+      "name": "Vul je naam in.",
+      "tooShort": "Vul minimaal {min} tekens in.",
+      "tooLong": "Vul maximaal {max} tekens in."
+    },
     "categories": {
       "order": "Bestelling",
       "payment": "Betaling",
